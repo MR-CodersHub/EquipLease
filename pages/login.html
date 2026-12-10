@@ -17,13 +17,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
-  <script defer src="../js/store.js"></script>
+  <script defer src="../js/store.js?v=20261210"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
   <script defer src="../js/editorial.js"></script>
-  <script defer src="../js/ui.js"></script>
-  <script defer src="../js/pages.js"></script>
+  <script defer src="../js/ui.js?v=20261210"></script>
+  <script defer src="../js/pages.js?v=20261210"></script>
 </head>
 <body data-page="login">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -66,17 +66,17 @@
 
             <div id="loginFeedback"></div>
 
-            <form id="loginForm" novalidate style="display:grid;gap:1rem;">
+            <form id="loginForm" autocomplete="off" novalidate style="display:grid;gap:1rem;">
               <div class="field">
                 <label for="loginEmail" class="field__label">Corporate Email *</label>
-                <input id="loginEmail" type="email" class="field__input" placeholder="client@equiplease.io" autocomplete="email" required>
+                <input id="loginEmail" type="email" class="field__input" placeholder="client@equiplease.io" autocomplete="off" required>
                 <span class="field__error"></span>
               </div>
 
               <div class="field">
                 <label for="loginPassword" class="field__label">Access Password *</label>
                 <div class="input-wrap">
-                  <input id="loginPassword" type="password" class="field__input" placeholder="Enter password" autocomplete="current-password" required>
+                  <input id="loginPassword" type="password" class="field__input" placeholder="Enter password" autocomplete="new-password" required>
                   <button type="button" class="input-toggle" data-toggle-pw="loginPassword" aria-label="Toggle password visibility">SHOW</button>
                 </div>
                 <span class="field__error"></span>
@@ -142,10 +142,10 @@
               <h2 id="recoveryTitle" style="font-size:1.55rem;margin-top:0.35rem;">Reset Operator Password</h2>
               <p>Locked out of your fleet portal? Dispatch a simulated one-time recovery token to your verified company email.</p>
             </div>
-            <form id="recoveryForm" novalidate style="display:grid;gap:0.85rem;">
+            <form id="recoveryForm" autocomplete="off" novalidate style="display:grid;gap:0.85rem;">
               <div class="field">
                 <label for="recoveryEmail" class="field__label">Registered Email *</label>
-                <input id="recoveryEmail" type="email" class="field__input" placeholder="operator@company.com" required>
+                <input id="recoveryEmail" type="email" class="field__input" placeholder="operator@equiplease.io" autocomplete="off" required>
                 <span class="field__error"></span>
               </div>
               <button type="submit" class="btn btn--metal">Send Recovery Token →</button>

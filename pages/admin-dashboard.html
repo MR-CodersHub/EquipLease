@@ -34,200 +34,352 @@
     <div class="dash-layout">
       <aside class="dash-sidebar" aria-label="Admin dashboard navigation">
         <div class="dash-sidebar__inner">
-          <div class="dash-sidebar__brand">
-            <span class="dash-sidebar__mark dash-sidebar__mark--logo"><img src="../assets/images/favicon.svg" alt="" width="40" height="40"></span>
-            <span class="dash-sidebar__brand-meta">
-              <strong>ADMIN OPS</strong>
-              <span class="mono">FLEET COMMAND</span>
-            </span>
+          <div class="dash-sidebar__profile">
+            <div class="dash-sidebar__profile-top">
+              <div class="dash-sidebar__avatar">JD</div>
+              <div class="dash-sidebar__brand-meta">
+                <strong id="sideAdmName">John Doe</strong>
+                <span class="mono" id="sideAdmSub">Fleet Commander // Ops</span>
+              </div>
+            </div>
+            <div class="dash-sidebar__status-row">
+              <div class="dash-sidebar__live">GRID ONLINE</div>
+              <span class="dash-sidebar__tier">LEVEL-A</span>
+            </div>
           </div>
+
+          <div class="dash-sidebar__meter">
+            <div class="dash-sidebar__meter-head">
+              <span>Fleet Readiness</span>
+              <strong id="sideAdmReadyPct">84%</strong>
+            </div>
+            <div class="strength-meter">
+              <div class="strength-meter__bar" id="sideAdmReadyBar" style="width:84%;background:var(--amber);"></div>
+            </div>
+          </div>
+
           <nav class="dash-sidebar__nav" aria-label="Dashboard sections">
-            <a href="#adminOpsTitle" class="dash-nav-link is-active"><span class="dash-nav-link__idx">01</span> Overview</a>
-            <a href="#adminCrudTitle" class="dash-nav-link"><span class="dash-nav-link__idx">02</span> Inventory</a>
-            <a href="#adminStatusTitle" class="dash-nav-link"><span class="dash-nav-link__idx">03</span> Availability</a>
-            <a href="#adminEnqTitle" class="dash-nav-link"><span class="dash-nav-link__idx">04</span> Enquiries</a>
-            <a href="#adminAgrTitle" class="dash-nav-link"><span class="dash-nav-link__idx">05</span> Agreements</a>
-            <a href="#adminPayTitle" class="dash-nav-link"><span class="dash-nav-link__idx">06</span> Payments</a>
-            <a href="#adminCustTitle" class="dash-nav-link"><span class="dash-nav-link__idx">07</span> Customers</a>
+            <a href="#adminOpsTitle" class="dash-nav-link is-active">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">01</span> Overview</span>
+            </a>
+            <a href="#adminCrudTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">02</span> Inventory</span>
+              <span class="dash-nav-badge" id="sideAdmInvBadge">0</span>
+            </a>
+            <a href="#adminStatusTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">03</span> Availability</span>
+            </a>
+            <a href="#adminEnqTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">04</span> Enquiries</span>
+              <span class="dash-nav-badge" id="sideAdmPendingBadge">0</span>
+            </a>
+            <a href="#adminAgrTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">05</span> Agreements</span>
+            </a>
+            <a href="#adminPayTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">06</span> Payments</span>
+            </a>
+            <a href="#adminCustTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">07</span> Customers</span>
+            </a>
           </nav>
-          <div class="dash-sidebar__foot">
-            <a href="catalog.html"><span>Fleet Catalog</span><span>&rarr;</span></a>
-            <a href="user-dashboard.html"><span>Customer Portal</span><span>&rarr;</span></a>
-            <a href="../index.html"><span>Public Site</span><span>&rarr;</span></a>
+
+          <div class="dash-sidebar__dock">
+            <button type="button" id="sidebarAddEqBtn" class="btn btn--primary btn--sm dash-sidebar__dock-btn">+ Register Unit</button>
+            <div class="dash-sidebar__foot">
+              <a href="user-dashboard.html"><span>User View</span><span>&rarr;</span></a>
+              <a href="catalog.html"><span>Catalog</span><span>&rarr;</span></a>
+              <a href="../index.html"><span>Home</span><span>&rarr;</span></a>
+            </div>
           </div>
         </div>
       </aside>
+
       <div class="dash-content">
         <div id="adminDashboardRoot">
-      <!-- SECTION 1: Industrial Operations Analytics Overview -->
-      <section class="section section--compact section-photo" aria-labelledby="adminOpsTitle">
-        <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
-          <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-21-pool.jpg');"></div>
-          <div class="photo-scrim photo-scrim--obsidian"></div>
-        </div>
-        <div class="section-watermark" aria-hidden="true">COMMAND</div>
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.5rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">01 // GLOBAL FLEET COMMAND</span>
-              <h1 id="adminOpsTitle" style="font-size:var(--text-2xl);" data-text-mask>Operations Analytics &amp; Control</h1>
-              <p id="dashAdminMeta" class="mono text-amber" style="font-size:0.82rem;">JOHN DOE // EQUIPLEASE GLOBAL OPERATIONS // FLEET COMMANDER</p>
+          <!-- SECTION 1: Industrial Operations Analytics Overview -->
+          <section class="section section--compact section-photo" aria-labelledby="adminOpsTitle">
+            <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+              <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-21-pool.jpg');"></div>
+              <div class="photo-scrim photo-scrim--obsidian"></div>
             </div>
-            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
-              <button type="button" id="adminAddEqBtn" class="btn btn--primary btn--sm">+ Register Unit</button>
-              <button type="button" id="adminResetSeedBtn" class="btn btn--metal btn--sm">Reset Demo Seed</button>
-              <button type="button" id="adminLogoutBtn" class="btn btn--ghost btn--sm">Exit Ops</button>
-            </div>
-          </div>
+            <div class="section-watermark" aria-hidden="true">COMMAND</div>
+            <div class="container">
+              <div class="dash-hero-head">
+                <div class="dash-hero-identity">
+                  <span class="eyebrow">01 // GLOBAL FLEET COMMAND</span>
+                  <h1 id="adminOpsTitle" style="font-size:var(--text-2xl);" data-text-mask>Operations Analytics &amp; Control</h1>
+                  <div class="dash-hero-meta">
+                    <p id="dashAdminMeta" class="mono text-amber" style="font-size:0.82rem;">JOHN DOE // EquipLease Global Operations // Fleet Commander</p>
+                    <span class="status-pill status-pill--available">ADMIN CLEARANCE</span>
+                  </div>
+                </div>
+                <div class="dash-hero-actions">
+                  <button type="button" id="adminAddEqBtn" class="btn btn--primary btn--sm">+ Register Unit</button>
+                  <button type="button" id="adminResetSeedBtn" class="btn btn--metal btn--sm">Reset Demo Seed</button>
+                  <button type="button" id="adminLogoutBtn" class="btn btn--ghost btn--sm">Exit Ops</button>
+                </div>
+              </div>
 
-          <div class="kpi-strip" style="margin-bottom:1.5rem;">
-            <div class="kpi-card"><span class="mono text-muted">TOTAL FLEET UNITS</span><strong id="admKpiFleet" class="kpi-card__num">0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">READY FOR DISPATCH</span><strong id="admKpiAvail" class="kpi-card__num text-amber">0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">PENDING QUOTES</span><strong id="admKpiEnq" class="kpi-card__num">0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">ACTIVE MONTHLY RUN</span><strong id="admKpiRev" class="kpi-card__num">$0</strong></div>
-          </div>
+              <div class="dash-kpi-grid">
+                <div class="dash-kpi-card">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">TOTAL FLEET UNITS</span>
+                    <span class="dash-kpi-card__delta">CATALOG</span>
+                  </div>
+                  <strong id="admKpiFleet" class="kpi-card__num">0</strong>
+                  <span class="dash-kpi-card__sub">Tracked machines across depots</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--ready">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">READY FOR DISPATCH</span>
+                    <span class="dash-kpi-card__delta dash-kpi-card__delta--ready">STAGED</span>
+                  </div>
+                  <strong id="admKpiAvail" class="kpi-card__num text-amber">0</strong>
+                  <span class="dash-kpi-card__sub">Calibrated for immediate lowboy</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--copper">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">PENDING QUOTES</span>
+                    <span class="dash-kpi-card__delta">QUEUE</span>
+                  </div>
+                  <strong id="admKpiEnq" class="kpi-card__num">0</strong>
+                  <span class="dash-kpi-card__sub">Awaiting dispatch approval</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--info">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">ACTIVE MONTHLY RUN</span>
+                    <span class="dash-kpi-card__delta dash-kpi-card__delta--ready">+14.2%</span>
+                  </div>
+                  <strong id="admKpiRev" class="kpi-card__num">$0</strong>
+                  <span class="dash-kpi-card__sub">Contracted recurring run-rate</span>
+                </div>
+              </div>
 
-          <div class="grid grid-3">
-            <div class="panel"><div class="panel__body">
-              <div class="mono text-amber" style="font-size:0.74rem;margin-bottom:0.6rem;">MONTHLY LEASE REVENUE ($K DEMO)</div>
-              <canvas id="adminRevenueChart" class="chart-box" aria-label="Monthly lease revenue chart"></canvas>
-            </div></div>
-            <div class="panel"><div class="panel__body">
-              <div class="mono text-amber" style="font-size:0.74rem;margin-bottom:0.6rem;">INVENTORY COUNT BY DIVISION</div>
-              <canvas id="adminCategoryChart" class="chart-box" aria-label="Inventory distribution by category chart"></canvas>
-            </div></div>
-            <div class="webgl-stage webgl-stage--compact" style="height:auto;min-height:290px;">
-              <div class="webgl-hud-top"><span class="spec-badge">3D FLEET COMMAND CLUSTER</span></div>
-              <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="2.1,2.6,1.8,2.9,2.4" data-webgl-zoom="5.8" aria-label="Interactive 3D fleet analytics cluster"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
+              <div class="dash-analytics-deck">
+                <div class="panel dash-chart-panel"><div class="panel__body">
+                  <div class="dash-chart-head">
+                    <span class="dash-chart-title">MONTHLY LEASE REVENUE ($K DEMO)</span>
+                    <span class="spec-badge">H2 CURVE</span>
+                  </div>
+                  <canvas id="adminRevenueChart" class="chart-box" aria-label="Monthly lease revenue chart"></canvas>
+                </div></div>
 
-      <!-- SECTION 2: Equipment Inventory CRUD Management -->
-      <section class="section section--compact bg-abyss-clean" aria-labelledby="adminCrudTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">02 // INVENTORY CRUD</span>
-              <h2 id="adminCrudTitle">Fleet Asset Management</h2>
-            </div>
-            <div class="field" style="width:min(100%, 280px);">
-              <label for="adminInvSearch" class="sr-only">Filter inventory</label>
-              <input id="adminInvSearch" type="search" class="field__input" placeholder="Search SKU, unit name, category...">
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>SKU</th><th>Equipment &amp; Depot</th><th>Daily Rate</th><th>Status</th><th>CRUD Controls</th></tr></thead>
-              <tbody id="adminInventoryBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+                <div class="panel dash-chart-panel"><div class="panel__body">
+                  <div class="dash-chart-head">
+                    <span class="dash-chart-title">INVENTORY COUNT BY DIVISION</span>
+                    <span class="spec-badge">LIVE MIX</span>
+                  </div>
+                  <canvas id="adminCategoryChart" class="chart-box" aria-label="Inventory distribution by category chart"></canvas>
+                </div></div>
 
-      <!-- SECTION 3: Equipment Availability and Rental Status Management -->
-      <section class="section section--compact section-photo" aria-labelledby="adminStatusTitle">
-        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
-          <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-23-pool.jpg');"></div>
-          <div class="photo-scrim photo-scrim--ember"></div>
-        </div>
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">03 // LIVE STATUS SWITCHER</span>
-              <h2 id="adminStatusTitle" data-text-mask>Quick Availability &amp; Maintenance Matrix</h2>
+                <div class="webgl-stage webgl-stage--compact dash-cluster-stage">
+                  <div class="webgl-hud-top">
+                    <span class="spec-badge">3D FLEET COMMAND CLUSTER</span>
+                    <span class="spec-badge">DRAG TO ORBIT</span>
+                  </div>
+                  <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="2.1,2.6,1.8,2.9,2.4" data-webgl-zoom="5.8" aria-label="Interactive 3D fleet analytics cluster"></canvas>
+                </div>
+              </div>
             </div>
-          </div>
-          <div id="adminStatusMatrix" class="grid grid-4"></div>
-        </div>
-      </section>
+          </section>
 
-      <!-- SECTION 4: Rental Enquiries and Booking Management -->
-      <section class="section section--compact bg-precision-slate" aria-labelledby="adminEnqTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">04 // QUOTE APPROVAL QUEUE</span>
-              <h2 id="adminEnqTitle">Customer Rental Enquiries</h2>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Ref ID</th><th>Customer</th><th>Requested Machine</th><th>Estimate</th><th>Status</th><th>Decision</th></tr></thead>
-              <tbody id="adminEnquiriesBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+          <!-- SECTION 2: Equipment Inventory CRUD Management -->
+          <section class="section section--compact bg-abyss-clean" aria-labelledby="adminCrudTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">02 // INVENTORY CRUD</span>
+                  <h2 id="adminCrudTitle">Fleet Asset Management</h2>
+                </div>
+                <div class="field" style="width:min(100%, 300px);">
+                  <label for="adminInvSearch" class="sr-only">Filter inventory</label>
+                  <input id="adminInvSearch" type="search" class="field__input" placeholder="Search SKU, unit name, category...">
+                </div>
+              </div>
 
-      <!-- SECTION 5: Leasing Agreement Management -->
-      <section class="section section--compact bg-steel-vault" aria-labelledby="adminAgrTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">05 // ACTIVE CONTRACTS</span>
-              <h2 id="adminAgrTitle">Enterprise Leasing Agreements</h2>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Contract ID</th><th>Company</th><th>Machine</th><th>End Date</th><th>Monthly Rate</th><th>Status</th></tr></thead>
-              <tbody id="adminAgreementsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+              <div class="dash-toolbar">
+                <div class="dash-filter-pills" id="adminInvCatBar" role="group" aria-label="Filter inventory by division">
+                  <button type="button" class="dash-filter-pill is-active" data-admin-cat="All">All Divisions</button>
+                  <button type="button" class="dash-filter-pill" data-admin-cat="Excavators">Excavators</button>
+                  <button type="button" class="dash-filter-pill" data-admin-cat="Cranes">Cranes</button>
+                  <button type="button" class="dash-filter-pill" data-admin-cat="Forklifts">Forklifts</button>
+                  <button type="button" class="dash-filter-pill" data-admin-cat="Manufacturing">Manufacturing</button>
+                  <button type="button" class="dash-filter-pill" data-admin-cat="Lifting Systems">Lifting</button>
+                  <button type="button" class="dash-filter-pill" data-admin-cat="Industrial Tools">Tools</button>
+                </div>
+                <span id="adminInvCountLabel" class="dash-count-badge">0 Units Shown</span>
+              </div>
 
-      <!-- SECTION 6: Payment and Invoice Tracking -->
-      <section class="section section--compact bg-precision-slate" aria-labelledby="adminPayTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">06 // BILLING &amp; PAYMENT LEDGER</span>
-              <h2 id="adminPayTitle">Payments &amp; Invoice Tracking</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>SKU</th><th>Equipment &amp; Depot</th><th>Daily Rate</th><th>Status</th><th>CRUD Controls</th></tr></thead>
+                  <tbody id="adminInventoryBody"></tbody>
+                </table>
+              </div>
             </div>
-          </div>
-          <div class="kpi-strip" style="margin-bottom:1.25rem;">
-            <div class="kpi-card"><span class="mono text-muted">TOTAL INVOICED</span><strong id="admKpiInvoiced" class="kpi-card__num">$0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">COLLECTED (PAID)</span><strong id="admKpiCollected" class="kpi-card__num text-amber">$0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">OUTSTANDING</span><strong id="admKpiOutstanding" class="kpi-card__num">$0</strong></div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Invoice ID</th><th>Date</th><th>Agreement</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="adminInvoiceBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- SECTION 7: Customer Records and Administrative Settings -->
-      <section class="section section--compact bg-copper-conduit" aria-labelledby="adminCustTitle">
-        <div class="container" style="display:grid;gap:1.5rem;">
-          <div class="section-header" style="margin-bottom:0;">
-            <div class="section-header__titles">
-              <span class="eyebrow">07 // ACCOUNTS &amp; SYSTEM CONTROLS</span>
-              <h2 id="adminCustTitle">Customer Records &amp; Portal Settings</h2>
+          <!-- SECTION 3: Equipment Availability and Rental Status Management -->
+          <section class="section section--compact section-photo" aria-labelledby="adminStatusTitle">
+            <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+              <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-23-pool.jpg');"></div>
+              <div class="photo-scrim photo-scrim--ember"></div>
             </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Account ID</th><th>Operator</th><th>Organization</th><th>Tier</th><th>Active Units</th><th>YTD Volume</th></tr></thead>
-              <tbody id="adminCustomersBody"></tbody>
-            </table>
-          </div>
-          <div class="panel"><div class="panel__body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
-            <div>
-              <h3>System Maintenance Banner Flag (Header Alert)</h3>
-              <p style="font-size:0.88rem;">Toggles the live `SYS // MAINT` status pill in the global navbar linking to the System Maintenance Page.</p>
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">03 // LIVE STATUS SWITCHER</span>
+                  <h2 id="adminStatusTitle" data-text-mask>Quick Availability &amp; Maintenance Matrix</h2>
+                </div>
+              </div>
+
+              <div class="dash-summary-strip">
+                <div class="dash-summary-tile dash-summary-tile--ready"><span>Available</span><strong id="admMatAvail">0</strong></div>
+                <div class="dash-summary-tile dash-summary-tile--site"><span>On Site</span><strong id="admMatSite">0</strong></div>
+                <div class="dash-summary-tile dash-summary-tile--info"><span>Reserved</span><strong id="admMatRes">0</strong></div>
+                <div class="dash-summary-tile dash-summary-tile--maint"><span>Maintenance</span><strong id="admMatMaint">0</strong></div>
+              </div>
+
+              <div id="adminStatusMatrix" class="grid grid-4"></div>
             </div>
-            <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;" class="mono">
-              <input id="adminMaintModeToggle" type="checkbox"> <span>ENABLE MAINTENANCE FLAG</span>
-            </label>
-          </div></div>
-        </div>
-      </section>
+          </section>
+
+          <!-- SECTION 4: Rental Enquiries and Booking Management -->
+          <section class="section section--compact bg-precision-slate" aria-labelledby="adminEnqTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">04 // QUOTE APPROVAL QUEUE</span>
+                  <h2 id="adminEnqTitle">Customer Rental Enquiries</h2>
+                </div>
+              </div>
+
+              <div class="dash-toolbar">
+                <div class="dash-filter-pills" id="adminEnqFilterBar" role="group" aria-label="Filter customer enquiries by status">
+                  <button type="button" class="dash-filter-pill is-active" data-admin-enq-filter="All">All Quotes</button>
+                  <button type="button" class="dash-filter-pill" data-admin-enq-filter="Pending Review">Pending Review</button>
+                  <button type="button" class="dash-filter-pill" data-admin-enq-filter="Approved">Approved</button>
+                  <button type="button" class="dash-filter-pill" data-admin-enq-filter="Declined">Declined</button>
+                </div>
+                <span id="adminEnqCountLabel" class="dash-count-badge">0 Enquiries</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Ref ID</th><th>Customer</th><th>Requested Machine</th><th>Estimate</th><th>Status</th><th>Decision</th></tr></thead>
+                  <tbody id="adminEnquiriesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: Leasing Agreement Management -->
+          <section class="section section--compact bg-steel-vault" aria-labelledby="adminAgrTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1.1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">05 // ACTIVE CONTRACTS</span>
+                  <h2 id="adminAgrTitle">Enterprise Leasing Agreements</h2>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Contract ID</th><th>Company</th><th>Machine</th><th>End Date</th><th>Monthly Rate</th><th>Status</th></tr></thead>
+                  <tbody id="adminAgreementsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 6: Payment and Invoice Tracking -->
+          <section class="section section--compact bg-precision-slate" aria-labelledby="adminPayTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">06 // BILLING &amp; PAYMENT LEDGER</span>
+                  <h2 id="adminPayTitle">Payments &amp; Invoice Tracking</h2>
+                </div>
+              </div>
+
+              <div class="dash-kpi-grid dash-kpi-grid--3">
+                <div class="dash-kpi-card">
+                  <div class="dash-kpi-card__top"><span class="dash-kpi-card__tag">TOTAL INVOICED</span><span class="dash-kpi-card__delta">GROSS</span></div>
+                  <strong id="admKpiInvoiced" class="kpi-card__num">$0</strong>
+                  <span class="dash-kpi-card__sub">Cumulative demo lease statements</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--ready">
+                  <div class="dash-kpi-card__top"><span class="dash-kpi-card__tag">COLLECTED (PAID)</span><span id="admCollectionRate" class="dash-kpi-card__delta dash-kpi-card__delta--ready">0%</span></div>
+                  <strong id="admKpiCollected" class="kpi-card__num text-amber">$0</strong>
+                  <span class="dash-kpi-card__sub">Cleared enterprise settlements</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--copper">
+                  <div class="dash-kpi-card__top"><span class="dash-kpi-card__tag">OUTSTANDING</span><span class="dash-kpi-card__delta">NET-15</span></div>
+                  <strong id="admKpiOutstanding" class="kpi-card__num">$0</strong>
+                  <span class="dash-kpi-card__sub">Open receivables awaiting payment</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Invoice ID</th><th>Date</th><th>Agreement</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="adminInvoiceBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 7: Customer Records and Administrative Settings -->
+          <section class="section section--compact bg-copper-conduit" aria-labelledby="adminCustTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1.1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">07 // ACCOUNTS &amp; SYSTEM CONTROLS</span>
+                  <h2 id="adminCustTitle">Customer Records &amp; Portal Settings</h2>
+                </div>
+              </div>
+
+              <div class="dash-governance-split">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Account ID</th><th>Operator</th><th>Organization</th><th>Tier</th><th>Active Units</th><th>YTD Volume</th></tr></thead>
+                    <tbody id="adminCustomersBody"></tbody>
+                  </table>
+                </div>
+
+                <div class="panel"><div class="panel__body" style="display:grid;grid-template-columns:minmax(0,1fr);gap:0.95rem;">
+                  <div>
+                    <span class="mono text-amber" style="font-size:0.68rem;letter-spacing:0.12em;">SYSTEM GOVERNANCE</span>
+                    <h3 style="margin-top:0.25rem;">Maintenance Flag Control</h3>
+                    <p style="font-size:0.86rem;margin-top:0.35rem;">Toggles the live <code>SYS // MAINT</code> alert pill in the global header bar linking directly to the System Maintenance Console.</p>
+                  </div>
+
+                  <label for="adminMaintModeToggle" class="dash-switch-row">
+                    <div>
+                      <strong class="mono" style="font-size:0.74rem;display:block;">ENABLE MAINTENANCE FLAG</strong>
+                      <span id="adminMaintStatusText" class="text-muted" style="font-size:0.76rem;">Standard nominal operation</span>
+                    </div>
+                    <span class="dash-switch">
+                      <input id="adminMaintModeToggle" type="checkbox">
+                      <span class="dash-switch__track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+
+                  <div style="display:grid;gap:0.45rem;">
+                    <a href="system-maintenance.html" class="btn btn--metal btn--sm">Maintenance Console &rarr;</a>
+                    <a href="user-dashboard.html" class="btn btn--ghost btn--sm">Client Portal View &rarr;</a>
+                  </div>
+                </div></div>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

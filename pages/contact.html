@@ -17,13 +17,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
-  <script defer src="../js/store.js"></script>
+  <script defer src="../js/store.js?v=20261210"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
   <script defer src="../js/editorial.js"></script>
-  <script defer src="../js/ui.js"></script>
-  <script defer src="../js/pages.js"></script>
+  <script defer src="../js/ui.js?v=20261210"></script>
+  <script defer src="../js/pages.js?v=20261210"></script>
 </head>
 <body data-page="contact">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -110,16 +110,16 @@
             <h2 id="contactFormTitle" data-text-mask>Send an Engineering or Fleet Enquiry</h2>
           </div>
         </div>
-        <form id="contactMainForm" class="panel" novalidate data-reveal>
+        <form id="contactMainForm" class="panel" autocomplete="off" novalidate data-reveal>
           <div class="panel__body form-grid">
             <div class="field">
               <label for="contactName" class="field__label">Full Name *</label>
-              <input id="contactName" type="text" class="field__input" placeholder="Elena Rostova" required>
+              <input id="contactName" type="text" class="field__input" placeholder="Elena Rostova" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="contactEmail" class="field__label">Work Email *</label>
-              <input id="contactEmail" type="email" class="field__input" placeholder="e.rostova@nordicsteel.de" required>
+              <input id="contactEmail" type="email" class="field__input" placeholder="e.rostova@nordicsteel.example" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">

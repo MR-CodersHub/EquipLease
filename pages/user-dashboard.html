@@ -34,170 +34,307 @@
     <div class="dash-layout">
       <aside class="dash-sidebar" aria-label="Customer portal navigation">
         <div class="dash-sidebar__inner">
-          <div class="dash-sidebar__brand">
-            <span class="dash-sidebar__mark dash-sidebar__mark--logo"><img src="../assets/images/favicon.svg" alt="" width="40" height="40"></span>
-            <span class="dash-sidebar__brand-meta">
-              <strong>MY PORTAL</strong>
-              <span class="mono">CLIENT ACCESS</span>
-            </span>
+          <div class="dash-sidebar__profile">
+            <div class="dash-sidebar__profile-top">
+              <div class="dash-sidebar__avatar" id="sideUserAvatar">ML</div>
+              <div class="dash-sidebar__brand-meta">
+                <strong id="sideUserName">Marcus Louis</strong>
+                <span class="mono" id="sideUserSub">Apex Civil Infrastructure Ltd</span>
+              </div>
+            </div>
+            <div class="dash-sidebar__status-row">
+              <div class="dash-sidebar__live">TELEMETRY LIVE</div>
+              <span class="dash-sidebar__tier">TIER-1</span>
+            </div>
           </div>
+
+          <div class="dash-sidebar__meter">
+            <div class="dash-sidebar__meter-head">
+              <span>Fleet Allocation</span>
+              <strong id="sideUserAllocPct">72%</strong>
+            </div>
+            <div class="strength-meter">
+              <div class="strength-meter__bar" id="sideUserAllocBar" style="width:72%;background:var(--amber);"></div>
+            </div>
+          </div>
+
           <nav class="dash-sidebar__nav" aria-label="Portal sections">
-            <a href="#dashUserName" class="dash-nav-link is-active"><span class="dash-nav-link__idx">01</span> Overview</a>
-            <a href="#userEnqTitle" class="dash-nav-link"><span class="dash-nav-link__idx">02</span> Enquiries</a>
-            <a href="#userAgrTitle" class="dash-nav-link"><span class="dash-nav-link__idx">03</span> Active Rentals</a>
-            <a href="#userHistTitle" class="dash-nav-link"><span class="dash-nav-link__idx">04</span> History</a>
-            <a href="#userInvTitle" class="dash-nav-link"><span class="dash-nav-link__idx">05</span> Invoices</a>
-            <a href="#userPrefTitle" class="dash-nav-link"><span class="dash-nav-link__idx">06</span> Settings</a>
+            <a href="#dashUserName" class="dash-nav-link is-active">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">01</span> Overview</span>
+            </a>
+            <a href="#userEnqTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">02</span> Enquiries</span>
+              <span class="dash-nav-badge" id="sideUserEnqBadge">0</span>
+            </a>
+            <a href="#userAgrTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">03</span> Rentals</span>
+              <span class="dash-nav-badge" id="sideUserAgrBadge">0</span>
+            </a>
+            <a href="#userHistTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">04</span> History</span>
+            </a>
+            <a href="#userInvTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">05</span> Invoices</span>
+            </a>
+            <a href="#userPrefTitle" class="dash-nav-link">
+              <span class="dash-nav-link__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span>
+              <span class="dash-nav-link__label"><span class="dash-nav-link__idx">06</span> Settings</span>
+            </a>
           </nav>
-          <div class="dash-sidebar__foot">
-            <a href="quote.html"><span>New Quote</span><span>&rarr;</span></a>
-            <a href="catalog.html"><span>Fleet Catalog</span><span>&rarr;</span></a>
-            <a href="contact.html"><span>Support Desk</span><span>&rarr;</span></a>
+
+          <div class="dash-sidebar__dock">
+            <a href="quote.html" class="btn btn--primary btn--sm dash-sidebar__dock-btn">+ Configure Quote</a>
+            <div class="dash-sidebar__foot">
+              <a href="catalog.html"><span>Catalog</span><span>&rarr;</span></a>
+              <a href="plans.html"><span>Plans</span><span>&rarr;</span></a>
+              <a href="contact.html"><span>Support</span><span>&rarr;</span></a>
+            </div>
           </div>
         </div>
       </aside>
+
       <div class="dash-content">
         <div id="userDashboardRoot">
-      <!-- SECTION 1: Personalized Customer Overview -->
-      <section class="section section--compact section-photo" aria-labelledby="dashUserName">
-        <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
-          <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-64-refinery.jpg');"></div>
-          <div class="photo-scrim photo-scrim--obsidian"></div>
-        </div>
-        <div class="section-watermark" aria-hidden="true">PORTAL</div>
-        <div class="container">
-          <div id="userAuthNotice"></div>
-          <div class="section-header" style="margin-bottom:1.5rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">01 // CLIENT TELEMETRY PORTAL</span>
-              <h1 id="dashUserName" style="font-size:var(--text-2xl);" data-text-mask>Operator Workspace</h1>
-              <p id="dashUserMeta" class="mono text-amber" style="font-size:0.82rem;">ENTERPRISE FLEET ACCOUNT</p>
+          <!-- SECTION 1: Personalized Customer Overview -->
+          <section class="section section--compact section-photo" aria-labelledby="dashUserName">
+            <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+              <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-64-refinery.jpg');"></div>
+              <div class="photo-scrim photo-scrim--obsidian"></div>
             </div>
-            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-              <a href="quote.html" class="btn btn--primary btn--sm">+ New Equipment Quote</a>
-              <button type="button" id="userLogoutBtn" class="btn btn--ghost btn--sm">Sign Out</button>
-            </div>
-          </div>
+            <div class="section-watermark" aria-hidden="true">PORTAL</div>
+            <div class="container">
+              <div id="userAuthNotice"></div>
 
-          <div class="kpi-strip">
-            <div class="kpi-card"><span class="mono text-muted">OPEN ENQUIRIES</span><strong id="kpiUserEnq" class="kpi-card__num">0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">ACTIVE CONTRACTS</span><strong id="kpiUserAgr" class="kpi-card__num">0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">DEMO LEDGER YTD</span><strong id="kpiUserSpend" class="kpi-card__num">$0</strong></div>
-            <div class="kpi-card"><span class="mono text-muted">CREDIT LINE</span><strong class="kpi-card__num text-amber">$250K</strong></div>
-          </div>
-
-          <div class="webgl-stage webgl-stage--compact webgl-stage--cobalt" style="height:200px;margin-top:1.15rem;">
-            <div class="webgl-hud-top"><span class="spec-badge">3D SITE TELEMETRY UTILIZATION MATRIX</span></div>
-            <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="1.6,2.2,1.1,2.6,1.9" data-webgl-zoom="5.4" aria-label="Interactive 3D fleet utilization bars"></canvas>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: Rental Enquiries and Status Tracking -->
-      <section class="section section--compact bg-abyss-clean" aria-labelledby="userEnqTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">02 // DISPATCH PIPELINE</span>
-              <h2 id="userEnqTitle">Rental Enquiries &amp; Live Status</h2>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Ref ID</th><th>Machinery &amp; Plan</th><th>Delivery Site</th><th>Est. Value</th><th>Status</th></tr></thead>
-              <tbody id="userEnquiriesBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: Active Rental Agreements -->
-      <section class="section section--compact section-photo" aria-labelledby="userAgrTitle">
-        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
-          <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-18-pool.jpg');"></div>
-          <div class="photo-scrim photo-scrim--cobalt"></div>
-        </div>
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">03 // DEPLOYED ASSETS</span>
-              <h2 id="userAgrTitle" data-text-mask>Active Rental Agreements &amp; Hour Meters</h2>
-            </div>
-          </div>
-          <div id="userAgreementsGrid" class="grid grid-3"></div>
-        </div>
-      </section>
-
-      <!-- SECTION 4: Equipment Booking History -->
-      <section class="section section--compact bg-precision-slate" aria-labelledby="userHistTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">04 // ARCHIVE</span>
-              <h2 id="userHistTitle">Completed Booking History</h2>
-            </div>
-            <div class="field" style="width:min(100%, 280px);">
-              <label for="historyFilterInput" class="sr-only">Filter booking history</label>
-              <input id="historyFilterInput" type="search" class="field__input" placeholder="Search booking ID, unit or site...">
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Booking Ref</th><th>Machine Unit</th><th>Period</th><th>Site</th><th>Billed</th><th>Action</th></tr></thead>
-              <tbody id="userHistoryBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: Payment Records and Invoices -->
-      <section class="section section--compact bg-steel-vault" aria-labelledby="userInvTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">05 // DEMO BILLING RECORDS</span>
-              <h2 id="userInvTitle">Payment Ledger &amp; Invoices</h2>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>Invoice ID</th><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th>Preview</th></tr></thead>
-              <tbody id="userInvoicesBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 6: Profile, Preferences and Account Settings -->
-      <section class="section section--compact bg-abyss-clean" aria-labelledby="userPrefTitle">
-        <div class="container">
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <div class="section-header__titles">
-              <span class="eyebrow">06 // OPERATOR SETTINGS</span>
-              <h2 id="userPrefTitle">Profile &amp; Telemetry Preferences</h2>
-            </div>
-          </div>
-          <form id="userProfileForm" class="panel">
-            <div class="panel__body form-grid">
-              <div class="field">
-                <label for="profileName" class="field__label">Account Name</label>
-                <input id="profileName" type="text" class="field__input">
+              <div class="dash-hero-head">
+                <div class="dash-hero-identity">
+                  <span class="eyebrow">01 // CLIENT TELEMETRY PORTAL</span>
+                  <h1 id="dashUserName" style="font-size:var(--text-2xl);" data-text-mask>Marcus Louis</h1>
+                  <div class="dash-hero-meta">
+                    <p id="dashUserMeta" class="mono text-amber" style="font-size:0.82rem;">Apex Civil Infrastructure Ltd // Enterprise Tier-1</p>
+                    <span class="status-pill status-pill--available">SLA 4H ACTIVE</span>
+                  </div>
+                </div>
+                <div class="dash-hero-actions">
+                  <a href="quote.html" class="btn btn--primary btn--sm">+ New Equipment Quote</a>
+                  <button type="button" id="userLogoutBtn" class="btn btn--ghost btn--sm">Sign Out</button>
+                </div>
               </div>
-              <div class="field">
-                <label for="profileCompany" class="field__label">Company Entity</label>
-                <input id="profileCompany" type="text" class="field__input">
+
+              <div class="dash-kpi-grid">
+                <div class="dash-kpi-card">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">OPEN ENQUIRIES</span>
+                    <span class="dash-kpi-card__delta">PIPELINE</span>
+                  </div>
+                  <strong id="kpiUserEnq" class="kpi-card__num">0</strong>
+                  <span class="dash-kpi-card__sub">Quotes in active dispatch review</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--ready">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">ACTIVE CONTRACTS</span>
+                    <span class="dash-kpi-card__delta dash-kpi-card__delta--ready">DEPLOYED</span>
+                  </div>
+                  <strong id="kpiUserAgr" class="kpi-card__num">0</strong>
+                  <span class="dash-kpi-card__sub">Telemetry hour-metered units</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--copper">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">DEMO LEDGER YTD</span>
+                    <span class="dash-kpi-card__delta">NET-15</span>
+                  </div>
+                  <strong id="kpiUserSpend" class="kpi-card__num">$0</strong>
+                  <span class="dash-kpi-card__sub">Settled &amp; invoiced obligations</span>
+                </div>
+                <div class="dash-kpi-card dash-kpi-card--info">
+                  <div class="dash-kpi-card__top">
+                    <span class="dash-kpi-card__tag">CREDIT LINE</span>
+                    <span class="dash-kpi-card__delta">TIER-1</span>
+                  </div>
+                  <strong class="kpi-card__num text-amber">$250K</strong>
+                  <span class="dash-kpi-card__sub">Pre-approved enterprise fleet limit</span>
+                </div>
               </div>
-              <div class="field field--full">
-                <label for="profileEmail" class="field__label">Dispatch Email</label>
-                <input id="profileEmail" type="email" class="field__input" readonly>
-              </div>
-              <div class="field field--full" style="display:flex;justify-content:flex-end;">
-                <button type="submit" class="btn btn--primary">Save Preferences</button>
+
+              <div class="dash-split-hero">
+                <div class="webgl-stage webgl-stage--compact webgl-stage--cobalt dash-webgl-frame">
+                  <div class="webgl-hud-top">
+                    <span class="spec-badge">3D SITE TELEMETRY UTILIZATION MATRIX</span>
+                    <span class="spec-badge">DRAG TO ORBIT</span>
+                  </div>
+                  <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="1.6,2.2,1.1,2.6,1.9" data-webgl-zoom="5.4" aria-label="Interactive 3D fleet utilization bars"></canvas>
+                </div>
+
+                <div class="panel"><div class="panel__body dash-readiness-card">
+                  <div>
+                    <span class="mono text-amber" style="font-size:0.68rem;letter-spacing:0.12em;">DISPATCH READINESS</span>
+                    <h3 style="margin-top:0.25rem;">Account Operations Profile</h3>
+                  </div>
+                  <div class="dash-readiness-list">
+                    <div class="dash-readiness-row"><span class="text-muted">Primary Mega-Depot</span><strong class="mono">Houston #01</strong></div>
+                    <div class="dash-readiness-row"><span class="text-muted">Priority Swap SLA</span><strong class="mono text-amber">4 Hours Max</strong></div>
+                    <div class="dash-readiness-row"><span class="text-muted">Damage Waiver Shield</span><strong class="mono">Active (+8%)</strong></div>
+                    <div class="dash-readiness-row"><span class="text-muted">Assigned Officer</span><strong class="mono">J. Miller</strong></div>
+                  </div>
+                  <div>
+                    <div class="mono" style="display:flex;justify-content:space-between;font-size:0.68rem;margin-bottom:0.3rem;">
+                      <span>CREDIT FACILITY HEADROOM</span>
+                      <span id="userCreditPct" class="text-amber">7% USED</span>
+                    </div>
+                    <div class="strength-meter"><div id="userCreditBar" class="strength-meter__bar" style="width:7%;background:var(--amber);"></div></div>
+                  </div>
+                </div></div>
               </div>
             </div>
-          </form>
-        </div>
-      </section>
+          </section>
+
+          <!-- SECTION 2: Rental Enquiries and Status Tracking -->
+          <section class="section section--compact bg-abyss-clean" aria-labelledby="userEnqTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">02 // DISPATCH PIPELINE</span>
+                  <h2 id="userEnqTitle">Rental Enquiries &amp; Live Status</h2>
+                </div>
+                <a href="quote.html" class="btn btn--metal btn--sm">+ Request New Quote</a>
+              </div>
+
+              <div class="dash-toolbar">
+                <div class="dash-filter-pills" id="userEnqFilterBar" role="group" aria-label="Filter rental enquiries by status">
+                  <button type="button" class="dash-filter-pill is-active" data-user-enq-filter="All">All Enquiries</button>
+                  <button type="button" class="dash-filter-pill" data-user-enq-filter="Pending Review">Pending Review</button>
+                  <button type="button" class="dash-filter-pill" data-user-enq-filter="Approved">Approved</button>
+                  <button type="button" class="dash-filter-pill" data-user-enq-filter="Declined">Declined</button>
+                </div>
+                <span id="userEnqCountLabel" class="dash-count-badge">0 Records</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Ref ID</th><th>Machinery &amp; Plan</th><th>Delivery Site</th><th>Est. Value</th><th>Status</th></tr></thead>
+                  <tbody id="userEnquiriesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: Active Rental Agreements -->
+          <section class="section section--compact section-photo" aria-labelledby="userAgrTitle">
+            <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+              <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-18-pool.jpg');"></div>
+              <div class="photo-scrim photo-scrim--cobalt"></div>
+            </div>
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1.25rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">03 // DEPLOYED ASSETS</span>
+                  <h2 id="userAgrTitle" data-text-mask>Active Rental Agreements &amp; Hour Meters</h2>
+                </div>
+                <a href="maintenance.html" class="btn btn--ghost btn--sm">Dispatch Field Tech &rarr;</a>
+              </div>
+              <div id="userAgreementsGrid" class="grid grid-3"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: Equipment Booking History -->
+          <section class="section section--compact bg-precision-slate" aria-labelledby="userHistTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1.1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">04 // ARCHIVE</span>
+                  <h2 id="userHistTitle">Completed Booking History</h2>
+                </div>
+                <div class="field" style="width:min(100%, 300px);">
+                  <label for="historyFilterInput" class="sr-only">Filter booking history</label>
+                  <input id="historyFilterInput" type="search" class="field__input" placeholder="Search booking ID, unit or site...">
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Booking Ref</th><th>Machine Unit</th><th>Period</th><th>Site</th><th>Billed</th><th>Action</th></tr></thead>
+                  <tbody id="userHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 5: Payment Records and Invoices -->
+          <section class="section section--compact bg-steel-vault" aria-labelledby="userInvTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">05 // DEMO BILLING RECORDS</span>
+                  <h2 id="userInvTitle">Payment Ledger &amp; Invoices</h2>
+                </div>
+              </div>
+
+              <div class="dash-summary-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+                <div class="dash-summary-tile"><span>Total Statements</span><strong id="userInvTotalCount">0</strong></div>
+                <div class="dash-summary-tile dash-summary-tile--ready"><span>Settled Volume</span><strong id="userInvPaidAmt" class="text-amber">$0</strong></div>
+                <div class="dash-summary-tile dash-summary-tile--site"><span>Open Balance</span><strong id="userInvDueAmt">$0</strong></div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Invoice ID</th><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th>Preview</th></tr></thead>
+                  <tbody id="userInvoicesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 6: Profile, Preferences and Account Settings -->
+          <section class="section section--compact bg-abyss-clean" aria-labelledby="userPrefTitle">
+            <div class="container">
+              <div class="section-header" style="margin-bottom:1.25rem;">
+                <div class="section-header__titles">
+                  <span class="eyebrow">06 // OPERATOR SETTINGS</span>
+                  <h2 id="userPrefTitle">Profile &amp; Telemetry Preferences</h2>
+                </div>
+              </div>
+
+              <div class="dash-settings-split">
+                <div class="panel dash-id-card"><div class="panel__body" style="display:grid;gap:0.9rem;">
+                  <div style="display:flex;align-items:center;gap:0.85rem;">
+                    <div id="profileBadgeInitials" class="dash-id-avatar">ML</div>
+                    <div style="min-width:0;">
+                      <strong id="profileCardName" style="display:block;font-family:var(--font-display);font-size:1.15rem;">Marcus Louis</strong>
+                      <span id="profileCardCompany" class="mono text-amber" style="font-size:0.72rem;word-break:break-word;">Apex Civil Infrastructure Ltd</span>
+                    </div>
+                  </div>
+                  <div class="dash-readiness-list">
+                    <div class="dash-readiness-row"><span class="text-muted">Portal Identity</span><span id="profileCardEmail" class="mono">client@equiplease.io</span></div>
+                    <div class="dash-readiness-row"><span class="text-muted">Account Tier</span><span class="spec-badge">ENTERPRISE TIER-1</span></div>
+                    <div class="dash-readiness-row"><span class="text-muted">Storage Scope</span><span class="mono">Browser Demo State</span></div>
+                  </div>
+                </div></div>
+
+                <form id="userProfileForm" class="panel" autocomplete="off">
+                  <div class="panel__body form-grid">
+                    <div class="field">
+                      <label for="profileName" class="field__label">Account Name</label>
+                      <input id="profileName" type="text" class="field__input" autocomplete="off">
+                    </div>
+                    <div class="field">
+                      <label for="profileCompany" class="field__label">Company Entity</label>
+                      <input id="profileCompany" type="text" class="field__input" autocomplete="off">
+                    </div>
+                    <div class="field field--full">
+                      <label for="profileEmail" class="field__label">Dispatch Email</label>
+                      <input id="profileEmail" type="email" class="field__input" autocomplete="off" readonly>
+                    </div>
+                    <div class="field field--full" style="display:flex;justify-content:flex-end;">
+                      <button type="submit" class="btn btn--primary">Save Preferences</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>

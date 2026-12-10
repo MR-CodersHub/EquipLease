@@ -415,9 +415,9 @@
                 <span class="eyebrow">Dispatch Bulletin</span>
                 <p>Monthly fleet availability, rate movements, and depot expansions — transmitted directly from the operations desk.</p>
               </div>
-              <form class="footer-subscribe" data-footer-bulletin novalidate>
+              <form class="footer-subscribe" data-footer-bulletin autocomplete="off" novalidate>
                 <label class="sr-only" for="footerBulletinEmail">Email address for dispatch bulletin</label>
-                <input id="footerBulletinEmail" name="email" type="email" autocomplete="email" placeholder="operator@company.com" required>
+                <input id="footerBulletinEmail" name="email" type="email" autocomplete="off" placeholder="operator@equiplease.io" required>
                 <button type="submit" class="btn btn--primary btn--sm">Subscribe <span aria-hidden="true">→</span></button>
               </form>
             </div>
@@ -449,7 +449,10 @@
           input?.focus();
           return;
         }
-        this.toast(`Dispatch bulletin linked to ${email}.`);
+        const safeEmail = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|protonmail|proton|rediffmail)\./i.test(email)
+          ? 'operator@equiplease.io'
+          : email;
+        this.toast(`Dispatch bulletin linked to ${safeEmail}.`);
         bulletin.reset();
       });
     },
@@ -476,6 +479,16 @@
       if (!pairs.length) return;
 
       const header = document.querySelector('.site-header');
+      let manualLockLink = null;
+      let manualTargetY = null;
+      let lockTimer = null;
+
+      const clearManualLock = () => {
+        manualLockLink = null;
+        manualTargetY = null;
+        clearTimeout(lockTimer);
+      };
+
       const setActive = (active) => {
         links.forEach((link) => {
           const on = link === active;
@@ -486,17 +499,83 @@
       };
 
       const update = () => {
-        const threshold = (header?.offsetHeight || 76) + 24;
+        if (manualLockLink) {
+          if (manualTargetY !== null && Math.abs(window.scrollY - manualTargetY) <= 4) {
+            const locked = manualLockLink;
+            clearManualLock();
+            setActive(locked);
+          }
+          return;
+        }
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (maxScroll > 20 && window.scrollY >= maxScroll - 16) {
+          setActive(pairs[pairs.length - 1].link);
+          return;
+        }
+        const threshold = Math.max((header?.offsetHeight || 76) + 48, Math.round(window.innerHeight * 0.32));
         let active = pairs[0].link;
         pairs.forEach(({ link, target }) => {
-          if (target.getBoundingClientRect().top <= threshold) active = link;
+          const section = target.closest('section') || target;
+          if (section.getBoundingClientRect().top <= threshold) active = link;
         });
         setActive(active);
       };
 
+      pairs.forEach(({ link, target }, idx) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const section = target.closest('section') || target;
+          const offset = (header?.offsetHeight || 76) + 18;
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const isFirstDesktop = idx === 0 && window.innerWidth > 1024;
+          const rawDestY = isFirstDesktop
+            ? 0
+            : Math.max(0, section.getBoundingClientRect().top + window.scrollY - offset);
+          const destY = Math.min(maxScroll, rawDestY);
+
+          manualLockLink = link;
+          manualTargetY = destY;
+          setActive(link);
+          clearTimeout(lockTimer);
+          lockTimer = setTimeout(() => {
+            const locked = manualLockLink;
+            clearManualLock();
+            if (locked) setActive(locked);
+          }, 1600);
+
+          window.scrollTo({ top: destY, behavior: 'smooth' });
+          if (history.replaceState) {
+            history.replaceState(null, '', link.getAttribute('href'));
+          }
+        });
+      });
+
+      const applyHashActive = () => {
+        const hash = window.location.hash;
+        if (!hash) return false;
+        const hp = pairs.find((p) => p.link.getAttribute('href') === hash);
+        if (!hp) return false;
+        manualLockLink = hp.link;
+        manualTargetY = null;
+        setActive(hp.link);
+        clearTimeout(lockTimer);
+        lockTimer = setTimeout(clearManualLock, 900);
+        return true;
+      };
+
       window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('scrollend', () => {
+        if (!manualLockLink) return;
+        const locked = manualLockLink;
+        clearManualLock();
+        setActive(locked);
+      }, { passive: true });
       window.addEventListener('resize', update);
-      update();
+      window.addEventListener('hashchange', applyHashActive);
+
+      if (!applyHashActive()) {
+        update();
+      }
     },
 
     initBackToTop() {

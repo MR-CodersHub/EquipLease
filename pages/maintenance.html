@@ -17,13 +17,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
-  <script defer src="../js/store.js"></script>
+  <script defer src="../js/store.js?v=20261210"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
   <script defer src="../js/editorial.js"></script>
-  <script defer src="../js/ui.js"></script>
-  <script defer src="../js/pages.js"></script>
+  <script defer src="../js/ui.js?v=20261210"></script>
+  <script defer src="../js/pages.js?v=20261210"></script>
 </head>
 <body data-page="maintenance">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -317,7 +317,7 @@
             <h2 id="maintFormTitle" data-text-mask>Dispatch Field Technician</h2>
           </div>
         </div>
-        <form id="maintenanceTicketForm" class="panel" novalidate data-reveal>
+        <form id="maintenanceTicketForm" class="panel" autocomplete="off" novalidate data-reveal>
           <div class="panel__body form-grid">
             <div class="field">
               <label for="maintSerial" class="field__label">Fleet SKU or Serial *</label>
@@ -326,7 +326,7 @@
             </div>
             <div class="field">
               <label for="maintEmail" class="field__label">Site Supervisor Email *</label>
-              <input id="maintEmail" type="email" class="field__input" placeholder="site.lead@company.com" required>
+              <input id="maintEmail" type="email" class="field__input" placeholder="site.lead@apexcivil.example" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field field--full">

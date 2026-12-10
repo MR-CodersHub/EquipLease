@@ -34,13 +34,14 @@
     const textCol = isLight ? '#3E4859' : '#A1ACBE';
     const axisLineCol = isLight ? 'rgba(16,20,27,0.08)' : 'rgba(199,208,220,0.1)';
     const maxVal = Math.max(...values, 1) * 1.15;
-    const pad = { top: 24, right: 20, bottom: 38, left: 48 };
+    const compact = w < 320;
+    const pad = { top: 22, right: compact ? 12 : 20, bottom: 36, left: compact ? 36 : 48 };
     const cw = w - pad.left - pad.right;
     const ch = h - pad.top - pad.bottom;
 
     ctx.strokeStyle = axisLineCol;
     ctx.lineWidth = 1;
-    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.font = `${compact ? 9.5 : 11}px JetBrains Mono, monospace`;
     ctx.fillStyle = textCol;
     for (let i = 0; i <= 4; i++) {
       const y = pad.top + (ch / 4) * i;
@@ -710,7 +711,11 @@
       if (!isValidEmail(email.value)) { showFieldError(email, 'Enter a valid email.'); ok = false; } else showFieldError(email, '');
       if (msg.value.trim().length < 10) { showFieldError(msg, 'Please include project details (min 10 chars).'); ok = false; } else showFieldError(msg, '');
       if (!ok) return;
-      document.getElementById('contactOut').innerHTML = `<div class="banner banner--success"><strong>MESSAGE TRANSMITTED (DEMO)</strong> — Regional Desk will respond to ${email.value.trim()} within 2 business hours.</div>`;
+      const emailVal = email.value.trim();
+      const safeOutEmail = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|protonmail|proton|rediffmail)\./i.test(emailVal)
+        ? 'client@equiplease.io'
+        : emailVal;
+      document.getElementById('contactOut').innerHTML = `<div class="banner banner--success"><strong>MESSAGE TRANSMITTED (DEMO)</strong> — Regional Desk will respond to ${safeOutEmail} within 2 business hours.</div>`;
       ui.toast('Enquiry sent to EquipLease Desk.');
       e.target.reset();
     });
@@ -763,7 +768,7 @@
           return;
         }
         showFieldError(recEmail, '');
-        document.getElementById('recoveryOut').innerHTML = `<div class="banner banner--info">Demo recovery token dispatched to <strong>${recEmail.value.trim()}</strong>.</div>`;
+        document.getElementById('recoveryOut').innerHTML = `<div class="banner banner--info">Demo recovery token dispatched to <strong>${/@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|protonmail|proton|rediffmail)\./i.test(recEmail.value) ? 'client@equiplease.io' : recEmail.value.trim()}</strong>.</div>`;
       });
 
       loginForm.addEventListener('submit', (e) => {
@@ -773,7 +778,7 @@
         bannerEl.innerHTML = '';
 
         const res = store.login(emailEl.value, pwEl.value);
-        if (rememberEl?.checked) localStorage.setItem(store.STORAGE_KEYS.REMEMBER_EMAIL, emailEl.value.trim());
+        if (rememberEl?.checked) localStorage.setItem(store.STORAGE_KEYS.REMEMBER_EMAIL, res.user.email);
         else localStorage.removeItem(store.STORAGE_KEYS.REMEMBER_EMAIL);
 
         ui.toast(`Authenticated as ${res.user.name}. Redirecting to home...`);
@@ -823,13 +828,14 @@
         if (!terms.checked) terms.checked = true;
 
         const emailValue = email.value.trim();
-        const fallbackName = emailValue
+        const isPersonal = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|protonmail|proton|rediffmail)\./i.test(emailValue);
+        const fallbackName = emailValue && !isPersonal
           ? emailValue.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase())
-          : 'EquipLease Operator';
+          : 'Marcus Louis';
         const reg = store.registerCustomer({
-          fullName: name.value.trim() || fallbackName,
-          company: company.value.trim() || 'Independent Operator',
-          email: emailValue || `operator${Date.now()}@equiplease.local`,
+          fullName: isPersonal ? 'Marcus Louis' : (name.value.trim() || fallbackName),
+          company: company.value.trim() || 'Apex Civil Infrastructure Ltd',
+          email: isPersonal ? 'client@equiplease.io' : (emailValue || `operator${Date.now()}@equiplease.example`),
           phone: phone.value.trim(),
           password: pwEl.value
         });
@@ -867,44 +873,98 @@
     document.getElementById('profileCompany').value = session.company;
     document.getElementById('profileEmail').value = session.email;
 
+    const syncIdentityCard = (nameVal, companyVal, emailVal) => {
+      const displayName = String(nameVal || 'Marcus Louis').replace(/\s*\(Demo Preview\)/i, '').trim() || 'Marcus Louis';
+      const parts = displayName.split(/\s+/).filter(Boolean);
+      const initials = ((parts[0]?.[0] || 'M') + (parts[1]?.[0] || '')).toUpperCase();
+      const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setEl('profileBadgeInitials', initials);
+      setEl('profileCardName', nameVal || 'Marcus Louis');
+      setEl('profileCardCompany', companyVal || 'Apex Civil Infrastructure Ltd');
+      setEl('profileCardEmail', emailVal || 'client@equiplease.io');
+      setEl('sideUserAvatar', initials);
+      setEl('sideUserName', displayName);
+      setEl('sideUserSub', companyVal || 'Apex Civil Infrastructure Ltd');
+    };
+    syncIdentityCard(session.name, session.company, session.email);
+
     const enquiries = store.getEnquiries();
     const agreements = store.getAgreements();
     const invoices = store.getInvoices();
+    const isPaidInv = (inv) => String(inv.status || '').toLowerCase().includes('paid');
+    const totalSpend = invoices.reduce((a, b) => a + b.amount, 0);
+    const paidSpend = invoices.filter(isPaidInv).reduce((a, b) => a + b.amount, 0);
+    const dueSpend = totalSpend - paidSpend;
+    const creditPct = Math.min(100, Math.max(4, Math.round((totalSpend / 250000) * 100)));
 
     document.getElementById('kpiUserEnq').textContent = enquiries.length;
     document.getElementById('kpiUserAgr').textContent = agreements.length;
-    document.getElementById('kpiUserSpend').textContent = store.formatMoney(invoices.reduce((a, b) => a + b.amount, 0));
+    document.getElementById('kpiUserSpend').textContent = store.formatMoney(totalSpend);
+    const creditPctEl = document.getElementById('userCreditPct');
+    const creditBarEl = document.getElementById('userCreditBar');
+    if (creditPctEl) creditPctEl.textContent = `${creditPct}% UTILIZED`;
+    if (creditBarEl) creditBarEl.style.width = `${creditPct}%`;
 
-    document.getElementById('userEnquiriesBody').innerHTML = enquiries.map(e => `
-      <tr>
-        <td class="mono">${e.id}</td>
-        <td><strong>${e.equipmentName}</strong><br><span class="text-muted mono" style="font-size:0.74rem;">${e.planType} // ${e.durationDays}d</span></td>
-        <td>${e.location}</td>
-        <td class="mono">${store.formatMoney(e.estimatedTotal)}</td>
-        <td><span class="status-pill ${ui.statusClass(e.status)}">${e.status}</span></td>
-      </tr>
-    `).join('');
+    const setElText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    setElText('userInvTotalCount', String(invoices.length));
+    setElText('userInvPaidAmt', store.formatMoney(paidSpend));
+    setElText('userInvDueAmt', store.formatMoney(dueSpend));
+    setElText('sideUserEnqBadge', String(enquiries.length));
+    setElText('sideUserAgrBadge', String(agreements.length));
+    setElText('sideUserAllocPct', `${creditPct}%`);
+    const sideAllocBar = document.getElementById('sideUserAllocBar');
+    if (sideAllocBar) sideAllocBar.style.width = `${creditPct}%`;
+
+    let activeEnqStatus = 'All';
+    const renderUserEnquiries = () => {
+      const filtered = activeEnqStatus === 'All'
+        ? enquiries
+        : enquiries.filter(e => e.status === activeEnqStatus);
+      setElText('userEnqCountLabel', `${filtered.length} ${filtered.length === 1 ? 'Record' : 'Records'}`);
+      document.getElementById('userEnquiriesBody').innerHTML = filtered.length
+        ? filtered.map(e => `
+          <tr>
+            <td class="mono">${e.id}</td>
+            <td><strong>${e.equipmentName}</strong><br><span class="text-muted mono" style="font-size:0.74rem;">${e.planType} // ${e.durationDays}d</span></td>
+            <td>${e.location}</td>
+            <td class="mono">${store.formatMoney(e.estimatedTotal)}</td>
+            <td><span class="status-pill ${ui.statusClass(e.status)}">${e.status}</span></td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="5" class="mono text-muted" style="text-align:center;padding:1.4rem;">No rental enquiries matching "${activeEnqStatus}".</td></tr>`;
+    };
+    document.getElementById('userEnqFilterBar')?.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-user-enq-filter]');
+      if (!pill) return;
+      activeEnqStatus = pill.dataset.userEnqFilter;
+      document.querySelectorAll('[data-user-enq-filter]').forEach(b => b.classList.toggle('is-active', b === pill));
+      renderUserEnquiries();
+    });
+    renderUserEnquiries();
 
     document.getElementById('userAgreementsGrid').innerHTML = agreements.map(a => {
       const pct = Math.min(100, Math.round((a.hoursLogged / a.hoursLimit) * 100));
       return `
-        <div class="panel">
-          <div class="panel__body" style="display:grid;gap:0.85rem;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span class="mono text-amber">${a.id}</span>
+        <div class="panel dash-agreement-card">
+          <div class="panel__body dash-agreement-card__body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span class="mono text-amber" style="font-size:0.78rem;font-weight:700;">${a.id}</span>
               <span class="status-pill ${ui.statusClass(a.status)}">${a.status}</span>
             </div>
             <h3>${a.equipmentName}</h3>
-            <p class="mono" style="font-size:0.78rem;">SITE: ${a.site} // UNTIL ${a.endDate}</p>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.76rem;" class="mono">
-                <span>ENGINE TELEMETRY</span><span>${a.hoursLogged} / ${a.hoursLimit} HRS (${pct}%)</span>
-              </div>
-              <div class="strength-meter" style="margin-top:0.35rem;"><div class="strength-meter__bar" style="width:${pct}%;background:var(--amber);"></div></div>
+            <div class="dash-agreement-meta">
+              <div><span>DEPLOYED SITE</span><strong>${a.site}</strong></div>
+              <div><span>LEASE EXPIRY</span><strong>${a.endDate}</strong></div>
             </div>
-            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-              <button type="button" class="btn btn--metal btn--sm" data-extend-agr="${a.id}">Request +14d Extend</button>
-              <a href="${pageUrl('maintenance.html')}" class="btn btn--ghost btn--sm">Log Service</a>
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:0.4rem;font-size:0.7rem;" class="mono">
+                <span style="white-space:nowrap;">TELEMETRY</span><span class="text-amber" style="white-space:nowrap;">${a.hoursLogged} / ${a.hoursLimit} HRS (${pct}%)</span>
+              </div>
+              <div class="strength-meter" style="margin-top:0.38rem;"><div class="strength-meter__bar" style="width:${pct}%;background:var(--amber);"></div></div>
+            </div>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn--metal btn--sm" style="flex:1 1 auto;" data-extend-agr="${a.id}">Request +14d Extend</button>
+              <a href="${pageUrl('maintenance.html')}" class="btn btn--ghost btn--sm" style="flex:1 1 auto;">Log Service</a>
             </div>
           </div>
         </div>
@@ -960,6 +1020,11 @@
 
     document.getElementById('userProfileForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
+      syncIdentityCard(
+        document.getElementById('profileName')?.value,
+        document.getElementById('profileCompany')?.value,
+        document.getElementById('profileEmail')?.value
+      );
       ui.toast('Operator profile preferences saved locally.');
     });
 
@@ -983,9 +1048,27 @@
     const adminTier = curSession?.role === 'admin' ? curSession.tier : 'Fleet Commander';
     const adminMetaEl = document.getElementById('dashAdminMeta');
     if (adminMetaEl) adminMetaEl.textContent = `${adminName.toUpperCase()} // ${adminCompany} // ${adminTier}`;
+    const admParts = String(adminName || 'John Doe').trim().split(/\s+/).filter(Boolean);
+    const admInitials = ((admParts[0]?.[0] || 'J') + (admParts[1]?.[0] || '')).toUpperCase();
+    const sideAdmAvEl = document.querySelector('#adminDashboardRoot .dash-sidebar__avatar');
+    if (sideAdmAvEl) sideAdmAvEl.textContent = admInitials;
+    const sideAdmNameEl = document.getElementById('sideAdmName');
+    if (sideAdmNameEl) sideAdmNameEl.textContent = adminName;
+    const sideAdmSubEl = document.getElementById('sideAdmSub');
+    if (sideAdmSubEl) sideAdmSubEl.textContent = `${adminTier} // Ops`;
 
     const modal = document.getElementById('adminCrudModal');
     const crudForm = document.getElementById('adminCrudForm');
+    let activeInvCat = 'All';
+    let activeEnqStatus = 'All';
+
+    const statusDotClass = (status) => {
+      const s = String(status || '').toLowerCase();
+      if (s === 'available') return 'dash-matrix-dot--available';
+      if (s === 'on site') return 'dash-matrix-dot--rented';
+      if (s === 'reserved') return 'dash-matrix-dot--reserved';
+      return 'dash-matrix-dot--maint';
+    };
 
     const renderAll = () => {
       const equip = store.getEquipment();
@@ -996,43 +1079,74 @@
       const isPaidInvoice = (inv) => String(inv.status || '').toLowerCase().includes('paid');
       const invoicedTotal = invoices.reduce((s, i) => s + i.amount, 0);
       const collectedTotal = invoices.filter(isPaidInvoice).reduce((s, i) => s + i.amount, 0);
+      const collectionPct = invoicedTotal ? Math.round((collectedTotal / invoicedTotal) * 100) : 0;
+
+      const availCount = equip.filter(x => x.status === 'Available').length;
+      const maintCount = equip.filter(x => x.status === 'Maintenance').length;
+      const pendingEnqCount = enquiries.filter(x => x.status === 'Pending Review').length;
+      const readinessPct = equip.length ? Math.round(((equip.length - maintCount) / equip.length) * 100) : 0;
 
       document.getElementById('admKpiFleet').textContent = equip.length;
-      document.getElementById('admKpiAvail').textContent = equip.filter(x => x.status === 'Available').length;
-      document.getElementById('admKpiEnq').textContent = enquiries.filter(x => x.status === 'Pending Review').length;
+      document.getElementById('admKpiAvail').textContent = availCount;
+      document.getElementById('admKpiEnq').textContent = pendingEnqCount;
       document.getElementById('admKpiRev').textContent = store.formatMoney(agreements.reduce((s, a) => s + a.monthlyRate, 0));
       document.getElementById('admKpiInvoiced').textContent = store.formatMoney(invoicedTotal);
       document.getElementById('admKpiCollected').textContent = store.formatMoney(collectedTotal);
       document.getElementById('admKpiOutstanding').textContent = store.formatMoney(invoicedTotal - collectedTotal);
+      const rateBadge = document.getElementById('admCollectionRate');
+      if (rateBadge) rateBadge.textContent = `${collectionPct}% PAID`;
+
+      const setSideEl = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setSideEl('sideAdmInvBadge', String(equip.length));
+      setSideEl('sideAdmPendingBadge', String(pendingEnqCount));
+      setSideEl('sideAdmReadyPct', `${readinessPct}%`);
+      const sideReadyBar = document.getElementById('sideAdmReadyBar');
+      if (sideReadyBar) sideReadyBar.style.width = `${readinessPct}%`;
 
       drawBarChart(document.getElementById('adminRevenueChart'), ['JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], [184, 212, 198, 245, 268, 294], '$', '#FF8A00');
       const catCounts = ['Excavators', 'Cranes', 'Forklifts', 'Manufacturing', 'Lifting Systems'].map(c => equip.filter(x => x.category === c).length);
       drawBarChart(document.getElementById('adminCategoryChart'), ['EXCAV', 'CRANES', 'FORK', 'MFG', 'LIFT'], catCounts, '', '#C86D3B');
 
-      // CRUD Table
+      // CRUD Table with division pill + search
       const q = (document.getElementById('adminInvSearch')?.value || '').toLowerCase();
-      const filteredEquip = equip.filter(x => x.name.toLowerCase().includes(q) || x.sku.toLowerCase().includes(q) || x.category.toLowerCase().includes(q));
-      document.getElementById('adminInventoryBody').innerHTML = filteredEquip.map(item => `
-        <tr>
-          <td class="mono">${item.sku}</td>
-          <td><strong>${item.name}</strong><br><span class="mono text-muted" style="font-size:0.73rem;">${item.category} // ${item.depot}</span></td>
-          <td class="mono">${store.formatMoney(item.dailyRate)}/d</td>
-          <td><span class="status-pill ${ui.statusClass(item.status)}">${item.status}</span></td>
-          <td>
-            <div style="display:flex;gap:0.45rem;">
-              <button type="button" class="btn btn--metal btn--sm" data-edit-eq="${item.id}">Edit</button>
-              <button type="button" class="btn btn--ghost btn--sm" data-del-eq="${item.id}" style="color:var(--status-maint);">Delete</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      const filteredEquip = equip.filter(x =>
+        (activeInvCat === 'All' || x.category === activeInvCat) &&
+        (x.name.toLowerCase().includes(q) || x.sku.toLowerCase().includes(q) || x.category.toLowerCase().includes(q) || x.depot.toLowerCase().includes(q))
+      );
+      const invCountEl = document.getElementById('adminInvCountLabel');
+      if (invCountEl) invCountEl.textContent = `${filteredEquip.length} Units Shown`;
+      document.getElementById('adminInventoryBody').innerHTML = filteredEquip.length
+        ? filteredEquip.map(item => `
+          <tr>
+            <td class="mono">${item.sku}</td>
+            <td><strong>${item.name}</strong><br><span class="mono text-muted" style="font-size:0.73rem;">${item.category} // ${item.depot}</span></td>
+            <td class="mono">${store.formatMoney(item.dailyRate)}/d</td>
+            <td><span class="status-pill ${ui.statusClass(item.status)}">${item.status}</span></td>
+            <td>
+              <div style="display:flex;gap:0.45rem;">
+                <button type="button" class="btn btn--metal btn--sm" data-edit-eq="${item.id}">Edit</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-del-eq="${item.id}" style="color:var(--status-maint);">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="5" class="mono text-muted" style="text-align:center;padding:1.4rem;">No fleet units match current division or search filter.</td></tr>`;
 
-      // Availability Matrix
+      // Availability Matrix + Live Status Strip
+      const setStatText = (id, count) => { const el = document.getElementById(id); if (el) el.textContent = count; };
+      setStatText('admMatAvail', equip.filter(x => x.status === 'Available').length);
+      setStatText('admMatSite', equip.filter(x => x.status === 'On Site').length);
+      setStatText('admMatRes', equip.filter(x => x.status === 'Reserved').length);
+      setStatText('admMatMaint', equip.filter(x => x.status === 'Maintenance').length);
+
       document.getElementById('adminStatusMatrix').innerHTML = equip.map(item => `
-        <div class="panel">
-          <div class="panel__body" style="padding:1rem;display:grid;gap:0.65rem;">
-            <div class="mono text-amber" style="font-size:0.72rem;">${item.sku}</div>
-            <strong style="font-size:0.95rem;">${item.name}</strong>
+        <div class="panel dash-matrix-card">
+          <div class="panel__body">
+            <div class="dash-matrix-head">
+              <span class="mono text-amber" style="font-size:0.7rem;">${item.sku}</span>
+              <span class="dash-matrix-dot ${statusDotClass(item.status)}" aria-hidden="true"></span>
+            </div>
+            <strong style="font-size:0.92rem;line-height:1.22;">${item.name}</strong>
             <select class="field__select" data-status-eq="${item.id}" aria-label="Change status for ${item.name}">
               ${['Available', 'On Site', 'Reserved', 'Maintenance'].map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
             </select>
@@ -1040,22 +1154,29 @@
         </div>
       `).join('');
 
-      // Enquiries Queue
-      document.getElementById('adminEnquiriesBody').innerHTML = enquiries.map(e => `
-        <tr>
-          <td class="mono">${e.id}</td>
-          <td><strong>${e.customerName}</strong><br><span class="text-muted" style="font-size:0.78rem;">${e.company}</span></td>
-          <td>${e.equipmentName} (${e.durationDays}d)</td>
-          <td class="mono">${store.formatMoney(e.estimatedTotal)}</td>
-          <td><span class="status-pill ${ui.statusClass(e.status)}">${e.status}</span></td>
-          <td>
-            <div style="display:flex;gap:0.4rem;">
-              <button type="button" class="btn btn--primary btn--sm" data-enq-act="Approved" data-enq-id="${e.id}">Approve</button>
-              <button type="button" class="btn btn--ghost btn--sm" data-enq-act="Declined" data-enq-id="${e.id}">Decline</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      // Enquiries Queue with status filter pills
+      const filteredEnq = activeEnqStatus === 'All'
+        ? enquiries
+        : enquiries.filter(e => e.status === activeEnqStatus);
+      const enqCountEl = document.getElementById('adminEnqCountLabel');
+      if (enqCountEl) enqCountEl.textContent = `${filteredEnq.length} ${filteredEnq.length === 1 ? 'Enquiry' : 'Enquiries'}`;
+      document.getElementById('adminEnquiriesBody').innerHTML = filteredEnq.length
+        ? filteredEnq.map(e => `
+          <tr>
+            <td class="mono">${e.id}</td>
+            <td><strong>${e.customerName}</strong><br><span class="text-muted" style="font-size:0.78rem;">${e.company}</span></td>
+            <td>${e.equipmentName} (${e.durationDays}d)</td>
+            <td class="mono">${store.formatMoney(e.estimatedTotal)}</td>
+            <td><span class="status-pill ${ui.statusClass(e.status)}">${e.status}</span></td>
+            <td>
+              <div style="display:flex;gap:0.4rem;">
+                <button type="button" class="btn btn--primary btn--sm" data-enq-act="Approved" data-enq-id="${e.id}">Approve</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-enq-act="Declined" data-enq-id="${e.id}">Decline</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="6" class="mono text-muted" style="text-align:center;padding:1.4rem;">No enquiries in "${activeEnqStatus}" status.</td></tr>`;
 
       // Leasing Agreements
       document.getElementById('adminAgreementsBody').innerHTML = agreements.map(a => `
@@ -1110,6 +1231,7 @@
     };
 
     document.getElementById('adminAddEqBtn')?.addEventListener('click', () => openModal(null));
+    document.getElementById('sidebarAddEqBtn')?.addEventListener('click', () => openModal(null));
     document.getElementById('adminCloseModalBtn')?.addEventListener('click', () => modal.classList.remove('is-open'));
     document.getElementById('adminResetSeedBtn')?.addEventListener('click', () => {
       store.resetEquipmentSeed();
@@ -1118,6 +1240,22 @@
     });
 
     document.getElementById('adminInvSearch')?.addEventListener('input', renderAll);
+
+    document.getElementById('adminInvCatBar')?.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-admin-cat]');
+      if (!pill) return;
+      activeInvCat = pill.dataset.adminCat;
+      document.querySelectorAll('[data-admin-cat]').forEach(b => b.classList.toggle('is-active', b === pill));
+      renderAll();
+    });
+
+    document.getElementById('adminEnqFilterBar')?.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-admin-enq-filter]');
+      if (!pill) return;
+      activeEnqStatus = pill.dataset.adminEnqFilter;
+      document.querySelectorAll('[data-admin-enq-filter]').forEach(b => b.classList.toggle('is-active', b === pill));
+      renderAll();
+    });
 
     document.getElementById('adminInvoiceBody')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-inv-toggle]');
@@ -1214,9 +1352,15 @@
     const sysToggle = document.getElementById('adminMaintModeToggle');
     if (sysToggle) {
       const sys = store.getSystemSettings();
+      const statusTextEl = document.getElementById('adminMaintStatusText');
+      const syncMaintText = (on) => {
+        if (statusTextEl) statusTextEl.textContent = on ? 'Header alert flag active' : 'Standard nominal operation';
+      };
       sysToggle.checked = Boolean(sys.maintenanceBanner);
+      syncMaintText(sysToggle.checked);
       sysToggle.addEventListener('change', () => {
         store.saveSystemSettings({ ...sys, maintenanceBanner: sysToggle.checked });
+        syncMaintText(sysToggle.checked);
         ui.renderHeader();
         ui.toast(`Maintenance console indicator ${sysToggle.checked ? 'enabled' : 'disabled'}.`);
       });
@@ -1229,6 +1373,7 @@
 
     renderAll();
     window.addEventListener('resize', renderAll);
+    new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
   /* 10. 404 & SYSTEM MAINTENANCE */

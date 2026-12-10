@@ -17,13 +17,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
-  <script defer src="../js/store.js"></script>
+  <script defer src="../js/store.js?v=20261210"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
   <script defer src="../js/editorial.js"></script>
-  <script defer src="../js/ui.js"></script>
-  <script defer src="../js/pages.js"></script>
+  <script defer src="../js/ui.js?v=20261210"></script>
+  <script defer src="../js/pages.js?v=20261210"></script>
 </head>
 <body data-page="quote">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -50,7 +50,7 @@
       </div>
     </section>
 
-    <form id="quoteMasterForm" novalidate>
+    <form id="quoteMasterForm" autocomplete="off" novalidate>
       <!-- SECTION 2: Equipment Selection Interface -->
       <section class="section section--compact section-photo" aria-labelledby="quoteEquipTitle">
         <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
@@ -164,22 +164,22 @@
           <div class="panel" data-reveal><div class="panel__body form-grid">
             <div class="field">
               <label for="quoteContactName" class="field__label">Full Name *</label>
-              <input id="quoteContactName" type="text" class="field__input" placeholder="Marcus Louis" required>
+              <input id="quoteContactName" type="text" class="field__input" placeholder="Marcus Louis" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="quoteCompany" class="field__label">Company / Organization *</label>
-              <input id="quoteCompany" type="text" class="field__input" placeholder="Apex Civil Infrastructure Ltd" required>
+              <input id="quoteCompany" type="text" class="field__input" placeholder="Apex Civil Infrastructure Ltd" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="quoteEmail" class="field__label">Corporate Email *</label>
-              <input id="quoteEmail" type="email" class="field__input" placeholder="procurement@company.com" required>
+              <input id="quoteEmail" type="email" class="field__input" placeholder="procurement@apexcivil.example" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="quotePhone" class="field__label">Direct Dispatch Phone *</label>
-              <input id="quotePhone" type="tel" class="field__input" placeholder="+1 (713) 555-0148" required>
+              <input id="quotePhone" type="tel" class="field__input" placeholder="+1 (713) 555-0148" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field field--full" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">

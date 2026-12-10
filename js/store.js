@@ -7,15 +7,26 @@
 
   const STORAGE_KEYS = {
     THEME: 'equiplease_theme_v1',
-    USER: 'equiplease_session_v1',
-    REMEMBER_EMAIL: 'equiplease_remember_email',
+    USER: 'equiplease_session_v2',
+    REMEMBER_EMAIL: 'equiplease_remember_email_v2',
     INVENTORY: 'equiplease_inventory_v2',
-    ENQUIRIES: 'equiplease_enquiries_v2',
+    ENQUIRIES: 'equiplease_enquiries_v3',
     AGREEMENTS: 'equiplease_agreements_v2',
     INVOICES: 'equiplease_invoices_v1',
-    CUSTOMERS: 'equiplease_customers_v1',
+    CUSTOMERS: 'equiplease_customers_v2',
     SYS_SETTINGS: 'equiplease_sys_settings_v1'
   };
+
+  // Clear legacy session/contact cache keys so old user inputs never persist in demo UI
+  [
+    'equiplease_session_v1',
+    'equiplease_remember_email',
+    'equiplease_registered_users',
+    'equiplease_enquiries_v2',
+    'equiplease_customers_v1'
+  ].forEach((legacyKey) => {
+    try { localStorage.removeItem(legacyKey); } catch { /* ignore */ }
+  });
 
   /* 24 Unique Verified Editorial Images (Zero overlap with catalog/gallery URLs) */
   const EDITORIAL_IMAGES = {
@@ -461,7 +472,7 @@
       id: 'ENQ-2026-862',
       customerName: 'Elena Rostova',
       company: 'Nordic Steel Fabrication GmbH',
-      email: 'e.rostova@nordicsteel.de',
+      email: 'e.rostova@nordicsteel.example',
       equipmentId: 'eq-dmu50e-cnc',
       equipmentName: 'DMG Mori DMU 50e 5-Axis CNC Machining Center',
       planType: 'Monthly Leasing',
@@ -505,7 +516,7 @@
     },
     {
       id: 'AGR-8710',
-      customerEmail: 'e.rostova@nordicsteel.de',
+      customerEmail: 'e.rostova@nordicsteel.example',
       company: 'Nordic Steel Fabrication GmbH',
       equipmentId: 'eq-tower-crane',
       equipmentName: 'Potain MDT-710 High-Rise Flat-Top Tower Crane',
@@ -527,14 +538,31 @@
 
   const SEED_CUSTOMERS = [
     { id: 'CUST-101', name: 'Marcus Louis', company: 'Apex Civil Infrastructure Ltd', email: 'client@equiplease.io', tier: 'Enterprise Tier-1', activeUnits: 2, totalSpend: 148200 },
-    { id: 'CUST-102', name: 'Elena Rostova', company: 'Nordic Steel Fabrication GmbH', email: 'e.rostova@nordicsteel.de', tier: 'Global Partner', activeUnits: 3, totalSpend: 392000 },
-    { id: 'CUST-103', name: 'Tariq Al-Mansoor', company: 'Gulf Horizon Heavy Engineering', email: 'tariq@gulfhorizon.ae', tier: 'Enterprise Tier-1', activeUnits: 4, totalSpend: 514600 },
-    { id: 'CUST-104', name: 'Devon Brooks', company: 'Midwest Logistics & Ports Corp', email: 'dbrooks@midwestports.com', tier: 'Commercial Fleet', activeUnits: 1, totalSpend: 68400 }
+    { id: 'CUST-102', name: 'Elena Rostova', company: 'Nordic Steel Fabrication GmbH', email: 'e.rostova@nordicsteel.example', tier: 'Global Partner', activeUnits: 3, totalSpend: 392000 },
+    { id: 'CUST-103', name: 'Tariq Al-Mansoor', company: 'Gulf Horizon Heavy Engineering', email: 'tariq@gulfhorizon.example', tier: 'Enterprise Tier-1', activeUnits: 4, totalSpend: 514600 },
+    { id: 'CUST-104', name: 'Devon Brooks', company: 'Midwest Logistics & Ports Corp', email: 'dbrooks@midwestports.example', tier: 'Commercial Fleet', activeUnits: 1, totalSpend: 68400 }
   ];
 
-  const sanitizeIdentity = (name, isAdmin = false) => {
+  const PERSONAL_EMAIL_RE = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|protonmail|proton|rediffmail)\./i;
+  const isPersonalEmail = (email) => PERSONAL_EMAIL_RE.test(String(email || '').trim());
+
+  const sanitizeEmail = (email, isAdmin = false) => {
+    const clean = String(email || '').trim().toLowerCase();
+    if (!clean || isPersonalEmail(clean)) {
+      return isAdmin ? 'admin@equiplease.io' : 'client@equiplease.io';
+    }
+    return clean;
+  };
+
+  const sanitizePhone = (phone) => {
+    const raw = String(phone || '').trim();
+    if (!raw || /555-?01\d\d/.test(raw)) return raw || '+1 (713) 555-0148';
+    return '+1 (713) 555-0148';
+  };
+
+  const sanitizeIdentity = (name, isAdmin = false, email = '') => {
     const raw = String(name || '').trim();
-    if (!raw || /monika|adrian\s*kade|marcus\s*vance/i.test(raw)) {
+    if (!raw || /adrian\s*kade|marcus\s*vance/i.test(raw) || isPersonalEmail(email)) {
       return isAdmin ? 'John Doe' : 'Marcus Louis';
     }
     return raw;
@@ -597,21 +625,25 @@
       }
       let changed = false;
       const cleaned = stored.map((e) => {
-        const nextName = sanitizeIdentity(e.customerName, false);
-        if (nextName === e.customerName) return e;
+        const nextEmail = sanitizeEmail(e.email, false);
+        const nextName = sanitizeIdentity(e.customerName, false, e.email);
+        if (nextName === e.customerName && nextEmail === e.email) return e;
         changed = true;
-        return { ...e, customerName: nextName };
+        return { ...e, customerName: nextName, email: nextEmail };
       });
       if (changed) writeJson(STORAGE_KEYS.ENQUIRIES, cleaned);
       return cleaned;
     },
     addEnquiry(enq) {
       const list = this.getEnquiries();
+      const rawEmail = enq?.email;
       const created = {
         id: 'ENQ-2026-' + Math.floor(870 + Math.random() * 900),
         createdAt: new Date().toISOString().slice(0, 10),
         status: 'Pending Review',
-        ...enq
+        ...enq,
+        customerName: sanitizeIdentity(enq?.customerName, false, rawEmail),
+        email: sanitizeEmail(rawEmail, false)
       };
       list.unshift(created);
       writeJson(STORAGE_KEYS.ENQUIRIES, list);
@@ -655,10 +687,11 @@
       }
       let changed = false;
       const cleaned = stored.map((c) => {
-        const nextName = sanitizeIdentity(c.name, false);
-        if (nextName === c.name) return c;
+        const nextEmail = sanitizeEmail(c.email, false);
+        const nextName = sanitizeIdentity(c.name, false, c.email);
+        if (nextName === c.name && nextEmail === c.email) return c;
         changed = true;
-        return { ...c, name: nextName };
+        return { ...c, name: nextName, email: nextEmail };
       });
       if (changed) writeJson(STORAGE_KEYS.CUSTOMERS, cleaned);
       return cleaned;
@@ -668,9 +701,10 @@
       const session = readJson(STORAGE_KEYS.USER, null);
       if (!session) return null;
       const isAdmin = session.role === 'admin';
-      const nextName = sanitizeIdentity(session.name, isAdmin);
-      if (nextName !== session.name) {
-        const updated = { ...session, name: nextName };
+      const nextEmail = sanitizeEmail(session.email, isAdmin);
+      const nextName = sanitizeIdentity(session.name, isAdmin, session.email);
+      if (nextName !== session.name || nextEmail !== session.email) {
+        const updated = { ...session, name: nextName, email: nextEmail };
         writeJson(STORAGE_KEYS.USER, updated);
         return updated;
       }
@@ -678,7 +712,8 @@
     },
     login(email, password) {
       // Demo mode: every email + password is accepted so the portal can be explored freely.
-      const cleanEmail = String(email || '').trim().toLowerCase();
+      const rawEmail = String(email || '').trim().toLowerCase();
+      const cleanEmail = sanitizeEmail(rawEmail, rawEmail === 'admin@equiplease.io');
       if (cleanEmail === 'admin@equiplease.io') {
         const session = {
           role: 'admin',
@@ -701,16 +736,16 @@
         writeJson(STORAGE_KEYS.USER, session);
         return { ok: true, user: session };
       }
-      const registered = readJson('equiplease_registered_users', []);
+      const registered = readJson('equiplease_registered_users_v2', []);
       const found = registered.find(u => String(u.email || '').toLowerCase() === cleanEmail);
       const fallbackName = cleanEmail
         ? cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase())
         : 'Marcus Louis';
       const session = {
         role: 'customer',
-        name: sanitizeIdentity(found?.fullName || fallbackName, false),
-        company: found?.company || 'Independent Operator',
-        email: cleanEmail || 'client@equiplease.io',
+        name: sanitizeIdentity(found?.fullName || fallbackName, false, cleanEmail),
+        company: found?.company || 'Apex Civil Infrastructure Ltd',
+        email: cleanEmail,
         tier: found?.tier || 'Commercial Verified'
       };
       writeJson(STORAGE_KEYS.USER, session);
@@ -718,15 +753,17 @@
     },
     registerCustomer(payload) {
       // Demo mode: signup always succeeds; re-registering the same email just refreshes the record.
-      const registered = readJson('equiplease_registered_users', []);
-      const email = String(payload.email || '').trim();
+      const registered = readJson('equiplease_registered_users_v2', []);
+      const rawEmail = String(payload.email || '').trim();
+      const email = sanitizeEmail(rawEmail, false);
       const normalized = email.toLowerCase();
-      const safeName = sanitizeIdentity(payload.fullName, false);
-      const record = { ...payload, fullName: safeName, email };
+      const safeName = sanitizeIdentity(payload.fullName, false, rawEmail);
+      const safePhone = sanitizePhone(payload.phone);
+      const record = { ...payload, fullName: safeName, email, phone: safePhone };
       const existing = registered.findIndex(u => String(u.email || '').toLowerCase() === normalized);
       if (existing >= 0) registered[existing] = record;
       else registered.push(record);
-      writeJson('equiplease_registered_users', registered);
+      writeJson('equiplease_registered_users_v2', registered);
 
       const customers = this.getCustomers();
       const existingCustomer = customers.find(c => String(c.email || '').toLowerCase() === normalized);

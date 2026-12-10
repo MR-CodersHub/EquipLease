@@ -17,13 +17,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
-  <script defer src="../js/store.js"></script>
+  <script defer src="../js/store.js?v=20261210"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
   <script defer src="../js/editorial.js"></script>
-  <script defer src="../js/ui.js"></script>
-  <script defer src="../js/pages.js"></script>
+  <script defer src="../js/ui.js?v=20261210"></script>
+  <script defer src="../js/pages.js?v=20261210"></script>
 </head>
 <body data-page="signup">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -50,7 +50,7 @@
       </div>
     </section>
 
-    <form id="signupForm" novalidate>
+    <form id="signupForm" autocomplete="off" novalidate>
       <!-- SECTION 2: Personal and Company Information -->
       <section class="section section--compact section-photo" aria-labelledby="signupOrgTitle">
         <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
@@ -67,22 +67,22 @@
           <div class="panel" data-reveal><div class="panel__body form-grid">
             <div class="field">
               <label for="signupName" class="field__label">Operator Full Name *</label>
-              <input id="signupName" type="text" class="field__input" placeholder="Jordan Mercer" required>
+              <input id="signupName" type="text" class="field__input" placeholder="Jordan Mercer" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="signupCompany" class="field__label">Company / Contractor Name *</label>
-              <input id="signupCompany" type="text" class="field__input" placeholder="Meridian Heavy Civil Inc" required>
+              <input id="signupCompany" type="text" class="field__input" placeholder="Meridian Heavy Civil Inc" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="signupEmail" class="field__label">Corporate Email *</label>
-              <input id="signupEmail" type="email" class="field__input" placeholder="j.mercer@meridiancivil.com" required>
+              <input id="signupEmail" type="email" class="field__input" placeholder="j.mercer@meridiancivil.example" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
             <div class="field">
               <label for="signupPhone" class="field__label">Direct Mobile / Dispatch Phone *</label>
-              <input id="signupPhone" type="tel" class="field__input" placeholder="+1 (713) 555-0192" required>
+              <input id="signupPhone" type="tel" class="field__input" placeholder="+1 (713) 555-0192" autocomplete="off" required>
               <span class="field__error"></span>
             </div>
           </div></div>
@@ -123,7 +123,7 @@
             <div class="field">
               <label for="signupPassword" class="field__label">Access Password (min 8 chars, mixed case, digit, symbol) *</label>
               <div class="input-wrap">
-                <input id="signupPassword" type="password" class="field__input" placeholder="Create strong password" required>
+                <input id="signupPassword" type="password" class="field__input" placeholder="Create strong password" autocomplete="new-password" required>
                 <button type="button" class="input-toggle" data-toggle-pw="signupPassword" aria-label="Toggle password visibility">SHOW</button>
               </div>
               <span class="field__error"></span>

@@ -17,13 +17,13 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
-  <script defer src="../js/store.js"></script>
+  <script defer src="../js/store.js?v=20261210"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
   <script defer src="../js/editorial.js"></script>
-  <script defer src="../js/ui.js"></script>
-  <script defer src="../js/pages.js"></script>
+  <script defer src="../js/ui.js?v=20261210"></script>
+  <script defer src="../js/pages.js?v=20261210"></script>
 </head>
 <body data-page="system-maintenance">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -269,9 +269,9 @@
               <h2 id="sysSupportTitle">Need Immediate Mobilization During Upgrade?</h2>
               <p>Ping our duty dispatch engineer directly or call +1 (800) 555-0194.</p>
             </div>
-            <form id="sysMaintSupportForm" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <form id="sysMaintSupportForm" autocomplete="off" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
               <label for="sysSupportEmail" class="sr-only">Your work email</label>
-              <input id="sysSupportEmail" type="email" class="field__input" style="flex:1;min-width:220px;" placeholder="your@company.com" required>
+              <input id="sysSupportEmail" type="email" class="field__input" style="flex:1;min-width:220px;" placeholder="operator@equiplease.io" autocomplete="off" required>
               <button type="submit" class="btn btn--primary">Ping Duty Engineer →</button>
             </form>
           </div>
