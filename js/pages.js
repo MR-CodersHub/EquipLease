@@ -78,10 +78,9 @@
     if (!root) return;
     const dataHost = root.querySelector('[data-fleet-data]');
     const stage = root.querySelector('[data-fleet-stage]');
-    const dotsHost = root.querySelector('[data-fleet-dots]');
     const prevBtn = root.querySelector('[data-coverflow-prev]');
     const nextBtn = root.querySelector('[data-coverflow-next]');
-    if (!dataHost || !stage || !dotsHost || !prevBtn || !nextBtn) return;
+    if (!dataHost || !stage || !prevBtn || !nextBtn) return;
 
     const source = Array.from(dataHost.querySelectorAll('a'));
     if (!source.length) return;
@@ -120,35 +119,24 @@
       slide.innerHTML = `
         <span class="fleet-slide__frame"><img alt="" loading="lazy"></span>
         <span class="fleet-slide__caption">
-          <span class="spec-badge"></span>
+          <span class="fleet-slide__caption-head">
+            <span class="spec-badge"></span>
+            <span class="fleet-slide__cta">Inspect →</span>
+          </span>
           <span class="fleet-slide__title"></span>
           <span class="fleet-slide__desc"></span>
-          <span class="fleet-slide__cta">Inspect Division →</span>
         </span>
       `;
       slide.addEventListener('click', (e) => {
         const step = Number(slide.dataset.offset);
         if (step !== 0) {
           e.preventDefault();
+          e.stopPropagation();
           go(step);
         }
       });
       stage.appendChild(slide);
       return slide;
-    });
-
-    const dots = items.map((item, index) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'fleet-coverflow__dot';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', `Show ${item.title}`);
-      dot.addEventListener('click', () => {
-        active = index;
-        render();
-      });
-      dotsHost.appendChild(dot);
-      return dot;
     });
 
     function render() {
@@ -164,12 +152,6 @@
         slide.className = `fleet-slide ${positionClass(offset)}`;
         slide.tabIndex = offset === 0 ? 0 : -1;
         slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
-      });
-      dots.forEach((dot, index) => {
-        const on = index === active;
-        dot.classList.toggle('is-active', on);
-        dot.setAttribute('aria-selected', String(on));
-        dot.tabIndex = on ? 0 : -1;
       });
     }
 
@@ -199,7 +181,7 @@
       if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
         suppressClick = true;
         go(dx > 0 ? -1 : 1);
-        setTimeout(() => { suppressClick = false; }, 0);
+        setTimeout(() => { suppressClick = false; }, 450);
       }
     });
     stage.addEventListener('pointercancel', () => { dragging = false; });
