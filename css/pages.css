@@ -901,11 +901,81 @@
 .gear-spin {
   animation: spinCW 18s linear infinite;
   transform-origin: center;
+  transform-box: fill-box;
 }
 
 .gear-spin--rev {
   animation: spinCCW 12s linear infinite;
   transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Redesigned Maintenance Vector Showcase & Hero Timer */
+.maint-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .maint-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.maint-vector-stage {
+  position: relative;
+  padding: 1.15rem;
+  border: 1px solid var(--border-amber);
+  background: var(--bg-panel);
+  clip-path: var(--chamfer);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow-3d);
+}
+
+.maint-vector-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.maint-vec-arm {
+  animation: maintHoist 5.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 20% 70%;
+}
+
+.maint-vec-pulse {
+  animation: maintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes maintHoist {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+@keyframes maintPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-spin,
+  .gear-spin--rev,
+  .maint-vec-arm,
+  .maint-vec-pulse {
+    animation: none !important;
+  }
+}
+
+.countdown-box--compact {
+  padding: 0.85rem 0.65rem;
+}
+
+.countdown-box--compact strong {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
 }
 
 @keyframes spinCW { to { transform: rotate(360deg); } }

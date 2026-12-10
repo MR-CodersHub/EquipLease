@@ -48,17 +48,35 @@
       return MINIMAL_CHROME_PAGES.has(page) || header?.dataset?.chrome === 'minimal';
     },
 
-    renderBrandMarkup() {
+    renderLogoMark(gradId = 'elBrandHdr') {
       return `
-        <a href="${pageUrl('index.html')}" class="brand" aria-label="EquipLease Home">
-          <span class="brand__mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path d="M4 20h16M7 16l5-10 5 10M9.5 12h5"/>
-            </svg>
-          </span>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${gradId}" x1="3" y1="3" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFB224"/>
+                <stop offset="55%" stop-color="#FF8A00"/>
+                <stop offset="100%" stop-color="#CD6E3D"/>
+              </linearGradient>
+            </defs>
+            <path d="M2.5 8.5L8.5 2.5H29.5V23.5L23.5 29.5H2.5V8.5Z" fill="#0D1016" stroke="url(#${gradId})" stroke-width="2"/>
+            <path d="M25.5 6.5H26.5V7.5" stroke="#7C8799" stroke-width="1.4" stroke-linecap="square"/>
+            <path d="M8.5 24V8H24.5L22 11.4H12.4V14.4H19.4V17.4H12.4V20.6H22.2V24H8.5Z" fill="url(#${gradId})"/>
+            <path d="M23 11.4V15.4" stroke="#E2E8F0" stroke-width="1.6" stroke-linecap="square"/>
+            <rect x="20.8" y="15.2" width="4.4" height="3.4" rx="0.7" fill="#E2E8F0"/>
+            <circle cx="10.5" cy="9.8" r="1.15" fill="#0D1016"/>
+          </svg>
+        </span>
+      `;
+    },
+
+    renderBrandMarkup(gradId = 'elBrandHdr', tagline = 'HEAVY FLEET SYSTEMS', extraStyle = '') {
+      return `
+        <a href="${pageUrl('index.html')}" class="brand" aria-label="EquipLease Home"${extraStyle ? ` style="${extraStyle}"` : ''}>
+          ${this.renderLogoMark(gradId)}
           <span class="brand__meta">
             <span>EQUIPLEASE</span>
-            <span class="brand__sub">HEAVY FLEET SYSTEMS</span>
+            <span class="brand__sub">${tagline}</span>
           </span>
         </a>
       `;
@@ -196,7 +214,7 @@
       drawer.innerHTML = `
         <div class="mobile-drawer__head">
           <span class="brand">
-            <span class="brand__mark">E</span>
+            ${this.renderLogoMark('elBrandDrawer')}
             <span>EQUIPLEASE</span>
           </span>
           <button type="button" id="mobileMenuCloseBtn" class="icon-btn" aria-label="Close navigation menu">
@@ -249,13 +267,7 @@
         <div class="container">
           <div class="footer-grid">
             <div>
-              <a href="${pageUrl('index.html')}" class="brand" style="margin-bottom:1rem;">
-                <span class="brand__mark" aria-hidden="true">E</span>
-                <span class="brand__meta">
-                  <span>EQUIPLEASE</span>
-                  <span class="brand__sub">INDUSTRIAL FLEET INFRASTRUCTURE</span>
-                </span>
-              </a>
+              ${this.renderBrandMarkup('elBrandFoot', 'INDUSTRIAL FLEET INFRASTRUCTURE', 'margin-bottom:1rem;')}
               <p style="font-size:0.9rem;max-width:34ch;margin-bottom:1.1rem;">
                 Precision-engineered heavy machinery leasing, telematics fleet management, and 24/7 field support across global construction & manufacturing corridors.
               </p>

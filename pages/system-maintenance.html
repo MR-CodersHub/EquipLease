@@ -6,7 +6,7 @@
   <title>Scheduled Core Telemetry Upgrade — Maintenance Window | EquipLease</title>
   <meta name="description" content="EquipLease scheduled platform upgrade console, subsystem status monitor, expected reopening countdown, and 24/7 emergency dispatch contact.">
   <meta name="theme-color" content="#0D1016">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,55 +30,168 @@
   <header id="siteHeader" class="site-header site-header--minimal" data-chrome="minimal"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Cinematic Industrial Maintenance Visual -->
+    <!-- SECTION 1: Industrial Vector Engineering Scene & Live Restoration Countdown Hero -->
     <section class="section section-photo" aria-labelledby="sysMaintHeroTitle">
       <div class="photo-backdrop photo-backdrop--crisp" aria-hidden="true">
         <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-69-modern.jpg');"></div>
-        <div class="photo-scrim photo-scrim--ember"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
       </div>
       <div class="section-watermark" aria-hidden="true">CALIBRATE</div>
-      <div class="container error-stage">
-        <div style="display:grid;gap:1.1rem;" data-reveal>
+
+      <div class="container maint-hero-grid">
+        <div style="display:grid;gap:1.25rem;" data-reveal>
           <span class="eyebrow">01 // SCHEDULED OVERHAUL // WINDOW-04</span>
           <h1 id="sysMaintHeroTitle" class="display-monumental" data-text-mask>Core Fleet Telemetry <span class="text-amber">Calibration</span> In Progress</h1>
-          <p>Our engineering infrastructure team is executing planned CAN-bus telemetry indexing and load-matrix synchronization. Field dispatch hotlines remain 100% live.</p>
+          <p>Our infrastructure engineers are executing scheduled CAN-bus indexing and billing database maintenance. Active contracts, GPS tracking, and 24/7 emergency field dispatch remain online.</p>
+
+          <!-- Promoted Live Countdown Timer Panel -->
+          <div class="panel" style="border-color:var(--border-amber);">
+            <div class="panel__body" style="display:grid;gap:0.85rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <span class="mono text-amber" style="font-size:0.74rem;font-weight:700;">ESTIMATED FULL RESTORATION TIMER</span>
+                <span class="status-pill status-pill--rented">MAINTENANCE ACTIVE</span>
+              </div>
+              <div id="maintCountdown" class="countdown-grid">
+                <div class="countdown-box countdown-box--compact"><strong id="cdDays">00</strong><span class="mono text-muted">DAYS</span></div>
+                <div class="countdown-box countdown-box--compact"><strong id="cdHours">04</strong><span class="mono text-muted">HOURS</span></div>
+                <div class="countdown-box countdown-box--compact"><strong id="cdMins">28</strong><span class="mono text-muted">MINUTES</span></div>
+                <div class="countdown-box countdown-box--compact"><strong id="cdSecs">42</strong><span class="mono text-muted">SECONDS</span></div>
+              </div>
+              <div style="display:grid;gap:0.35rem;">
+                <div style="display:flex;justify-content:space-between;font-size:0.7rem;" class="mono text-muted">
+                  <span>SYSTEM UPGRADE COMPLETION</span>
+                  <span>TARGET SYNC // 100%</span>
+                </div>
+                <div class="strength-meter"><div id="maintCountdownBar" class="strength-meter__bar" style="width:72%;background:linear-gradient(90deg,var(--amber),var(--copper));"></div></div>
+              </div>
+            </div>
+          </div>
+
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="../index.html" class="btn btn--metal">Return to Fleet Home</a>
             <a href="contact.html" class="btn btn--primary" data-magnetic>Emergency Dispatch Desk</a>
           </div>
         </div>
-        <div class="webgl-stage webgl-stage--compact webgl-stage--copper" data-reveal>
-          <div class="webgl-hud-top"><span class="spec-badge">3D SYNCHRONIZED GEAR TRAIN // LIVE</span></div>
-          <canvas class="webgl-canvas" data-webgl-scene="gears" data-webgl-zoom="5.1" aria-label="Interactive 3D planetary gear assembly"></canvas>
-        </div>
+
+        <!-- Custom Animated Industrial Engineering Vector Artwork -->
+        <figure class="maint-vector-stage" data-reveal>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <span class="spec-badge">VECTOR TELEMETRY ILLUSTRATION // NODE-04</span>
+            <span class="mono text-amber" style="font-size:0.7rem;">SYNC ACTIVE</span>
+          </div>
+          <svg viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vector illustration of an industrial gantry crane, articulated hydraulic service boom, and synchronized interlocking maintenance gears">
+            <defs>
+              <linearGradient id="mvAmberGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFB133"/>
+                <stop offset="100%" stop-color="#C86D3B"/>
+              </linearGradient>
+              <linearGradient id="mvSteelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6A7689"/>
+                <stop offset="100%" stop-color="#293241"/>
+              </linearGradient>
+              <radialGradient id="mvGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF8A00" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#FF8A00" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Ambient Lighting Core -->
+            <circle cx="330" cy="215" r="185" fill="url(#mvGlow)"/>
+            <ellipse cx="300" cy="392" rx="238" ry="18" fill="currentColor" fill-opacity="0.14"/>
+
+            <!-- Telemetry Orbit Rings (Non-grid concentric arc calibration) -->
+            <circle cx="385" cy="205" r="118" stroke="#FF8A00" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="10 8"/>
+            <circle cx="385" cy="205" r="88" stroke="#8FA1B8" stroke-opacity="0.28" stroke-width="1"/>
+
+            <!-- Heavy Structural Gantry & Mast Rig -->
+            <path d="M90 388H510" stroke="var(--amber)" stroke-width="4" stroke-linecap="round"/>
+            <rect x="122" y="102" width="26" height="286" rx="2" fill="url(#mvSteelGrad)" stroke="#8FA1B8" stroke-opacity="0.45"/>
+            <path d="M122 140L148 168M148 140L122 168M122 200L148 228M148 200L122 228M122 260L148 288M148 260L122 288M122 320L148 348M148 320L122 348" stroke="#FF8A00" stroke-opacity="0.65" stroke-width="1.6"/>
+            <!-- Anchor Stabilizer Foot -->
+            <path d="M98 388L114 352H156L172 388Z" fill="#2A3240" stroke="var(--amber)" stroke-width="1.5"/>
+
+            <!-- Counterweight & Cab Mast Top -->
+            <rect x="74" y="84" width="110" height="32" rx="3" fill="#222935" stroke="var(--amber)" stroke-width="1.5"/>
+            <rect x="82" y="92" width="24" height="16" rx="2" fill="url(#mvAmberGrad)"/>
+            <path d="M135 62L285 96L148 106Z" fill="#323C4C" stroke="#9AA8BC" stroke-opacity="0.5"/>
+
+            <!-- Articulated Service Jib Arm (Subtle Hoist Oscillation) -->
+            <g class="maint-vec-arm">
+              <path d="M148 92L468 78L468 98L148 114Z" fill="url(#mvAmberGrad)"/>
+              <path d="M168 94L215 110M225 90L275 106M285 87L335 102M345 84L395 99M405 81L455 96" stroke="#181C24" stroke-width="2" stroke-opacity="0.55"/>
+              <!-- Suspension Guy Cables -->
+              <line x1="135" y1="62" x2="452" y2="80" stroke="#CBD5E1" stroke-width="1.6"/>
+              <line x1="135" y1="62" x2="310" y2="85" stroke="#94A3B8" stroke-width="1.2"/>
+              <!-- Service Hoist Trolley & Hook Block -->
+              <rect x="424" y="96" width="38" height="16" rx="2" fill="#242C38" stroke="var(--amber)" stroke-width="1.5"/>
+              <line x1="443" y1="112" x2="443" y2="162" stroke="#CBD5E1" stroke-width="2.2"/>
+              <path d="M430 162H456V180H430Z" fill="url(#mvAmberGrad)"/>
+              <path d="M443 180C443 190 434 194 434 202C434 208 446 211 451 204" stroke="#FF8A00" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Primary Counter-Rotating Interlocking Vector Gears -->
+            <g class="gear-spin" transform="translate(362 215)">
+              <path d="M-12 -82L12 -82L16 -64C23 -62 30 -59 36 -55L51 -65L68 -48L58 -33C62 -27 65 -20 67 -13L85 -9L85 15L67 19C65 26 62 33 58 39L68 54L51 71L36 61C30 65 23 68 16 70L12 88L-12 88L-16 70C-23 68 -30 65 -36 61L-51 71L-68 54L-58 39C-62 33 -65 26 -67 19L-85 15L-85 -9L-67 -13C-65 -20 -62 -27 -58 -33L-68 -48L-51 -65L-36 -55C-30 -59 -23 -62 -16 -64Z" fill="url(#mvSteelGrad)" stroke="var(--amber)" stroke-width="2.4"/>
+              <circle cx="0" cy="3" r="38" fill="#131820" stroke="#9AA8BC" stroke-opacity="0.6" stroke-width="2"/>
+              <circle cx="0" cy="3" r="14" fill="url(#mvAmberGrad)"/>
+            </g>
+
+            <g class="gear-spin--rev" transform="translate(462 288)">
+              <path d="M-8 -54L8 -54L11 -41C16 -40 20 -38 24 -35L35 -42L46 -31L39 -20C42 -16 44 -12 45 -7L58 -4L58 12L45 15C44 20 42 24 39 28L46 39L35 50L24 43C20 46 16 48 11 49L8 62L-8 62L-11 49C-16 48 -20 46 -24 43L-35 50L-46 39L-39 28C-42 24 -44 20 -45 15L-58 12L-58 -4L-45 -7C-44 -12 -42 -16 -39 -20L-46 -31L-35 -42L-24 -35C-20 -38 -16 -40 -11 -41Z" fill="#2A3240" stroke="#C86D3B" stroke-width="2.2"/>
+              <circle cx="0" cy="4" r="21" fill="#12161E" stroke="var(--amber)" stroke-width="2"/>
+              <circle cx="0" cy="4" r="7" fill="#C86D3B"/>
+            </g>
+
+            <!-- Base Telemetry Console & Hydraulic Gauge Unit -->
+            <rect x="195" y="308" width="160" height="80" rx="5" fill="#181E28" stroke="#6E7C91" stroke-width="1.6"/>
+            <path d="M215 358L238 338L260 350L286 326L310 342L335 322" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="maint-vec-pulse" cx="335" cy="322" r="5" fill="#FF8A00"/>
+            <circle cx="222" cy="330" r="4" fill="#22C55E"/>
+            <rect x="234" y="326" width="44" height="6" rx="2" fill="#475569"/>
+            <rect x="215" y="370" width="118" height="6" rx="3" fill="#293241"/>
+            <rect x="215" y="370" width="84" height="6" rx="3" fill="url(#mvAmberGrad)"/>
+
+            <!-- Technical Dimension Callout Annotations -->
+            <rect x="468" y="42" width="108" height="24" rx="2" fill="#141922" stroke="var(--amber)" stroke-opacity="0.7"/>
+            <text x="480" y="58" fill="#FFB133" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">SYS // WIN-04</text>
+            <rect x="192" y="264" width="122" height="24" rx="2" fill="#141922" stroke="#8FA1B8" stroke-opacity="0.55"/>
+            <text x="204" y="280" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">TORQUE SYNC OK</text>
+          </svg>
+        </figure>
       </div>
     </section>
 
-    <!-- SECTION 2: Animated Engineering-Inspired Diagnostics -->
+    <!-- SECTION 2: Upgrade Pipeline & Preserved 3D Gear Train Telemetry -->
     <section class="section section--compact bg-steel-vault" aria-labelledby="engProgressTitle">
       <div class="container">
-        <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
+        <div class="section-header" style="margin-bottom:1.5rem;" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // SUBSYSTEM DIAGNOSTICS</span>
-            <h2 id="engProgressTitle">Upgrade Pipeline Telemetry</h2>
+            <h2 id="engProgressTitle" data-text-mask>Upgrade Pipeline &amp; 3D Powertrain Telemetry</h2>
           </div>
         </div>
-        <div class="grid grid-3">
-          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
-            <span class="mono text-amber">STAGE 01 // COMPLETE</span>
-            <h3>CAN-Bus Telemetry Cluster</h3>
-            <div class="strength-meter"><div class="strength-meter__bar" style="width:100%;background:var(--status-ready);"></div></div>
-          </div></div>
-          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
-            <span class="mono text-amber">STAGE 02 // 78% INDEXING</span>
-            <h3>Depot Inventory Sync</h3>
-            <div class="strength-meter"><div class="strength-meter__bar" style="width:78%;background:var(--amber);"></div></div>
-          </div></div>
-          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
-            <span class="mono text-amber">STAGE 03 // QUEUED</span>
-            <h3>Edge Cache Re-Warming</h3>
-            <div class="strength-meter"><div class="strength-meter__bar" style="width:32%;background:var(--copper);"></div></div>
-          </div></div>
+        <div class="grid grid-2" style="align-items:center;">
+          <div style="display:grid;gap:1rem;">
+            <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
+              <span class="mono text-amber">STAGE 01 // COMPLETE</span>
+              <h3>CAN-Bus Telemetry Cluster</h3>
+              <div class="strength-meter"><div class="strength-meter__bar" style="width:100%;background:var(--status-ready);"></div></div>
+            </div></div>
+            <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
+              <span class="mono text-amber">STAGE 02 // 78% INDEXING</span>
+              <h3>Depot Inventory Sync</h3>
+              <div class="strength-meter"><div class="strength-meter__bar" style="width:78%;background:var(--amber);"></div></div>
+            </div></div>
+            <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
+              <span class="mono text-amber">STAGE 03 // QUEUED</span>
+              <h3>Edge Cache Re-Warming</h3>
+              <div class="strength-meter"><div class="strength-meter__bar" style="width:32%;background:var(--copper);"></div></div>
+            </div></div>
+          </div>
+          <div class="webgl-stage webgl-stage--compact webgl-stage--copper" data-reveal>
+            <div class="webgl-hud-top"><span class="spec-badge">3D SYNCHRONIZED GEAR TRAIN // LIVE</span></div>
+            <canvas class="webgl-canvas" data-webgl-scene="gears" data-webgl-zoom="5.1" aria-label="Interactive 3D planetary gear assembly"></canvas>
+          </div>
         </div>
       </div>
     </section>
@@ -112,20 +225,36 @@
       </div>
     </section>
 
-    <!-- SECTION 5: Expected Reopening Information -->
+    <!-- SECTION 5: Scheduled Window Cutover Phases -->
     <section class="section section--compact bg-abyss-clean" aria-labelledby="reopenTitle">
       <div class="container">
         <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
           <div class="section-header__titles">
-            <span class="eyebrow">05 // TARGET WINDOW COMPLETION</span>
-            <h2 id="reopenTitle">Estimated Full Restoration Countdown</h2>
+            <span class="eyebrow">05 // CUTOVER PROTOCOL</span>
+            <h2 id="reopenTitle">Scheduled Reopening Sequence</h2>
           </div>
         </div>
-        <div id="maintCountdown" class="countdown-grid" data-reveal>
-          <div class="countdown-box"><strong id="cdDays">00</strong><span class="mono text-muted">DAYS</span></div>
-          <div class="countdown-box"><strong id="cdHours">04</strong><span class="mono text-muted">HOURS</span></div>
-          <div class="countdown-box"><strong id="cdMins">28</strong><span class="mono text-muted">MINUTES</span></div>
-          <div class="countdown-box"><strong id="cdSecs">42</strong><span class="mono text-muted">SECONDS</span></div>
+        <div class="process-rail" data-reveal>
+          <div class="process-step">
+            <span class="process-step__num">01</span>
+            <h3>Read-Only Ledger Lock</h3>
+            <p>Active quote and lease snapshots sealed prior to schema calibration.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">02</span>
+            <h3>CAN-Bus Re-Index</h3>
+            <p>Real-time machine hour meters resynced across all 18 regional hubs.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">03</span>
+            <h3>Diagnostic Verification</h3>
+            <p>End-to-end SLA health checks across booking and invoicing APIs.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step__num">04</span>
+            <h3>Full Portal Cutover</h3>
+            <p>Immediate restoration of all self-service dashboards upon timer zero.</p>
+          </div>
         </div>
       </div>
     </section>
