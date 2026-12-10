@@ -59,12 +59,26 @@
                 <stop offset="100%" stop-color="#CD6E3D"/>
               </linearGradient>
             </defs>
+            <!-- Chamfered obsidian badge -->
             <path d="M2.5 8.5L8.5 2.5H29.5V23.5L23.5 29.5H2.5V8.5Z" fill="#0D1016" stroke="url(#${gradId})" stroke-width="2"/>
-            <path d="M25.5 6.5H26.5V7.5" stroke="#7C8799" stroke-width="1.4" stroke-linecap="square"/>
-            <path d="M8.5 24V8H24.5L22 11.4H12.4V14.4H19.4V17.4H12.4V20.6H22.2V24H8.5Z" fill="url(#${gradId})"/>
-            <path d="M23 11.4V15.4" stroke="#E2E8F0" stroke-width="1.6" stroke-linecap="square"/>
-            <rect x="20.8" y="15.2" width="4.4" height="3.4" rx="0.7" fill="#E2E8F0"/>
-            <circle cx="10.5" cy="9.8" r="1.15" fill="#0D1016"/>
+            <!-- Ground reference -->
+            <path d="M6.4 25.4H25.8" stroke="#7C8799" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Crawler tracks -->
+            <rect x="7" y="20.8" width="12.4" height="4" rx="2" fill="url(#${gradId})"/>
+            <circle cx="9.7" cy="22.8" r="0.95" fill="#0D1016"/>
+            <circle cx="13.2" cy="22.8" r="0.95" fill="#0D1016"/>
+            <circle cx="16.7" cy="22.8" r="0.95" fill="#0D1016"/>
+            <!-- Machine house and cab -->
+            <path d="M8.3 20.6V17.7L11.2 15.2H15.5L16.9 17.1V20.6H8.3Z" fill="url(#${gradId})"/>
+            <path d="M10.1 17.4L11.7 16.1H14.1L15 17.4H10.1Z" fill="#0D1016" opacity="0.85"/>
+            <!-- Boom, stick and bucket -->
+            <path d="M15.9 16.4L20.7 9.6" stroke="url(#${gradId})" stroke-width="2.8" stroke-linecap="square"/>
+            <path d="M20.7 9.6L25.5 13.9" stroke="url(#${gradId})" stroke-width="2.4" stroke-linecap="square"/>
+            <path d="M25.1 13.2L28.2 14.8L27.1 17.5L24.4 15.9L25.1 13.2Z" fill="url(#${gradId})"/>
+            <!-- Pivot pins and hydraulic ram -->
+            <path d="M18.6 15.2L21.6 11.6" stroke="#E2E8F0" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="20.7" cy="9.6" r="1.05" fill="#E2E8F0"/>
+            <circle cx="25.4" cy="13.9" r="0.95" fill="#E2E8F0"/>
           </svg>
         </span>
       `;
