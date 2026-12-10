@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote — Heavy Equipment Mobilization &amp; Fleet Booking | EquipLease</title>
+  <meta name="description" content="Configure and submit an industrial equipment rental enquiry with unit selection, dates, delivery logistics, and live confirmation.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="quote">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Premium Rental Enquiry Introduction -->
+    <section class="section section--compact section--dark-slab" aria-labelledby="quoteHeroTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div style="display:grid;gap:1rem;" data-reveal>
+          <span class="eyebrow">01 // DIRECT FLEET DISPATCH</span>
+          <h1 id="quoteHeroTitle">Request A Custom <span class="text-amber">Mobilization</span> Quote</h1>
+          <p>Select one or multiple machines below, define project dates and site logistics, and receive an instant enquiry tracking code synced to our dispatch console.</p>
+        </div>
+        <div class="webgl-stage webgl-stage--compact" style="height:280px;" data-reveal>
+          <div class="webgl-hud-top"><span class="spec-badge">3D RIGGING &amp; CRANE MOBILIZATION</span></div>
+          <canvas class="webgl-canvas" data-webgl-scene="crane" data-webgl-zoom="7.2" aria-label="Interactive 3D mobile crane rigging preview"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <form id="quoteMasterForm" novalidate>
+      <!-- SECTION 2: Equipment Selection Interface -->
+      <section class="section section--compact" aria-labelledby="quoteEquipTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
+            <div class="section-header__titles">
+              <span class="eyebrow">02 // STEP 1: HARDWARE SELECTION</span>
+              <h2 id="quoteEquipTitle">Select Equipment Units</h2>
+            </div>
+          </div>
+          <div id="quoteEquipmentPicker" class="grid grid-3" data-reveal></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Rental Duration and Scheduling Form -->
+      <section class="section section--compact section--concrete" aria-labelledby="quoteSchedTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
+            <div class="section-header__titles">
+              <span class="eyebrow">03 // STEP 2: SCHEDULE WINDOW</span>
+              <h2 id="quoteSchedTitle">Rental Duration &amp; Shift Intensity</h2>
+            </div>
+          </div>
+          <div class="panel" data-reveal><div class="panel__body form-grid">
+            <div class="field">
+              <label for="quotePlanSelect" class="field__label">Contract Plan</label>
+              <select id="quotePlanSelect" class="field__select">
+                <option value="Daily Dispatch">Daily Dispatch</option>
+                <option value="Weekly Package" selected>Weekly Package</option>
+                <option value="Monthly Leasing">Monthly Leasing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quoteStartDate" class="field__label">Target Mobilization Date</label>
+              <input id="quoteStartDate" type="date" class="field__input" required>
+            </div>
+            <div class="field">
+              <label for="quoteDurationDays" class="field__label">Estimated Duration (Days)</label>
+              <input id="quoteDurationDays" type="number" min="1" max="365" value="14" class="field__input">
+            </div>
+            <div class="field">
+              <label for="quoteShiftType" class="field__label">Daily Shift Schedule</label>
+              <select id="quoteShiftType" class="field__select">
+                <option>Single Shift (8 hrs/day)</option>
+                <option>Double Shift (16 hrs/day)</option>
+                <option>24/7 Continuous Turnaround</option>
+              </select>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Delivery Location and Project Requirements -->
+      <section class="section section--compact" aria-labelledby="quoteSiteTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
+            <div class="section-header__titles">
+              <span class="eyebrow">04 // STEP 3: SITE LOGISTICS</span>
+              <h2 id="quoteSiteTitle">Delivery Address &amp; Engineering Notes</h2>
+            </div>
+          </div>
+          <div class="panel" data-reveal><div class="panel__body form-grid">
+            <div class="field field--full">
+              <label for="quoteLocation" class="field__label">Jobsite / Port Delivery Address *</label>
+              <input id="quoteLocation" type="text" class="field__input" placeholder="e.g. Berth 4 Terminal Expansion, Houston TX" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="quoteTerrain" class="field__label">Site Access &amp; Surface</label>
+              <select id="quoteTerrain" class="field__select">
+                <option>Paved / Compacted Industrial Pad</option>
+                <option>Unpaved Quarry / Earthwork Grade</option>
+                <option>Restricted Urban Clearance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quoteOperatorNeed" class="field__label">Operator Requirement</label>
+              <select id="quoteOperatorNeed" class="field__select">
+                <option>Dry Lease (Customer Certified Crew)</option>
+                <option>Wet Lease (Include EquipLease Pilot)</option>
+              </select>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Customer Contact Details with Validation -->
+      <section class="section section--compact section--concrete" aria-labelledby="quoteContactTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
+            <div class="section-header__titles">
+              <span class="eyebrow">05 // STEP 4: AUTHORIZATION DETAILS</span>
+              <h2 id="quoteContactTitle">Contact &amp; Project Entity</h2>
+            </div>
+          </div>
+          <div class="panel" data-reveal><div class="panel__body form-grid">
+            <div class="field">
+              <label for="quoteContactName" class="field__label">Full Name *</label>
+              <input id="quoteContactName" type="text" class="field__input" placeholder="Marcus Vance" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="quoteCompany" class="field__label">Company / Organization *</label>
+              <input id="quoteCompany" type="text" class="field__input" placeholder="Apex Civil Infrastructure Ltd" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="quoteEmail" class="field__label">Corporate Email *</label>
+              <input id="quoteEmail" type="email" class="field__input" placeholder="procurement@company.com" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="quotePhone" class="field__label">Direct Dispatch Phone *</label>
+              <input id="quotePhone" type="tel" class="field__input" placeholder="+1 (713) 555-0148" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field field--full" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+              <span class="mono text-muted" style="font-size:0.76rem;">Frontend demonstration mode: submissions store locally to your Portal without live billing.</span>
+              <button type="submit" class="btn btn--primary btn--lg" data-magnetic>Submit Rental Enquiry →</button>
+            </div>
+          </div></div>
+        </div>
+      </section>
+    </form>
+
+    <!-- SECTION 6: Enquiry Confirmation and Next Steps -->
+    <section class="section section--compact" aria-labelledby="quoteNextTitle">
+      <div class="container" style="display:grid;gap:1.25rem;">
+        <div id="quoteConfirmationPanel"></div>
+        <div class="panel panel--chamfer" data-reveal>
+          <div class="panel__body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <span class="eyebrow">06 // DISPATCH WORKFLOW</span>
+              <h2 id="quoteNextTitle" style="font-size:1.45rem;margin-top:0.35rem;">What Happens After Submission?</h2>
+              <p style="margin-top:0.4rem;">Your enquiry enters the Fleet Operations Queue immediately. Track status in real time inside your Customer Portal.</p>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <a href="user-dashboard.html" class="btn btn--metal">Open Customer Portal</a>
+              <a href="admin-dashboard.html" class="btn btn--ghost">Admin Approval Queue</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>

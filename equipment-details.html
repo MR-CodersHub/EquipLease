@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Specifications &amp; Telemetry | EquipLease</title>
+  <meta name="description" content="Inspect interactive zoom imagery, full mechanical specifications, torque performance curves, live availability calendars, and rental rates.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="details">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Immersive Equipment Image Gallery with Interactive Zoom -->
+    <section class="section section--compact" aria-labelledby="detailTitle">
+      <div class="container">
+        <div style="margin-bottom:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+          <a href="catalog.html" class="mono text-amber" style="font-size:0.78rem;">← BACK TO FLEET CATALOG</a>
+          <span id="detailStatusBadge" class="status-pill status-pill--available">Available</span>
+        </div>
+
+        <div class="grid grid-2" style="align-items:start;">
+          <div data-reveal data-tab-group>
+            <div class="tabs" style="margin-bottom:0.85rem;" role="tablist">
+              <button type="button" class="tab-btn is-active" data-tab-target="view-3d" role="tab" aria-selected="true">Interactive 3D CAD</button>
+              <button type="button" class="tab-btn" data-tab-target="view-photo" role="tab" aria-selected="false">Photo Inspection Zoom</button>
+            </div>
+
+            <div data-tab-panel="view-3d" class="tab-panel is-active">
+              <div class="webgl-stage webgl-stage--compact">
+                <div class="webgl-hud-top">
+                  <span class="spec-badge">360° WEBGL CAD INSPECTOR</span>
+                  <button type="button" id="detailXrayToggle" class="hud-chip-btn">X-Ray Holo</button>
+                </div>
+                <canvas id="detailWebglCanvas" class="webgl-canvas" aria-label="Interactive 3D equipment CAD model"></canvas>
+              </div>
+              <p class="mono text-muted" style="font-size:0.72rem;margin-top:0.5rem;">DRAG TO ORBIT • SCROLL TO ZOOM • TOGGLE X-RAY CONTOUR</p>
+            </div>
+
+            <div data-tab-panel="view-photo" class="tab-panel">
+              <div id="detailZoomStage" class="gallery-stage" title="Click to toggle 1.85x engineering zoom">
+                <img id="detailMainImg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caterpillar_330_excavator_on_a_pile_of_dirt.jpg/1280px-Caterpillar_330_excavator_on_a_pile_of_dirt.jpg" alt="Selected machinery view">
+              </div>
+              <p class="mono text-muted" style="font-size:0.72rem;margin-top:0.5rem;">CLICK IMAGE TO TOGGLE 1.85X INSPECTION ZOOM &amp; PAN</p>
+              <div id="detailThumbs" class="gallery-thumbs"></div>
+            </div>
+          </div>
+
+          <div class="panel" data-reveal>
+            <div class="panel__body" style="display:grid;gap:1.15rem;">
+              <span id="detailSku" class="spec-badge" style="justify-self:start;">EQL-EX-330 // HOUSTON MEGA-DEPOT</span>
+              <h1 id="detailTitle" style="font-size:var(--text-2xl);">Caterpillar 330 Next-Gen Hydraulic Excavator</h1>
+              <p id="detailSummary">Loading specifications...</p>
+              <div class="grid grid-3" style="gap:0.75rem;">
+                <div class="kpi-card" style="padding:0.85rem;">
+                  <span class="mono text-muted" style="font-size:0.68rem;">DAILY</span>
+                  <strong id="detailRateDaily" class="mono text-amber" style="font-size:1.25rem;">$1,180</strong>
+                </div>
+                <div class="kpi-card" style="padding:0.85rem;">
+                  <span class="mono text-muted" style="font-size:0.68rem;">WEEKLY</span>
+                  <strong id="detailRateWeekly" class="mono text-amber" style="font-size:1.25rem;">$6,400</strong>
+                </div>
+                <div class="kpi-card" style="padding:0.85rem;">
+                  <span class="mono text-muted" style="font-size:0.68rem;">MONTHLY</span>
+                  <strong id="detailRateMonthly" class="mono text-amber" style="font-size:1.25rem;">$21,500</strong>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+                <a id="detailQuoteCta" href="quote.html?equipment=eq-cat330" class="btn btn--primary btn--lg" data-magnetic>Reserve &amp; Quote Unit →</a>
+                <a href="plans.html" class="btn btn--metal btn--lg">Open Cost Calculator</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Equipment Overview and Technical Specifications -->
+    <section class="section section--concrete" aria-labelledby="specsTitle">
+      <div class="container" data-tab-group>
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">02 // TECHNICAL SPECIFICATION MATRIX</span>
+            <h2 id="specsTitle">Mechanical &amp; Hydraulic Architecture</h2>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab-target="spec-core" role="tab" aria-selected="true">Core Mechanical</button>
+          <button type="button" class="tab-btn" data-tab-target="spec-hyd" role="tab" aria-selected="false">Hydraulics &amp; Reach</button>
+          <button type="button" class="tab-btn" data-tab-target="spec-safety" role="tab" aria-selected="false">Compliance &amp; Telemetry</button>
+        </div>
+
+        <div data-tab-panel="spec-core" class="tab-panel is-active">
+          <div class="grid grid-3">
+            <div class="kpi-card"><span class="mono text-muted">OPERATING WEIGHT</span><strong id="detailSpecWeight" class="kpi-card__num" style="font-size:1.45rem;">—</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">RATED OUTPUT POWER</span><strong id="detailSpecPower" class="kpi-card__num" style="font-size:1.45rem;">—</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">WORKING CAPACITY</span><strong id="detailSpecCap" class="kpi-card__num" style="font-size:1.45rem;">—</strong></div>
+          </div>
+        </div>
+
+        <div data-tab-panel="spec-hyd" class="tab-panel">
+          <div class="grid grid-2">
+            <div class="kpi-card"><span class="mono text-muted">MAX ENVELOPE / REACH</span><strong id="detailSpecReach" class="kpi-card__num" style="font-size:1.45rem;">—</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">HYDRAULIC / DRIVE CIRCUIT</span><strong id="detailSpecHyd" class="kpi-card__num" style="font-size:1.45rem;">—</strong></div>
+          </div>
+        </div>
+
+        <div data-tab-panel="spec-safety" class="tab-panel">
+          <div class="grid grid-2">
+            <div class="kpi-card"><span class="mono text-muted">EMISSION CERTIFICATION</span><strong id="detailSpecEm" class="kpi-card__num" style="font-size:1.45rem;">—</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">TELEMATICS TELEMETRY</span><strong class="kpi-card__num" style="font-size:1.45rem;">CAN-BUS + SATELLITE GPS</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Technical Performance Data -->
+    <section class="section" aria-labelledby="perfCurveTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div style="display:grid;gap:1rem;" data-reveal>
+          <span class="eyebrow">03 // OUTPUT TELEMETRY</span>
+          <h2 id="perfCurveTitle">Verified Load &amp; Efficiency Curve</h2>
+          <p>Bench-calibrated across 10% through 100% operational duty cycles in our depot hydraulic bay prior to release. Peak efficiency maintains continuous output without thermal derating.</p>
+          <div class="banner banner--info">
+            <span>Telemetry telemetry certificates and 120-point pre-delivery inspection logs are included with every dispatch agreement.</span>
+          </div>
+        </div>
+        <div class="panel" data-reveal>
+          <div class="panel__body">
+            <div class="mono text-amber" style="font-size:0.75rem;margin-bottom:0.8rem;">TORQUE / EFFICIENCY INDEX BY LOAD FACTOR (%)</div>
+            <canvas id="perfCurveCanvas" class="chart-box" aria-label="Machine efficiency performance curve chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Rental Pricing and Duration Options -->
+    <section class="section section--dark-slab" aria-labelledby="pricingDurTitle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">04 // COMMERCIAL TERMS</span>
+            <h2 id="pricingDurTitle">Flexible Rental &amp; Leasing Duration Tiers</h2>
+          </div>
+          <div class="panel" style="padding:0.75rem 1.2rem;">
+            <span class="mono text-muted" style="font-size:0.72rem;">ACTIVE RATE SELECTION: </span>
+            <strong id="detailSelectedPlanCost" class="mono text-amber">$1,180 / DAILY</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-3" data-reveal>
+          <button type="button" class="panel is-active" data-tier-rate="daily" style="text-align:left;">
+            <div class="panel__body" style="display:grid;gap:0.55rem;">
+              <span class="spec-badge" style="justify-self:start;">RAPID DISPATCH</span>
+              <h3>Daily Flex Rate</h3>
+              <p>Ideal for emergency shutdowns, single-day heavy picks, and concrete pours. 8-hour shift baseline included.</p>
+            </div>
+          </button>
+          <button type="button" class="panel" data-tier-rate="weekly" style="text-align:left;">
+            <div class="panel__body" style="display:grid;gap:0.55rem;">
+              <span class="spec-badge" style="justify-self:start;">22% SAVINGS</span>
+              <h3>Weekly Sprint Package</h3>
+              <p>7 calendar days with 45 included machine hours and preventive mid-week fluid telemetry verification.</p>
+            </div>
+          </button>
+          <button type="button" class="panel" data-tier-rate="monthly" style="text-align:left;">
+            <div class="panel__body" style="display:grid;gap:0.55rem;">
+              <span class="spec-badge" style="justify-self:start;">39% ENTERPRISE DISCOUNT</span>
+              <h3>Monthly Contract Lease</h3>
+              <p>28-day cycle with 200 operating hours, on-site 250h PM servicing included, and priority unit swap SLA.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Availability Calendar and Usage Information -->
+    <section class="section" aria-labelledby="availCalTitle">
+      <div class="container grid grid-2" style="align-items:start;">
+        <div class="panel" data-reveal>
+          <div class="panel__body" style="display:grid;gap:1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h2 id="availCalTitle" style="font-size:1.35rem;">December 2026 Dispatch Window</h2>
+              <span class="mono text-muted" style="font-size:0.74rem;">CLICK FREE DAY</span>
+            </div>
+            <div id="availabilityCalendarGrid" class="calendar-grid"></div>
+            <div id="selectedDateReadout" class="mono text-amber" style="font-size:0.82rem;">Select an available green date to pre-fill mobilization window.</div>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <div class="panel__body" style="display:grid;gap:0.9rem;">
+            <span class="eyebrow">05 // SITE REQUIREMENTS</span>
+            <h3>Pre-Delivery Usage &amp; Safety Brief</h3>
+            <ul style="display:grid;gap:0.65rem;color:var(--text-secondary);">
+              <li>• Compacted gravel or concrete pad required for crane/lift outrigger loading.</li>
+              <li>• Ultra-low-sulfur diesel (ULSD) or verified 400V/480V 3-phase feed per powertrain spec.</li>
+              <li>• Certified operator credentials mandatory unless contracted with EquipLease Pilot Crew.</li>
+              <li>• Telemetry geo-fence remains active throughout deployment for theft &amp; fault alerts.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Related Equipment and Rental Enquiry CTA -->
+    <section class="section section--concrete" aria-labelledby="relatedEquipTitle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">06 // COMPANION FLEET</span>
+            <h2 id="relatedEquipTitle">Compatible Units &amp; Support Machinery</h2>
+          </div>
+          <a href="catalog.html" class="btn btn--metal">Browse Full Catalog →</a>
+        </div>
+        <div id="relatedEquipmentGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>

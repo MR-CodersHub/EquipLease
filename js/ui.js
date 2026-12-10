@@ -1,0 +1,386 @@
+/* ==========================================================================
+   EquipLease — Shared UI Chrome, Theme Toggle, Modals, Cards & Accordions
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const getStore = () => window.EquipLease.Store;
+
+  const NAV_ITEMS = [
+    { href: 'index.html', label: 'Home' },
+    { href: 'catalog.html', label: 'Catalog' },
+    { href: 'plans.html', label: 'Plans' },
+    { href: 'quote.html', label: 'Quote' },
+    { href: 'maintenance.html', label: 'Support' },
+    { href: 'about.html', label: 'About' },
+    { href: 'contact.html', label: 'Contact' }
+  ];
+
+  const UI = {
+    init() {
+      this.applyTheme(getStore().getTheme());
+      this.renderHeader();
+      this.renderFooter();
+      this.ensureToastStack();
+      this.initPageTransitions();
+      this.initBackToTop();
+      this.initAccordions();
+      this.initTabs();
+      this.initStickyHeaderState();
+    },
+
+    initPageTransitions() {
+      let veil = document.getElementById('pageTransitionVeil');
+      if (!veil) {
+        veil = document.createElement('div');
+        veil.id = 'pageTransitionVeil';
+        veil.className = 'page-transition-veil';
+        document.body.appendChild(veil);
+      }
+      window.addEventListener('pageshow', () => veil.classList.remove('is-active'));
+
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:') || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        veil.classList.add('is-active');
+        setTimeout(() => { window.location.href = href; }, 220);
+      });
+    },
+
+    currentPageFile() {
+      const path = window.location.pathname.split('/').pop();
+      return path && path.length ? path : 'index.html';
+    },
+
+    applyTheme(theme) {
+      getStore().setTheme(theme);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) {
+        const isDark = theme === 'dark';
+        btn.setAttribute('aria-label', isDark ? 'Switch to light architectural concrete mode' : 'Switch to dark obsidian graphite mode');
+        btn.setAttribute('title', isDark ? 'Light Concrete Mode' : 'Dark Obsidian Mode');
+        btn.innerHTML = isDark
+          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`;
+      }
+    },
+
+    renderHeader() {
+      const mount = document.getElementById('siteHeader');
+      if (!mount) return;
+
+      const activeFile = this.currentPageFile();
+      const session = getStore().getSession();
+      const sys = getStore().getSystemSettings();
+
+      const portalHref = session
+        ? (session.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html')
+        : 'login.html';
+      const portalLabel = session
+        ? (session.role === 'admin' ? 'Admin Ops' : 'My Portal')
+        : 'Portal Login';
+
+      mount.innerHTML = `
+        <div class="container nav-inner">
+          <a href="index.html" class="brand" aria-label="EquipLease Home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="M4 20h16M7 16l5-10 5 10M9.5 12h5"/>
+              </svg>
+            </span>
+            <span class="brand__meta">
+              <span>EQUIPLEASE</span>
+              <span class="brand__sub">HEAVY FLEET SYSTEMS</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary Navigation">
+            ${NAV_ITEMS.map(item => `
+              <a href="${item.href}" class="nav-link ${activeFile === item.href ? 'is-active' : ''}">${item.label}</a>
+            `).join('')}
+          </nav>
+
+          <div class="nav-actions">
+            ${sys.maintenanceBanner ? `<a href="system-maintenance.html" class="spec-badge" title="Scheduled Maintenance Console">SYS // MAINT</a>` : ''}
+            <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme"></button>
+            <a href="${portalHref}" class="nav-portal-btn nav-portal-desktop">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--amber);"></span>
+              <span>${portalLabel}</span>
+            </a>
+            <button type="button" id="mobileMenuOpenBtn" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Render Mobile Drawer outside header
+      let drawer = document.getElementById('mobileNavDrawer');
+      if (!drawer) {
+        drawer = document.createElement('div');
+        drawer.id = 'mobileNavDrawer';
+        drawer.className = 'mobile-drawer';
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(drawer);
+      }
+
+      drawer.innerHTML = `
+        <div class="mobile-drawer__head">
+          <span class="brand">
+            <span class="brand__mark">E</span>
+            <span>EQUIPLEASE</span>
+          </span>
+          <button type="button" id="mobileMenuCloseBtn" class="icon-btn" aria-label="Close navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+          ${NAV_ITEMS.map(item => `
+            <a href="${item.href}" class="mobile-drawer__link ${activeFile === item.href ? 'is-active' : ''}">
+              <span>${item.label}</span>
+              <span class="mono text-amber">→</span>
+            </a>
+          `).join('')}
+          <a href="${portalHref}" class="mobile-drawer__link">
+            <span>${portalLabel}</span>
+            <span class="mono text-amber">→</span>
+          </a>
+          <a href="signup.html" class="mobile-drawer__link">
+            <span>Create Account</span>
+            <span class="mono text-amber">→</span>
+          </a>
+        </nav>
+        <div class="mono text-muted" style="font-size:0.75rem;">
+          24/7 DISPATCH TELEMETRY // +1 (800) 555-0194
+        </div>
+      `;
+
+      this.applyTheme(getStore().getTheme());
+
+      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+        const next = getStore().getTheme() === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.toast(`Switched to ${next === 'dark' ? 'Obsidian Graphite' : 'Concrete Titanium'} theme.`);
+      });
+
+      const openBtn = document.getElementById('mobileMenuOpenBtn');
+      const closeBtn = document.getElementById('mobileMenuCloseBtn');
+      const setOpen = (open) => {
+        drawer.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn?.setAttribute('aria-expanded', String(open));
+      };
+      openBtn?.addEventListener('click', () => setOpen(true));
+      closeBtn?.addEventListener('click', () => setOpen(false));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    },
+
+    renderFooter() {
+      const mount = document.getElementById('siteFooter');
+      if (!mount) return;
+      mount.innerHTML = `
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="index.html" class="brand" style="margin-bottom:1rem;">
+                <span class="brand__mark" aria-hidden="true">E</span>
+                <span class="brand__meta">
+                  <span>EQUIPLEASE</span>
+                  <span class="brand__sub">INDUSTRIAL FLEET INFRASTRUCTURE</span>
+                </span>
+              </a>
+              <p style="font-size:0.9rem;max-width:34ch;margin-bottom:1.1rem;">
+                Precision-engineered heavy machinery leasing, telematics fleet management, and 24/7 field support across global construction & manufacturing corridors.
+              </p>
+              <a href="system-maintenance.html" class="status-pill status-pill--available" style="font-size:0.68rem;">
+                FLEET TELEMETRY ONLINE // STATUS CONSOLE
+              </a>
+            </div>
+
+            <div>
+              <div class="footer-col__title">Fleet & Leasing</div>
+              <ul class="footer-links">
+                <li><a href="catalog.html">Equipment Catalog</a></li>
+                <li><a href="equipment-details.html?id=eq-cat330">Featured Flagship Spec</a></li>
+                <li><a href="plans.html">Rental & Leasing Plans</a></li>
+                <li><a href="quote.html">Request a Quote</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col__title">Operations</div>
+              <ul class="footer-links">
+                <li><a href="about.html">About EquipLease</a></li>
+                <li><a href="maintenance.html">Maintenance & Support</a></li>
+                <li><a href="contact.html">Contact & Mega-Depots</a></li>
+                <li><a href="system-maintenance.html">System Maintenance Notice</a></li>
+                <li><a href="404.html">Diagnostic 404 Route</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col__title">Client & Admin Portals</div>
+              <ul class="footer-links">
+                <li><a href="login.html">Operator Login</a></li>
+                <li><a href="signup.html">Register Enterprise Account</a></li>
+                <li><a href="user-dashboard.html">Customer Dashboard</a></li>
+                <li><a href="admin-dashboard.html">Admin Operations Center</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 EQUIPLEASE INDUSTRIAL TECHNOLOGIES. ALL RIGHTS RESERVED.</span>
+            <span>ISO 9001:2015 // TELEMATICS VERIFIED FRONTEND DEMO</span>
+          </div>
+        </div>
+      `;
+    },
+
+    initStickyHeaderState() {
+      const header = document.getElementById('siteHeader');
+      if (!header) return;
+      const update = () => header.classList.toggle('is-scrolled', window.scrollY > 18);
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    },
+
+    initBackToTop() {
+      let btn = document.getElementById('backToTopBtn');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.id = 'backToTopBtn';
+        btn.type = 'button';
+        btn.className = 'back-to-top';
+        btn.setAttribute('aria-label', 'Scroll back to top');
+        btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg>`;
+        document.body.appendChild(btn);
+      }
+      const toggle = () => btn.classList.toggle('is-visible', window.scrollY > 420);
+      toggle();
+      window.addEventListener('scroll', toggle, { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    },
+
+    ensureToastStack() {
+      if (!document.getElementById('toastStack')) {
+        const stack = document.createElement('div');
+        stack.id = 'toastStack';
+        stack.className = 'toast-stack';
+        stack.setAttribute('aria-live', 'polite');
+        document.body.appendChild(stack);
+      }
+    },
+
+    toast(message) {
+      this.ensureToastStack();
+      const stack = document.getElementById('toastStack');
+      const item = document.createElement('div');
+      item.className = 'toast';
+      item.textContent = message;
+      stack.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(18px)';
+        item.style.transition = 'all 220ms ease';
+        setTimeout(() => item.remove(), 240);
+      }, 3600);
+    },
+
+    initAccordions() {
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.accordion-trigger');
+        if (!trigger) return;
+        const item = trigger.closest('.accordion-item');
+        const panel = item?.querySelector('.accordion-panel');
+        if (!item || !panel) return;
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        trigger.setAttribute('aria-expanded', String(willOpen));
+        panel.style.maxHeight = willOpen ? `${panel.scrollHeight + 24}px` : '0px';
+      });
+    },
+
+    initTabs() {
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tab-target]');
+        if (!btn) return;
+        const group = btn.closest('[data-tab-group]') || document;
+        const targetId = btn.dataset.tabTarget;
+        group.querySelectorAll('[data-tab-target]').forEach(b => {
+          b.classList.toggle('is-active', b === btn);
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        group.querySelectorAll('[data-tab-panel]').forEach(p => {
+          p.classList.toggle('is-active', p.dataset.tabPanel === targetId);
+        });
+      });
+    },
+
+    statusClass(status) {
+      const s = String(status || '').toLowerCase();
+      if (s === 'available' || s === 'approved' || s === 'active' || s === 'paid') return 'status-pill--available';
+      if (s === 'on site' || s === 'pending review' || s === 'due net-15') return 'status-pill--rented';
+      if (s === 'maintenance' || s === 'declined') return 'status-pill--maint';
+      return 'status-pill--reserved';
+    },
+
+    renderEquipmentCard(item) {
+      const store = getStore();
+      return `
+        <article class="equip-card" data-tilt-card>
+          <div class="equip-card__media">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" decoding="async">
+            <div class="equip-card__overlay">
+              <div class="equip-card__top">
+                <span class="equip-card__sku">${item.sku}</span>
+                <span class="status-pill ${this.statusClass(item.status)}">${item.status}</span>
+              </div>
+              <span class="spec-badge" style="align-self:flex-start;">${item.depot}</span>
+            </div>
+          </div>
+          <div class="equip-card__body">
+            <div>
+              <div class="equip-card__cat">${item.category} // ${item.brand}</div>
+              <h3 class="equip-card__title">${item.name}</h3>
+            </div>
+            <div class="equip-card__specs">
+              <div class="equip-card__spec">
+                <span>Weight</span>
+                <strong>${item.specs.weight}</strong>
+              </div>
+              <div class="equip-card__spec">
+                <span>Output</span>
+                <strong>${item.specs.power}</strong>
+              </div>
+              <div class="equip-card__spec">
+                <span>Capacity</span>
+                <strong>${item.specs.capacity}</strong>
+              </div>
+            </div>
+            <div class="equip-card__foot">
+              <div class="equip-card__price">
+                <strong>${store.formatMoney(item.dailyRate)}</strong>
+                <span>PER DAY // ${store.formatMoney(item.monthlyRate)}/MO</span>
+              </div>
+              <div style="display:flex;gap:0.45rem;">
+                <a href="equipment-details.html?id=${encodeURIComponent(item.id)}" class="btn btn--metal btn--sm">Specs</a>
+                <a href="quote.html?equipment=${encodeURIComponent(item.id)}" class="btn btn--primary btn--sm">Lease</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+  };
+
+  window.EquipLease = window.EquipLease || {};
+  window.EquipLease.UI = UI;
+})();

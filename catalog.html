@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Catalog — Heavy Machinery, Cranes, Forklifts &amp; CNC | EquipLease</title>
+  <meta name="description" content="Browse and filter EquipLease's industrial fleet: excavators, all-terrain cranes, forklifts, telehandlers, CNC machining centers, and heavy power systems.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="catalog">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Interactive Equipment Category Navigation -->
+    <section class="section section--compact section--dark-slab" aria-labelledby="catalogHeroTitle">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center;margin-bottom:1.25rem;" data-reveal>
+          <div>
+            <span class="eyebrow">01 // LIVE FLEET INDEX</span>
+            <h1 id="catalogHeroTitle" style="margin-top:0.4rem;">Industrial Machinery <span class="text-amber">Catalog</span></h1>
+            <p style="margin-top:0.65rem;">Interact with our 3D telemetry asset preview or filter verified heavy equipment across construction, lifting, logistics, and CNC machining.</p>
+            <div style="margin-top:1rem;"><a href="quote.html" class="btn btn--primary">Custom Fleet Enquiry →</a></div>
+          </div>
+          <div class="webgl-stage webgl-stage--compact" style="height:250px;">
+            <div class="webgl-hud-top"><span class="spec-badge">3D LOGISTICS PREVIEW // DRAG TO SPIN</span></div>
+            <canvas class="webgl-canvas" data-webgl-scene="forklift" data-webgl-zoom="5.4" aria-label="Interactive 3D industrial forklift showcase"></canvas>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter equipment by category">
+          <button type="button" class="tab-btn is-active" data-cat-pill="All">All Divisions</button>
+          <button type="button" class="tab-btn" data-cat-pill="Excavators">Excavators &amp; Earthmoving</button>
+          <button type="button" class="tab-btn" data-cat-pill="Cranes">Cranes</button>
+          <button type="button" class="tab-btn" data-cat-pill="Forklifts">Forklifts &amp; Handlers</button>
+          <button type="button" class="tab-btn" data-cat-pill="Lifting Systems">Lifting Systems</button>
+          <button type="button" class="tab-btn" data-cat-pill="Manufacturing">CNC &amp; Manufacturing</button>
+          <button type="button" class="tab-btn" data-cat-pill="Industrial Tools">Power &amp; Tools</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Search, Filters, Sorting and Availability Indicators -->
+    <section class="section section--compact" aria-label="Catalog Search and Telemetry Filters">
+      <div class="container">
+        <div class="panel" data-reveal>
+          <div class="panel__body" style="display:grid;gap:1rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+              <span id="catalogResultCount" class="mono text-amber" style="font-size:0.78rem;font-weight:700;">LOADING INVENTORY...</span>
+              <div style="display:flex;gap:0.5rem;">
+                <button type="button" id="viewGridBtn" class="btn btn--metal btn--sm">Grid View</button>
+                <button type="button" id="viewListBtn" class="btn btn--ghost btn--sm">List View</button>
+              </div>
+            </div>
+            <div class="catalog-filters-grid">
+              <div class="field">
+                <label for="catalogSearch" class="field__label">Search Model / SKU</label>
+                <input id="catalogSearch" type="search" class="field__input" placeholder="e.g. Liebherr, CAT, CNC...">
+              </div>
+              <div class="field">
+                <label for="catalogCategoryFilter" class="field__label">Division</label>
+                <select id="catalogCategoryFilter" class="field__select">
+                  <option value="All">All Categories</option>
+                  <option value="Excavators">Excavators</option>
+                  <option value="Cranes">Cranes</option>
+                  <option value="Forklifts">Forklifts</option>
+                  <option value="Lifting Systems">Lifting Systems</option>
+                  <option value="Manufacturing">Manufacturing</option>
+                  <option value="Industrial Tools">Industrial Tools</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="catalogPowerFilter" class="field__label">Powertrain</label>
+                <select id="catalogPowerFilter" class="field__select">
+                  <option value="All">All Powertrains</option>
+                  <option value="Diesel">Diesel Stage V</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="Electric">Electric / 480V</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="catalogStatusFilter" class="field__label">Availability</label>
+                <select id="catalogStatusFilter" class="field__select">
+                  <option value="All">Any Status</option>
+                  <option value="Available">Available Now</option>
+                  <option value="On Site">On Site</option>
+                  <option value="Reserved">Reserved</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="catalogSort" class="field__label">Sort Order</label>
+                <select id="catalogSort" class="field__select">
+                  <option value="featured">Featured Spec</option>
+                  <option value="price-asc">Daily Rate: Low → High</option>
+                  <option value="price-desc">Daily Rate: High → Low</option>
+                  <option value="name">Alphabetical (A–Z)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Advanced Equipment Listing with Premium Layouts -->
+    <section id="catalogListingSection" class="section section--compact" aria-labelledby="listingGridTitle">
+      <div class="container">
+        <h2 id="listingGridTitle" class="sr-only">Equipment Fleet Listing</h2>
+        <div id="catalogGrid" class="grid grid-3"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Construction Machinery Showcase -->
+    <section class="section section--concrete" aria-labelledby="constSpotlightTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div class="infra-frame" data-reveal>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Caterpillar_excavator_323%2C_2025_Changsha_International_Construction_Equipment_Exhibition.jpg/1280px-Caterpillar_excavator_323%2C_2025_Changsha_International_Construction_Equipment_Exhibition.jpg" alt="Heavy construction hydraulic excavator showcase" loading="lazy">
+        </div>
+        <div style="display:grid;gap:1rem;" data-reveal>
+          <span class="eyebrow">04 // HEAVY CIVIL DIVISION</span>
+          <h2 id="constSpotlightTitle">Construction &amp; Earthmoving Dominance</h2>
+          <p>Outfitted with Leica &amp; Trimble 3D grade-control readiness, reinforced rock buckets, and cold-weather hydraulic preheaters for continuous quarry and highway excavation.</p>
+          <div>
+            <a href="quote.html?equipment=eq-cat330" class="btn btn--primary">Book Earthmoving Pack →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Manufacturing and Industrial Equipment -->
+    <section class="section" aria-labelledby="mfgSpotlightTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div style="display:grid;gap:1rem;" data-reveal>
+          <span class="eyebrow">05 // PRECISION FACTORY CELLS</span>
+          <h2 id="mfgSpotlightTitle">Manufacturing &amp; 5-Axis CNC Turnkey Cells</h2>
+          <p>Eliminate months of OEM lead time with leased DMG Mori, Haas, and Fadal machining centers delivered on isolated vibration-damping skids ready for 400V/480V hookup.</p>
+          <div>
+            <a href="equipment-details.html?id=eq-dmu50e-cnc" class="btn btn--metal">Inspect CNC Specs →</a>
+          </div>
+        </div>
+        <div class="infra-frame" data-reveal>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/TGFT25_Fadal_CNC_machines_-_Taylor_Guitar_Factory.jpg/1280px-TGFT25_Fadal_CNC_machines_-_Taylor_Guitar_Factory.jpg" alt="Row of industrial CNC manufacturing machines" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Lifting Systems and Industrial Tools -->
+    <section class="section section--dark-slab" aria-labelledby="liftSpotlightTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div class="infra-frame" data-reveal>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kato_truck-mounted_crane_and_scissor_lift_at_Credobusz_bus_factory_construction%2C_2018_Gy%C5%91r.jpg/1280px-Kato_truck-mounted_crane_and_scissor_lift_at_Credobusz_bus_factory_construction%2C_2018_Gy%C5%91r.jpg" alt="Truck mounted crane and aerial scissor lift working on industrial steel structure" loading="lazy">
+        </div>
+        <div style="display:grid;gap:1rem;" data-reveal>
+          <span class="eyebrow">06 // ELEVATION &amp; POWER RIGGING</span>
+          <h2 id="liftSpotlightTitle">Lifting Systems, Aerial Platforms &amp; Site Tools</h2>
+          <p>Bundle telescopic boom lifts, electric scissor towers, and 800 kVA silent prime generators into one consolidated project contract with unified billing.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="plans.html" class="btn btn--primary">Calculate Bundle Cost</a>
+            <a href="quote.html" class="btn btn--ghost">Request Multi-Unit Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>

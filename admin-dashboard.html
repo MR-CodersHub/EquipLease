@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Operations Center — Fleet CRUD &amp; Analytics | EquipLease</title>
+  <meta name="description" content="Industrial operations analytics, live equipment inventory CRUD, availability matrix, quote approvals, leasing agreements, and customer billing.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="admin-dashboard">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <div id="adminDashboardRoot">
+      <!-- SECTION 1: Industrial Operations Analytics Overview -->
+      <section class="section section--compact section--dark-slab" aria-labelledby="adminOpsTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.5rem;">
+            <div class="section-header__titles">
+              <span class="eyebrow">01 // GLOBAL FLEET COMMAND</span>
+              <h1 id="adminOpsTitle" style="font-size:var(--text-2xl);">Operations Analytics &amp; Control</h1>
+            </div>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <button type="button" id="adminAddEqBtn" class="btn btn--primary btn--sm">+ Register Unit</button>
+              <button type="button" id="adminResetSeedBtn" class="btn btn--metal btn--sm">Reset Demo Seed</button>
+              <button type="button" id="adminLogoutBtn" class="btn btn--ghost btn--sm">Exit Ops</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip" style="margin-bottom:1.5rem;">
+            <div class="kpi-card"><span class="mono text-muted">TOTAL FLEET UNITS</span><strong id="admKpiFleet" class="kpi-card__num">0</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">READY FOR DISPATCH</span><strong id="admKpiAvail" class="kpi-card__num text-amber">0</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">PENDING QUOTES</span><strong id="admKpiEnq" class="kpi-card__num">0</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">ACTIVE MONTHLY RUN</span><strong id="admKpiRev" class="kpi-card__num">$0</strong></div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="panel"><div class="panel__body">
+              <div class="mono text-amber" style="font-size:0.74rem;margin-bottom:0.6rem;">MONTHLY LEASE REVENUE ($K DEMO)</div>
+              <canvas id="adminRevenueChart" class="chart-box" aria-label="Monthly lease revenue chart"></canvas>
+            </div></div>
+            <div class="panel"><div class="panel__body">
+              <div class="mono text-amber" style="font-size:0.74rem;margin-bottom:0.6rem;">INVENTORY COUNT BY DIVISION</div>
+              <canvas id="adminCategoryChart" class="chart-box" aria-label="Inventory distribution by category chart"></canvas>
+            </div></div>
+            <div class="webgl-stage webgl-stage--compact" style="height:auto;min-height:290px;">
+              <div class="webgl-hud-top"><span class="spec-badge">3D FLEET COMMAND CLUSTER</span></div>
+              <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="2.1,2.6,1.8,2.9,2.4" data-webgl-zoom="5.8" aria-label="Interactive 3D fleet analytics cluster"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Equipment Inventory CRUD Management -->
+      <section class="section section--compact" aria-labelledby="adminCrudTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;">
+            <div class="section-header__titles">
+              <span class="eyebrow">02 // INVENTORY CRUD</span>
+              <h2 id="adminCrudTitle">Fleet Asset Management</h2>
+            </div>
+            <div class="field" style="width:min(100%, 280px);">
+              <label for="adminInvSearch" class="sr-only">Filter inventory</label>
+              <input id="adminInvSearch" type="search" class="field__input" placeholder="Search SKU, unit name, category...">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>SKU</th><th>Equipment &amp; Depot</th><th>Daily Rate</th><th>Status</th><th>CRUD Controls</th></tr></thead>
+              <tbody id="adminInventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Equipment Availability and Rental Status Management -->
+      <section class="section section--compact section--concrete" aria-labelledby="adminStatusTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;">
+            <div class="section-header__titles">
+              <span class="eyebrow">03 // LIVE STATUS SWITCHER</span>
+              <h2 id="adminStatusTitle">Quick Availability &amp; Maintenance Matrix</h2>
+            </div>
+          </div>
+          <div id="adminStatusMatrix" class="grid grid-4"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Rental Enquiries and Booking Management -->
+      <section class="section section--compact" aria-labelledby="adminEnqTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;">
+            <div class="section-header__titles">
+              <span class="eyebrow">04 // QUOTE APPROVAL QUEUE</span>
+              <h2 id="adminEnqTitle">Customer Rental Enquiries</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Ref ID</th><th>Customer</th><th>Requested Machine</th><th>Estimate</th><th>Status</th><th>Decision</th></tr></thead>
+              <tbody id="adminEnquiriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Leasing Agreement Management -->
+      <section class="section section--compact section--concrete" aria-labelledby="adminAgrTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;">
+            <div class="section-header__titles">
+              <span class="eyebrow">05 // ACTIVE CONTRACTS</span>
+              <h2 id="adminAgrTitle">Enterprise Leasing Agreements</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Contract ID</th><th>Company</th><th>Machine</th><th>End Date</th><th>Monthly Rate</th><th>Status</th></tr></thead>
+              <tbody id="adminAgreementsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Customer Records, Payment Tracking and Administrative Settings -->
+      <section class="section section--compact" aria-labelledby="adminCustTitle">
+        <div class="container" style="display:grid;gap:1.5rem;">
+          <div class="section-header" style="margin-bottom:0;">
+            <div class="section-header__titles">
+              <span class="eyebrow">06 // ACCOUNTS &amp; SYSTEM CONTROLS</span>
+              <h2 id="adminCustTitle">Customer Records &amp; Portal Settings</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Account ID</th><th>Operator</th><th>Organization</th><th>Tier</th><th>Active Units</th><th>YTD Volume</th></tr></thead>
+              <tbody id="adminCustomersBody"></tbody>
+            </table>
+          </div>
+          <div class="panel"><div class="panel__body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <h3>System Maintenance Banner Flag (Header Alert)</h3>
+              <p style="font-size:0.88rem;">Toggles the live `SYS // MAINT` status pill in the global navbar linking to the System Maintenance Page.</p>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;" class="mono">
+              <input id="adminMaintModeToggle" type="checkbox"> <span>ENABLE MAINTENANCE FLAG</span>
+            </label>
+          </div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Admin CRUD Modal -->
+    <div id="adminCrudModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+      <div class="modal-dialog">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem;">
+          <h2 id="crudModalTitle" style="font-size:1.35rem;">Register Equipment Unit</h2>
+          <button type="button" id="adminCloseModalBtn" class="icon-btn" aria-label="Close modal">✕</button>
+        </div>
+        <form id="adminCrudForm" class="form-grid">
+          <input type="hidden" id="crudEditId">
+          <div class="field field--full">
+            <label for="crudName" class="field__label">Equipment Name *</label>
+            <input id="crudName" type="text" class="field__input" required>
+          </div>
+          <div class="field">
+            <label for="crudSku" class="field__label">SKU Code</label>
+            <input id="crudSku" type="text" class="field__input" required>
+          </div>
+          <div class="field">
+            <label for="crudCategory" class="field__label">Division</label>
+            <select id="crudCategory" class="field__select">
+              <option>Excavators</option>
+              <option>Cranes</option>
+              <option>Forklifts</option>
+              <option>Lifting Systems</option>
+              <option>Manufacturing</option>
+              <option>Industrial Tools</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="crudBrand" class="field__label">Manufacturer</label>
+            <input id="crudBrand" type="text" class="field__input">
+          </div>
+          <div class="field">
+            <label for="crudDailyRate" class="field__label">Daily Rate ($)</label>
+            <input id="crudDailyRate" type="number" min="100" class="field__input" required>
+          </div>
+          <div class="field field--full">
+            <label for="crudDepot" class="field__label">Assigned Depot</label>
+            <input id="crudDepot" type="text" class="field__input">
+          </div>
+          <div class="field field--full" style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn--primary">Save Fleet Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>

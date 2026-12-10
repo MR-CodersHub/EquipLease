@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Commercial Account — Enterprise Fleet Registration | EquipLease</title>
+  <meta name="description" content="Register your industrial organization with EquipLease for instant equipment quotes, telemetry access, and fleet leasing management.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="signup">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Customer Registration Experience Hero -->
+    <section class="section section--compact" aria-labelledby="signupHeroTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div style="display:grid;gap:1rem;" data-reveal>
+          <span class="eyebrow">01 // ENTERPRISE ONBOARDING</span>
+          <h1 id="signupHeroTitle">Register Your <span class="text-amber">EquipLease</span> Account</h1>
+          <p>Provision your organization profile to request heavy machinery mobilizations, save fleet configurations, and inspect live telematics telemetry.</p>
+        </div>
+        <div class="webgl-stage webgl-stage--compact" style="height:280px;" data-reveal>
+          <div class="webgl-hud-top"><span class="spec-badge">3D FLEET ONBOARDING // TELEMETRY</span></div>
+          <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="1.2,1.8,2.4,2.8" data-webgl-zoom="5.8" aria-label="Interactive 3D fleet capacity visualization"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <form id="signupForm" novalidate>
+      <!-- SECTION 2: Personal and Company Information -->
+      <section class="section section--compact section--concrete" aria-labelledby="signupOrgTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
+            <div class="section-header__titles">
+              <span class="eyebrow">02 // ORGANIZATION IDENTITY</span>
+              <h2 id="signupOrgTitle">Personal &amp; Company Credentials</h2>
+            </div>
+          </div>
+          <div class="panel" data-reveal><div class="panel__body form-grid">
+            <div class="field">
+              <label for="signupName" class="field__label">Operator Full Name *</label>
+              <input id="signupName" type="text" class="field__input" placeholder="Jordan Mercer" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="signupCompany" class="field__label">Company / Contractor Name *</label>
+              <input id="signupCompany" type="text" class="field__input" placeholder="Meridian Heavy Civil Inc" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="signupEmail" class="field__label">Corporate Email *</label>
+              <input id="signupEmail" type="email" class="field__input" placeholder="j.mercer@meridiancivil.com" required>
+              <span class="field__error"></span>
+            </div>
+            <div class="field">
+              <label for="signupPhone" class="field__label">Direct Mobile / Dispatch Phone *</label>
+              <input id="signupPhone" type="tel" class="field__input" placeholder="+1 (713) 555-0192" required>
+              <span class="field__error"></span>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Contact Verification Interface -->
+      <section class="section section--compact" aria-labelledby="verifyContactTitle">
+        <div class="container">
+          <div class="panel" data-reveal><div class="panel__body" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <span class="eyebrow">03 // CONTACT VERIFICATION</span>
+              <h2 id="verifyContactTitle" style="font-size:1.35rem;margin-top:0.35rem;">Simulated SMS / Corporate Domain Verification</h2>
+              <p>Test instant verification badge simulation prior to submitting registration.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+              <span id="otpVerifyBadge" class="status-pill status-pill--reserved">UNVERIFIED</span>
+              <button type="button" id="sendOtpDemoBtn" class="btn btn--metal btn--sm">Simulate Verify Check</button>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Password Strength Indicator -->
+      <section class="section section--compact section--dark-slab" aria-labelledby="pwSecTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
+            <div class="section-header__titles">
+              <span class="eyebrow">04 // CREDENTIAL SECURITY</span>
+              <h2 id="pwSecTitle">Create Strong Access Password</h2>
+            </div>
+          </div>
+          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:1rem;">
+            <div class="field">
+              <label for="signupPassword" class="field__label">Access Password (min 8 chars, mixed case, digit, symbol) *</label>
+              <div class="input-wrap">
+                <input id="signupPassword" type="password" class="field__input" placeholder="Create strong password" required>
+                <button type="button" class="input-toggle" data-toggle-pw="signupPassword" aria-label="Toggle password visibility">SHOW</button>
+              </div>
+              <span class="field__error"></span>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;margin-bottom:0.35rem;" class="mono">
+                <span>PASSWORD STRENGTH</span>
+                <span id="pwStrengthLabel" style="color:var(--text-muted);">ENTER PASSWORD</span>
+              </div>
+              <div class="strength-meter"><div id="pwStrengthBar" class="strength-meter__bar"></div></div>
+            </div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Terms Acceptance and Validation -->
+      <section class="section section--compact" aria-labelledby="termsTitle">
+        <div class="container">
+          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:1rem;">
+            <span class="eyebrow">05 // AUTHORIZATION &amp; COMPLIANCE</span>
+            <h2 id="termsTitle" style="font-size:1.35rem;">Master Equipment Leasing Agreement</h2>
+            <label style="display:flex;align-items:flex-start;gap:0.75rem;cursor:pointer;">
+              <input id="signupTerms" type="checkbox" style="margin-top:0.25rem;">
+              <span>I accept the EquipLease Master Leasing Terms, telematics data authorization, and understand this frontend prototype stores registration locally for demo evaluation.</span>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+              <a href="login.html" class="mono text-amber" style="font-size:0.8rem;">Already registered? Sign In →</a>
+              <button type="submit" class="btn btn--primary btn--lg" data-magnetic>Complete Registration →</button>
+            </div>
+          </div></div>
+        </div>
+      </section>
+    </form>
+
+    <!-- SECTION 6: Successful Registration Feedback -->
+    <section class="section section--compact section--concrete" aria-labelledby="regFeedbackTitle">
+      <div class="container" style="display:grid;gap:1rem;">
+        <h2 id="regFeedbackTitle" class="sr-only">Registration Status Feedback</h2>
+        <div id="signupFeedback"></div>
+        <div class="banner banner--info">
+          <span>Once registered, you are automatically authenticated and routed to your live Customer Operations Portal.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>

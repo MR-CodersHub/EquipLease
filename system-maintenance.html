@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheduled Core Telemetry Upgrade — Maintenance Window | EquipLease</title>
+  <meta name="description" content="EquipLease scheduled platform upgrade console, subsystem status monitor, expected reopening countdown, and 24/7 emergency dispatch contact.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="system-maintenance">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Cinematic Industrial Maintenance Visual -->
+    <section class="section" aria-labelledby="sysMaintHeroTitle">
+      <div class="container error-stage">
+        <div style="display:grid;gap:1.1rem;" data-reveal>
+          <span class="eyebrow">01 // SCHEDULED OVERHAUL // WINDOW-04</span>
+          <h1 id="sysMaintHeroTitle">Core Fleet Telemetry <span class="text-amber">Calibration</span> In Progress</h1>
+          <p>Our engineering infrastructure team is executing planned CAN-bus telemetry indexing and load-matrix synchronization. Field dispatch hotlines remain 100% live.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="index.html" class="btn btn--metal">Return to Fleet Home</a>
+            <a href="contact.html" class="btn btn--primary">Emergency Dispatch Desk</a>
+          </div>
+        </div>
+        <div class="webgl-stage webgl-stage--compact" data-reveal>
+          <div class="webgl-hud-top"><span class="spec-badge">3D SYNCHRONIZED GEAR TRAIN // LIVE</span></div>
+          <canvas class="webgl-canvas" data-webgl-scene="gears" data-webgl-zoom="5.1" aria-label="Interactive 3D planetary gear assembly"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Animated Engineering-Inspired Diagnostics -->
+    <section class="section section--compact section--concrete" aria-labelledby="engProgressTitle">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">02 // SUBSYSTEM DIAGNOSTICS</span>
+            <h2 id="engProgressTitle">Upgrade Pipeline Telemetry</h2>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
+            <span class="mono text-amber">STAGE 01 // COMPLETE</span>
+            <h3>CAN-Bus Telemetry Cluster</h3>
+            <div class="strength-meter"><div class="strength-meter__bar" style="width:100%;background:var(--status-ready);"></div></div>
+          </div></div>
+          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
+            <span class="mono text-amber">STAGE 02 // 78% INDEXING</span>
+            <h3>Depot Inventory Sync</h3>
+            <div class="strength-meter"><div class="strength-meter__bar" style="width:78%;background:var(--amber);"></div></div>
+          </div></div>
+          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.6rem;">
+            <span class="mono text-amber">STAGE 03 // QUEUED</span>
+            <h3>Edge Cache Re-Warming</h3>
+            <div class="strength-meter"><div class="strength-meter__bar" style="width:32%;background:var(--copper);"></div></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Maintenance Announcement -->
+    <section class="section section--compact" aria-labelledby="maintNoticeTitle">
+      <div class="container">
+        <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.75rem;">
+          <span class="eyebrow">03 // ENGINEERING BULLETIN</span>
+          <h2 id="maintNoticeTitle">Scheduled Platform Modernization Notice</h2>
+          <p>This utility page demonstrates how EquipLease notifies contractors during scheduled database or telematics firmware updates. During an actual window, all active rental contracts, GPS tracking beacons, and 24/7 field dispatch hotlines stay fully operational.</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Service Status Information -->
+    <section class="section section--compact section--dark-slab" aria-labelledby="svcStatusTitle">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">04 // SUBSYSTEM HEALTH</span>
+            <h2 id="svcStatusTitle">Operational Status Matrix</h2>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div class="kpi-card" data-reveal><span class="mono text-muted">24/7 PHONE DISPATCH</span><span class="status-pill status-pill--available" style="justify-self:start;">OPERATIONAL</span></div>
+          <div class="kpi-card" data-reveal><span class="mono text-muted">GPS MACHINE SAFETY</span><span class="status-pill status-pill--available" style="justify-self:start;">OPERATIONAL</span></div>
+          <div class="kpi-card" data-reveal><span class="mono text-muted">BILLING LEDGER API</span><span class="status-pill status-pill--rented" style="justify-self:start;">UPGRADING</span></div>
+          <div class="kpi-card" data-reveal><span class="mono text-muted">FIELD SERVICE RIGS</span><span class="status-pill status-pill--available" style="justify-self:start;">OPERATIONAL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Expected Reopening Information -->
+    <section class="section section--compact" aria-labelledby="reopenTitle">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">05 // TARGET WINDOW COMPLETION</span>
+            <h2 id="reopenTitle">Estimated Full Restoration Countdown</h2>
+          </div>
+        </div>
+        <div id="maintCountdown" class="countdown-grid" data-reveal>
+          <div class="countdown-box"><strong id="cdDays">00</strong><span class="mono text-muted">DAYS</span></div>
+          <div class="countdown-box"><strong id="cdHours">04</strong><span class="mono text-muted">HOURS</span></div>
+          <div class="countdown-box"><strong id="cdMins">28</strong><span class="mono text-muted">MINUTES</span></div>
+          <div class="countdown-box"><strong id="cdSecs">42</strong><span class="mono text-muted">SECONDS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Contact Support Option -->
+    <section class="section section--compact section--concrete" aria-labelledby="sysSupportTitle">
+      <div class="container">
+        <div class="panel" data-reveal><div class="panel__body">
+          <div class="grid grid-2" style="align-items:center;">
+            <div style="display:grid;gap:0.6rem;">
+              <span class="eyebrow">06 // URGENT DISPATCH</span>
+              <h2 id="sysSupportTitle">Need Immediate Mobilization During Upgrade?</h2>
+              <p>Ping our duty dispatch engineer directly or call +1 (800) 555-0194.</p>
+            </div>
+            <form id="sysMaintSupportForm" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <label for="sysSupportEmail" class="sr-only">Your work email</label>
+              <input id="sysSupportEmail" type="email" class="field__input" style="flex:1;min-width:220px;" placeholder="your@company.com" required>
+              <button type="submit" class="btn btn--primary">Ping Duty Engineer →</button>
+            </form>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>

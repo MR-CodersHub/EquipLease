@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Plans &amp; Interactive Cost Calculator | EquipLease</title>
+  <meta name="description" content="Compare EquipLease daily, weekly, and monthly leasing packages and calculate exact equipment rental costs with operator and logistics options.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/store.js"></script>
+  <script defer src="js/webgl3d.js"></script>
+  <script defer src="js/models3d.js"></script>
+  <script defer src="js/motion3d.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages.js"></script>
+</head>
+<body data-page="plans">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="main-content">
+    <!-- SECTION 1: Daily Rental Packages -->
+    <section class="section" aria-labelledby="dailyPlansTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div style="display:grid;gap:1.15rem;" data-reveal>
+          <span class="eyebrow">01 // DAILY DISPATCH TIERS</span>
+          <h1 id="dailyPlansTitle">Engineered Rental &amp; <span class="text-amber">Leasing</span> Structures</h1>
+          <p>Scale machinery capacity instantly with transparent daily sprint packages built for urgent shutdowns, emergency utility repairs, and single-shift heavy lifts.</p>
+          <div class="grid grid-2">
+            <div class="panel"><div class="panel__body">
+              <span class="spec-badge">TIER A // LIGHT &amp; LIFT</span>
+              <h3 style="margin-top:0.6rem;">$420 – $780 / Day</h3>
+              <p style="font-size:0.86rem;">Aerial booms, forklifts, and 800 kVA prime power modules.</p>
+            </div></div>
+            <div class="panel"><div class="panel__body">
+              <span class="spec-badge">TIER B // HEAVY CIVIL</span>
+              <h3 style="margin-top:0.6rem;">$890 – $4,850 / Day</h3>
+              <p style="font-size:0.86rem;">Crawler excavators, 5-axis CNC skids, and 500T mobile cranes.</p>
+            </div></div>
+          </div>
+        </div>
+        <div class="infra-frame" data-reveal>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Komatsu_PC138US_Leign%C3%A9_86_2013.jpg/1280px-Komatsu_PC138US_Leign%C3%A9_86_2013.jpg" alt="Zero tail swing excavator staged for rapid daily dispatch" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Weekly Rental Packages -->
+    <section class="section section--concrete" aria-labelledby="weeklyPlansTitle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">02 // WEEKLY PROJECT PACKAGES</span>
+            <h2 id="weeklyPlansTitle">7-Day Agile Turnaround Bundles</h2>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <article class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.75rem;">
+            <span class="spec-badge" style="justify-self:start;">STANDARD 45-HR</span>
+            <h3>Single-Shift Project</h3>
+            <strong class="mono text-amber" style="font-size:1.6rem;">22% OFF DAILY</strong>
+            <p>Includes 45 metered hours per week, GPS geofence tracking, and scheduled fluids audit.</p>
+            <a href="quote.html?plan=weekly" class="btn btn--metal btn--sm">Select Weekly</a>
+          </div></article>
+          <article class="panel" style="border-color:var(--border-amber);" data-reveal><div class="panel__body" style="display:grid;gap:0.75rem;">
+            <span class="spec-badge" style="justify-self:start;">DOUBLE SHIFT 80-HR</span>
+            <h3>Accelerated Civil Sprint</h3>
+            <strong class="mono text-amber" style="font-size:1.6rem;">28% OFF DAILY</strong>
+            <p>Up to 80 run hours/week with priority weekend technician dispatch and spare consumables.</p>
+            <a href="quote.html?plan=weekly" class="btn btn--primary btn--sm">Select Sprint</a>
+          </div></article>
+          <article class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.75rem;">
+            <span class="spec-badge" style="justify-self:start;">TURNAROUND 24/7</span>
+            <h3>Continuous Plant Ops</h3>
+            <strong class="mono text-amber" style="font-size:1.6rem;">UNLIMITED HRS</strong>
+            <p>Round-the-clock refinery &amp; bridge turnaround SLA with standby backup machine swap.</p>
+            <a href="quote.html?plan=weekly" class="btn btn--metal btn--sm">Select 24/7</a>
+          </div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Monthly Leasing Packages -->
+    <section class="section" aria-labelledby="monthlyLeaseTitle">
+      <div class="container grid grid-2" style="align-items:center;">
+        <div class="infra-frame" data-reveal>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Moscow%2C_Nagatino_i-land%2C_generators%2C_Mar_2026_02.jpg/1280px-Moscow%2C_Nagatino_i-land%2C_generators%2C_Mar_2026_02.jpg" alt="Modular containerized industrial generator installation" loading="lazy">
+        </div>
+        <div style="display:grid;gap:1.1rem;" data-reveal>
+          <span class="eyebrow">03 // ENTERPRISE MONTHLY LEASING</span>
+          <h2 id="monthlyLeaseTitle">Capital-Free Long-Term Fleet Allocation</h2>
+          <p>Eliminate asset depreciation, maintenance headcount, and storage overhead with 1-to-36 month commercial leases. Includes automated 250h/500h/1000h field servicing at zero extra labor cost.</p>
+          <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
+            <a href="quote.html?plan=monthly" class="btn btn--primary">Request Enterprise Lease</a>
+            <a href="contact.html" class="btn btn--ghost">Custom Fleet Allocation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Interactive Rental Cost Calculator -->
+    <section class="section section--dark-slab" aria-labelledby="calcTitle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">04 // LIVE COST SIMULATOR</span>
+            <h2 id="calcTitle">Interactive Rental &amp; Lease Calculator</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="align-items:start;">
+          <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:1.1rem;">
+            <div class="field">
+              <label for="calcEquipmentSelect" class="field__label">Select Machine Model</label>
+              <select id="calcEquipmentSelect" class="field__select"></select>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="calcPlanTier" class="field__label">Billing Cycle</label>
+                <select id="calcPlanTier" class="field__select">
+                  <option value="daily">Daily Rate</option>
+                  <option value="weekly" selected>Weekly Package</option>
+                  <option value="monthly">Monthly Lease</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="calcDuration" class="field__label">Cycle Count</label>
+                <input id="calcDuration" type="number" min="1" max="36" value="2" class="field__input">
+              </div>
+              <div class="field">
+                <label for="calcQuantity" class="field__label">Units Required</label>
+                <input id="calcQuantity" type="number" min="1" max="20" value="1" class="field__input">
+              </div>
+              <div class="field">
+                <label for="calcDeliveryZone" class="field__label">Lowboy Haul Zone</label>
+                <select id="calcDeliveryZone" class="field__select">
+                  <option value="450">Local Metro (&lt; 50 mi) — $450</option>
+                  <option value="1250">Regional Corridor (50–250 mi) — $1,250</option>
+                  <option value="3200">Interstate Heavy Haul — $3,200</option>
+                </select>
+              </div>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;">
+              <input id="calcOperator" type="checkbox"> <span>Include Certified EquipLease Operator ($420/day/unit)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:0.65rem;cursor:pointer;">
+              <input id="calcShield" type="checkbox" checked> <span>24/7 Damage Waiver &amp; 4-Hr Swap Shield (+8%)</span>
+            </label>
+          </div></div>
+
+          <div class="panel panel--chamfer" data-reveal><div class="panel__body" style="display:grid;gap:1rem;">
+            <span class="spec-badge" style="justify-self:start;">3D FLEET ALLOCATION &amp; COST LEDGER</span>
+            <div class="webgl-stage webgl-stage--compact" style="height:210px;">
+              <canvas id="plans3dCanvas" class="webgl-canvas" aria-label="Interactive 3D fleet allocation pillar stack"></canvas>
+            </div>
+            <div style="display:grid;gap:0.75rem;border-bottom:1px solid var(--border-metal);padding-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;"><span>Equipment Allocation</span><strong id="calcBaseOut" class="mono">$0</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Certified Pilot Crew</span><strong id="calcOpOut" class="mono">$0</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Damage &amp; Swap Shield</span><strong id="calcShieldOut" class="mono">$0</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Heavy Haul Mobilization</span><strong id="calcDeliveryOut" class="mono">$0</strong></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span class="mono text-muted">PROJECTED ESTIMATE</span>
+              <strong id="calcTotalOut" style="font-family:var(--font-display);font-size:2.3rem;color:var(--amber);">$0</strong>
+            </div>
+            <p class="mono text-muted" style="font-size:0.74rem;">* Interactive planning calculator only; formal contract pricing confirmed upon site hazard review.</p>
+            <a id="calcProceedQuote" href="quote.html" class="btn btn--primary btn--lg" data-magnetic>Lock This Configuration →</a>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Rental Terms and Included Services -->
+    <section class="section" aria-labelledby="termsFaqTitle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">05 // CONTRACT CLARITY</span>
+            <h2 id="termsFaqTitle">Rental Terms &amp; Included Engineering Services</h2>
+          </div>
+        </div>
+        <div class="accordion" data-reveal>
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" aria-expanded="true">
+              <span>What preventive servicing is included in Weekly and Monthly plans?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel" style="max-height:220px;"><div class="accordion-panel__inner">
+              All 250-hour, 500-hour, and 1,000-hour OEM filter, hydraulic fluid, and safety inspections are dispatched directly to your jobsite by EquipLease mobile service rigs at zero additional labor charge.
+            </div></div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>How does the 4-Hour Field Swap Guarantee work?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel"><div class="accordion-panel__inner">
+              If a primary unit experiences a hydraulic or powertrain fault within active Shield coverage that cannot be resolved on-site within 4 hours, a peer-class replacement unit is dispatched immediately from the nearest depot.
+            </div></div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Can we extend or early-terminate a monthly lease?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-panel"><div class="accordion-panel__inner">
+              Yes. Active contracts can be extended directly from your Customer Portal with 24 hours notice, or off-hired flexibly after the initial minimum billing cycle.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Plan Comparison and Enquiry CTA -->
+    <section class="section section--concrete" aria-labelledby="planCompTitle">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header__titles">
+            <span class="eyebrow">06 // TIER SPECIFICATION MATRIX</span>
+            <h2 id="planCompTitle">Package Comparison</h2>
+          </div>
+          <a href="quote.html" class="btn btn--primary">Request Formal Quote →</a>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table class="data-table">
+            <thead>
+              <tr><th>Capability / Coverage</th><th>Daily Flex</th><th>Weekly Sprint</th><th>Monthly Enterprise</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Included Run Hours</td><td class="mono">8 hrs / day</td><td class="mono">45 hrs / week</td><td class="mono">200 hrs / month</td></tr>
+              <tr><td>Satellite CAN-Bus Telemetry</td><td class="mono">Included</td><td class="mono">Included</td><td class="mono">API + Alerts</td></tr>
+              <tr><td>Preventive Field Maintenance</td><td class="mono">Pre-Delivery QA</td><td class="mono">Fluid Check</td><td class="mono">Full 250h/500h PM</td></tr>
+              <tr><td>Swap-Out Replacement SLA</td><td class="mono">8 Hours</td><td class="mono">6 Hours</td><td class="mono text-amber">4 Hours Priority</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+</body>
+</html>
