@@ -644,8 +644,9 @@
       return readJson(STORAGE_KEYS.USER, null);
     },
     login(email, password) {
+      // Demo mode: every email + password is accepted so the portal can be explored freely.
       const cleanEmail = String(email || '').trim().toLowerCase();
-      if (cleanEmail === 'admin@equiplease.io' && password === 'Admin@2026!') {
+      if (cleanEmail === 'admin@equiplease.io') {
         const session = {
           role: 'admin',
           name: 'Director Adrian Kade',
@@ -656,7 +657,7 @@
         writeJson(STORAGE_KEYS.USER, session);
         return { ok: true, user: session };
       }
-      if (cleanEmail === 'client@equiplease.io' && password === 'Client@2026!') {
+      if (cleanEmail === 'client@equiplease.io') {
         const session = {
           role: 'customer',
           name: 'Marcus Vance',
@@ -668,43 +669,54 @@
         return { ok: true, user: session };
       }
       const registered = readJson('equiplease_registered_users', []);
-      const found = registered.find(u => u.email.toLowerCase() === cleanEmail && u.password === password);
-      if (found) {
-        const session = {
-          role: 'customer',
-          name: found.fullName,
-          company: found.company,
-          email: found.email,
-          tier: 'Commercial Verified'
-        };
-        writeJson(STORAGE_KEYS.USER, session);
-        return { ok: true, user: session };
-      }
-      return { ok: false, message: 'Invalid operator email or access key. Use the verified demo credentials or register an account.' };
+      const found = registered.find(u => String(u.email || '').toLowerCase() === cleanEmail);
+      const fallbackName = cleanEmail
+        ? cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase())
+        : 'EquipLease Operator';
+      const session = {
+        role: 'customer',
+        name: found?.fullName || fallbackName,
+        company: found?.company || 'Independent Operator',
+        email: cleanEmail || 'operator@equiplease.io',
+        tier: found?.tier || 'Commercial Verified'
+      };
+      writeJson(STORAGE_KEYS.USER, session);
+      return { ok: true, user: session };
     },
     registerCustomer(payload) {
+      // Demo mode: signup always succeeds; re-registering the same email just refreshes the record.
       const registered = readJson('equiplease_registered_users', []);
-      if (registered.some(u => u.email.toLowerCase() === payload.email.toLowerCase())) {
-        return { ok: false, message: 'An operator account with this corporate email already exists.' };
-      }
-      registered.push(payload);
+      const email = String(payload.email || '').trim();
+      const normalized = email.toLowerCase();
+      const record = { ...payload, email };
+      const existing = registered.findIndex(u => String(u.email || '').toLowerCase() === normalized);
+      if (existing >= 0) registered[existing] = record;
+      else registered.push(record);
       writeJson('equiplease_registered_users', registered);
+
       const customers = this.getCustomers();
-      customers.unshift({
-        id: 'CUST-' + Math.floor(200 + Math.random() * 799),
-        name: payload.fullName,
-        company: payload.company,
-        email: payload.email,
-        tier: 'Commercial Verified',
-        activeUnits: 0,
-        totalSpend: 0
-      });
+      const existingCustomer = customers.find(c => String(c.email || '').toLowerCase() === normalized);
+      if (existingCustomer) {
+        existingCustomer.name = payload.fullName;
+        existingCustomer.company = payload.company;
+      } else {
+        customers.unshift({
+          id: 'CUST-' + Math.floor(200 + Math.random() * 799),
+          name: payload.fullName,
+          company: payload.company,
+          email,
+          tier: 'Commercial Verified',
+          activeUnits: 0,
+          totalSpend: 0
+        });
+      }
       writeJson(STORAGE_KEYS.CUSTOMERS, customers);
+
       const session = {
         role: 'customer',
         name: payload.fullName,
         company: payload.company,
-        email: payload.email,
+        email,
         tier: 'Commercial Verified'
       };
       writeJson(STORAGE_KEYS.USER, session);

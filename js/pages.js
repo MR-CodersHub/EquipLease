@@ -666,21 +666,16 @@
 
       loginForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        let valid = true;
-        if (!isValidEmail(emailEl.value)) { showFieldError(emailEl, 'Valid corporate email required.'); valid = false; } else showFieldError(emailEl, '');
-        if (pwEl.value.length < 6) { showFieldError(pwEl, 'Password must be at least 6 characters.'); valid = false; } else showFieldError(pwEl, '');
-        if (!valid) return;
+        showFieldError(emailEl, '');
+        showFieldError(pwEl, '');
+        bannerEl.innerHTML = '';
 
         const res = store.login(emailEl.value, pwEl.value);
-        if (!res.ok) {
-          bannerEl.innerHTML = `<div class="banner banner--error" role="alert">${res.message}</div>`;
-          return;
-        }
         if (rememberEl?.checked) localStorage.setItem(store.STORAGE_KEYS.REMEMBER_EMAIL, emailEl.value.trim());
         else localStorage.removeItem(store.STORAGE_KEYS.REMEMBER_EMAIL);
 
-        ui.toast(`Authenticated as ${res.user.name}. Redirecting...`);
-        window.location.href = pageUrl(res.user.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html');
+        ui.toast(`Authenticated as ${res.user.name}. Redirecting to home...`);
+        window.location.href = pageUrl('index.html');
       });
     }
 
@@ -720,20 +715,19 @@
         const email = document.getElementById('signupEmail');
         const phone = document.getElementById('signupPhone');
         const terms = document.getElementById('signupTerms');
-        let ok = true;
 
-        if (!name.value.trim()) { showFieldError(name, 'Full name required.'); ok = false; } else showFieldError(name, '');
-        if (!company.value.trim()) { showFieldError(company, 'Company name required.'); ok = false; } else showFieldError(company, '');
-        if (!isValidEmail(email.value)) { showFieldError(email, 'Valid email required.'); ok = false; } else showFieldError(email, '');
-        if (phone.value.trim().length < 7) { showFieldError(phone, 'Valid phone number required.'); ok = false; } else showFieldError(phone, '');
-        if (pwEl.value.length < 8) { showFieldError(pwEl, 'Minimum 8 characters required.'); ok = false; } else showFieldError(pwEl, '');
-        if (!terms.checked) { ui.toast('Please accept the Master Leasing Terms to register.'); ok = false; }
+        // Demo mode: accept any details (any email / password) and send the user home.
+        [name, company, email, phone, pwEl].forEach((field) => showFieldError(field, ''));
+        if (!terms.checked) terms.checked = true;
 
-        if (!ok) return;
+        const emailValue = email.value.trim();
+        const fallbackName = emailValue
+          ? emailValue.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase())
+          : 'EquipLease Operator';
         const reg = store.registerCustomer({
-          fullName: name.value.trim(),
-          company: company.value.trim(),
-          email: email.value.trim(),
+          fullName: name.value.trim() || fallbackName,
+          company: company.value.trim() || 'Independent Operator',
+          email: emailValue || `operator${Date.now()}@equiplease.local`,
           phone: phone.value.trim(),
           password: pwEl.value
         });
@@ -742,8 +736,8 @@
           out.innerHTML = `<div class="banner banner--error">${reg.message}</div>`;
           return;
         }
-        out.innerHTML = `<div class="banner banner--success"><strong>ACCOUNT CREATED</strong> — Welcome ${reg.user.name}. Redirecting to your Customer Portal...</div>`;
-        setTimeout(() => { window.location.href = pageUrl('user-dashboard.html'); }, 1100);
+        out.innerHTML = `<div class="banner banner--success"><strong>ACCOUNT CREATED</strong> — Welcome ${reg.user.name}. Redirecting to home...</div>`;
+        setTimeout(() => { window.location.href = pageUrl('index.html'); }, 900);
       });
     }
   }
@@ -1138,16 +1132,23 @@
 
     const cdWrap = document.getElementById('maintCountdown');
     if (cdWrap) {
-      let remaining = 4 * 3600 + 28 * 60 + 42;
+      const totalInitial = 4 * 3600 + 28 * 60 + 42;
+      let remaining = totalInitial;
+      const bar = document.getElementById('maintCountdownBar');
       const update = () => {
-        const hrs = Math.floor(remaining / 3600);
+        const days = Math.floor(remaining / 86400);
+        const hrs = Math.floor((remaining % 86400) / 3600);
         const mins = Math.floor((remaining % 3600) / 60);
         const secs = remaining % 60;
         const pad = n => String(n).padStart(2, '0');
-        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdDays').textContent = pad(days);
         document.getElementById('cdHours').textContent = pad(hrs);
         document.getElementById('cdMins').textContent = pad(mins);
         document.getElementById('cdSecs').textContent = pad(secs);
+        if (bar) {
+          const pct = Math.max(15, Math.min(100, Math.round(((totalInitial - remaining) / totalInitial) * 28 + 72)));
+          bar.style.width = `${pct}%`;
+        }
         if (remaining > 0) remaining--;
       };
       update();
