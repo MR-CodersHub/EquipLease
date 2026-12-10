@@ -30,27 +30,164 @@
   <header id="siteHeader" class="site-header site-header--minimal" data-chrome="minimal"></header>
 
   <main id="main-content">
-    <!-- SECTION 1: Industrial Servicing Hero -->
+    <!-- SECTION 1: Field Service Vector Hero + Live Dispatch Timer -->
     <section class="section section-photo" aria-labelledby="maintHeroTitle">
       <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
         <div class="photo-backdrop__img" data-bg-parallax style="background-image:url('../assets/images/bg/bg-27-pool.jpg');"></div>
         <div class="photo-scrim photo-scrim--ember"></div>
       </div>
       <div class="section-watermark" aria-hidden="true">SERVICE</div>
-      <div class="container grid grid-2" style="align-items:center;">
-        <div style="display:grid;gap:1.15rem;" data-reveal>
+      <div class="container maint-hero-grid">
+        <div style="display:grid;gap:1.25rem;" data-reveal>
           <span class="eyebrow">01 // FIELD ENGINEERING SUPPORT</span>
           <h1 id="maintHeroTitle" class="display-monumental" data-text-mask>Zero-Delay Field <span class="text-amber">Maintenance</span> &amp; Diagnostics</h1>
           <p>Our OEM-certified mobile field technicians, hydraulic oil spectrography labs, and 4-hour swap logistics ensure your active jobsite stays powered around the clock.</p>
+
+          <!-- Live Dispatch Window Countdown -->
+          <div class="panel" style="border-color:var(--border-amber);">
+            <div class="panel__body" style="display:grid;gap:0.85rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <span class="mono text-amber" style="font-size:0.74rem;font-weight:700;">NEXT PRIORITY DISPATCH WINDOW</span>
+                <span class="status-pill status-pill--available">RIGS ON STANDBY</span>
+              </div>
+              <div id="serviceCountdown" class="countdown-grid countdown-grid--3">
+                <div class="countdown-box countdown-box--compact"><strong id="svcCdHours">00</strong><span class="mono text-muted">HOURS</span></div>
+                <div class="countdown-box countdown-box--compact"><strong id="svcCdMins">00</strong><span class="mono text-muted">MINUTES</span></div>
+                <div class="countdown-box countdown-box--compact"><strong id="svcCdSecs">00</strong><span class="mono text-muted">SECONDS</span></div>
+              </div>
+              <div style="display:grid;gap:0.35rem;">
+                <div style="display:flex;justify-content:space-between;font-size:0.7rem;" class="mono text-muted">
+                  <span>MOBILE RIG ROUTING CYCLE</span>
+                  <span>4-HOUR ROTATION</span>
+                </div>
+                <div class="strength-meter"><div id="serviceCountdownBar" class="strength-meter__bar" style="width:8%;background:linear-gradient(90deg,var(--amber),var(--copper));"></div></div>
+              </div>
+            </div>
+          </div>
+
           <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
             <a href="#serviceTicketSection" class="btn btn--primary" data-magnetic>Open Service Ticket</a>
             <a href="tel:+18005550194" class="btn btn--metal">24/7 Hotline: +1 (800) 555-0194</a>
           </div>
         </div>
-        <div class="webgl-stage webgl-stage--compact webgl-stage--copper" data-reveal>
-          <div class="webgl-hud-top"><span class="spec-badge">3D PLANETARY POWERTRAIN TELEMETRY</span></div>
-          <canvas class="webgl-canvas" data-webgl-scene="gears" data-webgl-zoom="5.2" aria-label="Interactive 3D interlocking gear assembly"></canvas>
-        </div>
+
+        <!-- Custom Animated Field Service Vector Artwork -->
+        <figure class="maint-vector-stage" data-reveal>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <span class="spec-badge">FIELD SERVICE VECTOR // BAY-02</span>
+            <span class="mono text-amber" style="font-size:0.7rem;">RIG LINK ACTIVE</span>
+          </div>
+          <svg viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vector illustration of an EquipLease mobile service rig with hydraulic crane servicing a tracked excavator, connected by a live diagnostic cable to a telemetry console">
+            <defs>
+              <linearGradient id="svcAmber" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFB133"/>
+                <stop offset="100%" stop-color="#C86D3B"/>
+              </linearGradient>
+              <linearGradient id="svcSteel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6A7689"/>
+                <stop offset="100%" stop-color="#293241"/>
+              </linearGradient>
+              <radialGradient id="svcGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF8A00" stop-opacity="0.26"/>
+                <stop offset="100%" stop-color="#FF8A00" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Ambient Lighting Core -->
+            <circle cx="320" cy="215" r="196" fill="url(#svcGlow)"/>
+            <ellipse cx="300" cy="390" rx="246" ry="18" fill="currentColor" fill-opacity="0.14"/>
+
+            <!-- Telemetry Calibration Rings -->
+            <circle cx="300" cy="220" r="168" stroke="#FF8A00" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="10 9"/>
+            <circle cx="300" cy="220" r="136" stroke="#8FA1B8" stroke-opacity="0.22" stroke-width="1"/>
+
+            <!-- Work Site Ground Line -->
+            <path d="M56 380H548" stroke="var(--amber)" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Mobile Service Rig -->
+            <g>
+              <!-- Box body with amber fleet stripe -->
+              <rect x="70" y="262" width="140" height="42" rx="4" fill="#2A3240" stroke="#8FA1B8" stroke-opacity="0.5"/>
+              <path d="M70 279H210" stroke="url(#svcAmber)" stroke-width="4"/>
+              <path d="M108 262V304M146 262V304M184 262V304" stroke="#0F141C" stroke-width="2" opacity="0.7"/>
+              <!-- Chassis -->
+              <rect x="64" y="302" width="184" height="48" rx="6" fill="url(#svcSteel)" stroke="#8FA1B8" stroke-opacity="0.45"/>
+              <!-- Cab -->
+              <path d="M210 302V270C210 264 214 260 220 260H246C252 260 257 264 259 270L268 302Z" fill="url(#svcAmber)"/>
+              <path d="M218 272H246L254 296H218Z" fill="#10151D" opacity="0.85"/>
+              <!-- Roof beacon -->
+              <rect x="227" y="252" width="16" height="6" rx="2" fill="#293241"/>
+              <circle class="maint-svc-beacon" cx="235" cy="248" r="5" fill="#FFB133"/>
+              <!-- Service crane mast, jib and hook -->
+              <rect x="82" y="214" width="10" height="50" fill="url(#svcSteel)" stroke="#8FA1B8" stroke-opacity="0.5"/>
+              <path class="maint-vec-arm" d="M87 220L158 202" stroke="url(#svcAmber)" stroke-width="8" stroke-linecap="round"/>
+              <line x1="152" y1="204" x2="152" y2="238" stroke="#CBD5E1" stroke-width="2"/>
+              <rect x="145" y="238" width="14" height="12" rx="1" fill="url(#svcAmber)"/>
+              <path d="M152 250C152 258 145 260 145 266C145 271 154 273 158 268" stroke="#FF8A00" stroke-width="3" stroke-linecap="round"/>
+              <!-- Wheels -->
+              <circle cx="104" cy="360" r="20" fill="#10151D" stroke="#5C697D" stroke-width="3"/>
+              <circle cx="104" cy="360" r="8" fill="url(#svcSteel)"/>
+              <circle cx="222" cy="360" r="20" fill="#10151D" stroke="#5C697D" stroke-width="3"/>
+              <circle cx="222" cy="360" r="8" fill="url(#svcSteel)"/>
+            </g>
+
+            <!-- Tracked Excavator Under Service -->
+            <g>
+              <!-- Crawler tracks -->
+              <rect x="336" y="330" width="184" height="34" rx="17" fill="url(#svcSteel)" stroke="#8FA1B8" stroke-opacity="0.45"/>
+              <circle cx="362" cy="347" r="7" fill="#10151D"/>
+              <circle cx="402" cy="347" r="7" fill="#10151D"/>
+              <circle cx="442" cy="347" r="7" fill="#10151D"/>
+              <circle cx="482" cy="347" r="7" fill="#10151D"/>
+              <circle cx="499" cy="347" r="7" fill="#10151D"/>
+              <!-- Machine house -->
+              <path d="M352 330V292L378 266H452L474 292V330Z" fill="url(#svcSteel)" stroke="#8FA1B8" stroke-opacity="0.45"/>
+              <path d="M356 318H470" stroke="url(#svcAmber)" stroke-width="5"/>
+              <!-- Cab -->
+              <path d="M364 292V254C364 249 368 246 373 246H408L424 292Z" fill="url(#svcAmber)"/>
+              <path d="M371 265H404L412 287H371Z" fill="#10151D" opacity="0.85"/>
+              <!-- Open engine access panel -->
+              <rect x="430" y="270" width="34" height="28" rx="3" fill="#10151D" opacity="0.6" stroke="#9AA8BC" stroke-opacity="0.4"/>
+              <path d="M434 276H460M434 282H460M434 288H452" stroke="#FFB133" stroke-width="1.6" opacity="0.8"/>
+              <!-- Boom, stick and bucket -->
+              <path d="M468 300L522 238" stroke="url(#svcAmber)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M522 238L566 286" stroke="url(#svcAmber)" stroke-width="11" stroke-linecap="round"/>
+              <path d="M566 286L584 300L572 316L552 300Z" fill="url(#svcAmber)"/>
+              <circle cx="522" cy="238" r="6" fill="#E2E8F0"/>
+              <circle cx="566" cy="286" r="5" fill="#E2E8F0"/>
+              <path d="M490 292L520 254" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+            </g>
+
+            <!-- Live Diagnostic Cable Between Rig and Excavator -->
+            <path class="maint-svc-cable" d="M214 330C268 354 328 316 372 302S432 288 446 282" stroke="#FFB133" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+            <!-- Floating Diagnostics Console -->
+            <g>
+              <rect x="428" y="60" width="142" height="86" rx="6" fill="#141922" stroke="url(#svcAmber)" stroke-width="1.6"/>
+              <text x="442" y="80" fill="#FFB133" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">LIVE DIAGNOSTICS</text>
+              <circle class="maint-vec-pulse" cx="554" cy="76" r="4" fill="#22C55E"/>
+              <path d="M442 116L456 106L468 112L482 96L496 104L510 90L524 100L538 92" stroke="url(#svcAmber)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="442" y="128" width="112" height="5" rx="2.5" fill="#293241"/>
+              <rect x="442" y="128" width="78" height="5" rx="2.5" fill="url(#svcAmber)"/>
+              <line class="maint-svc-scan" x1="436" y1="100" x2="564" y2="100" stroke="#FFB133" stroke-width="1" opacity="0.55"/>
+            </g>
+
+            <!-- SLA Gauge -->
+            <g transform="translate(500 192)">
+              <circle r="38" fill="#141922" stroke="#8FA1B8" stroke-opacity="0.4" stroke-width="1.5"/>
+              <path d="M-26 18A32 32 0 1 1 26 18" stroke="url(#svcAmber)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M0 0L18 -14" stroke="#FFB133" stroke-width="3" stroke-linecap="round"/>
+              <circle r="4" fill="#E2E8F0"/>
+              <text y="27" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">SLA 4H</text>
+            </g>
+
+            <!-- Technical Callout Annotations -->
+            <rect x="70" y="92" width="152" height="24" rx="2" fill="#141922" stroke="url(#svcAmber)" stroke-opacity="0.7"/>
+            <text x="82" y="108" fill="#FFB133" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">FIELD RIG // UNIT-07</text>
+            <rect x="298" y="196" width="134" height="24" rx="2" fill="#141922" stroke="#8FA1B8" stroke-opacity="0.55"/>
+            <text x="310" y="212" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">HYD PRESS // 348 BAR</text>
+          </svg>
+        </figure>
       </div>
     </section>
 

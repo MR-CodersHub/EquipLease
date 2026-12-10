@@ -583,6 +583,41 @@
   function initSupportAndContact() {
     const ui = getUI();
 
+    // Live 4-hour dispatch-window countdown on the maintenance page.
+    const serviceCountdown = document.getElementById('serviceCountdown');
+    if (serviceCountdown) {
+      const pad = n => String(n).padStart(2, '0');
+      const bar = document.getElementById('serviceCountdownBar');
+      const windowSeconds = 4 * 60 * 60;
+      const nextWindow = () => {
+        const now = new Date();
+        const next = new Date(now);
+        next.setMinutes(0, 0, 0);
+        next.setHours(Math.floor(now.getHours() / 4) * 4 + 4);
+        return next.getTime();
+      };
+      let target = nextWindow();
+      const tick = () => {
+        let remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        if (remaining <= 0) {
+          target = nextWindow();
+          remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        }
+        const hours = Math.floor(remaining / 3600);
+        const mins = Math.floor((remaining % 3600) / 60);
+        const secs = remaining % 60;
+        document.getElementById('svcCdHours').textContent = pad(hours);
+        document.getElementById('svcCdMins').textContent = pad(mins);
+        document.getElementById('svcCdSecs').textContent = pad(secs);
+        if (bar) {
+          const pct = Math.round(((windowSeconds - remaining) / windowSeconds) * 100);
+          bar.style.width = `${Math.min(100, Math.max(4, pct))}%`;
+        }
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
     document.getElementById('maintenanceTicketForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const serial = document.getElementById('maintSerial');

@@ -951,6 +951,22 @@
   animation: maintPulse 2.4s ease-in-out infinite;
 }
 
+.maint-svc-beacon {
+  animation: maintBeacon 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.maint-svc-cable {
+  stroke-dasharray: 5 7;
+  animation: maintDash 1.1s linear infinite;
+}
+
+.maint-svc-scan {
+  transform-box: fill-box;
+  animation: maintScan 3.4s ease-in-out infinite;
+}
+
 @keyframes maintHoist {
   0% { transform: rotate(-2.5deg); }
   100% { transform: rotate(2.5deg); }
@@ -961,11 +977,28 @@
   50% { opacity: 1; }
 }
 
+@keyframes maintBeacon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes maintDash {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes maintScan {
+  0%, 100% { transform: translateY(-16px); opacity: 0.2; }
+  50% { transform: translateY(16px); opacity: 0.85; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gear-spin,
   .gear-spin--rev,
   .maint-vec-arm,
-  .maint-vec-pulse {
+  .maint-vec-pulse,
+  .maint-svc-beacon,
+  .maint-svc-cable,
+  .maint-svc-scan {
     animation: none !important;
   }
 }
@@ -990,6 +1023,17 @@
 @media (max-width: 540px) {
   .countdown-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.countdown-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 540px) {
+  .countdown-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 }
 
