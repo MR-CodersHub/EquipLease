@@ -28,7 +28,6 @@
   inset: -8% 0;
   width: 100%;
   height: 116%;
-  background-image: var(--bg-photo);
   background-size: cover;
   background-position: var(--bg-pos, center center);
   background-repeat: no-repeat;
