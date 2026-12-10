@@ -627,6 +627,9 @@
       }
       return stored;
     },
+    saveInvoices(list) {
+      writeJson(STORAGE_KEYS.INVOICES, list);
+    },
 
     getCustomers() {
       const stored = readJson(STORAGE_KEYS.CUSTOMERS, null);

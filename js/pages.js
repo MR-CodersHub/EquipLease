@@ -889,11 +889,18 @@
       const enquiries = store.getEnquiries();
       const agreements = store.getAgreements();
       const customers = store.getCustomers();
+      const invoices = store.getInvoices();
+      const isPaidInvoice = (inv) => String(inv.status || '').toLowerCase().includes('paid');
+      const invoicedTotal = invoices.reduce((s, i) => s + i.amount, 0);
+      const collectedTotal = invoices.filter(isPaidInvoice).reduce((s, i) => s + i.amount, 0);
 
       document.getElementById('admKpiFleet').textContent = equip.length;
       document.getElementById('admKpiAvail').textContent = equip.filter(x => x.status === 'Available').length;
       document.getElementById('admKpiEnq').textContent = enquiries.filter(x => x.status === 'Pending Review').length;
       document.getElementById('admKpiRev').textContent = store.formatMoney(agreements.reduce((s, a) => s + a.monthlyRate, 0));
+      document.getElementById('admKpiInvoiced').textContent = store.formatMoney(invoicedTotal);
+      document.getElementById('admKpiCollected').textContent = store.formatMoney(collectedTotal);
+      document.getElementById('admKpiOutstanding').textContent = store.formatMoney(invoicedTotal - collectedTotal);
 
       drawBarChart(document.getElementById('adminRevenueChart'), ['JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], [184, 212, 198, 245, 268, 294], '$', '#FF8A00');
       const catCounts = ['Excavators', 'Cranes', 'Forklifts', 'Manufacturing', 'Lifting Systems'].map(c => equip.filter(x => x.category === c).length);
@@ -970,6 +977,21 @@
           <td class="mono">${store.formatMoney(c.totalSpend)}</td>
         </tr>
       `).join('');
+
+      // Payments & Invoices
+      document.getElementById('adminInvoiceBody').innerHTML = invoices.map(inv => {
+        const paid = isPaidInvoice(inv);
+        return `
+        <tr>
+          <td class="mono">${inv.id}</td>
+          <td class="mono">${inv.date}</td>
+          <td class="mono">${inv.agreement}</td>
+          <td>${inv.description}</td>
+          <td class="mono">${store.formatMoney(inv.amount)}</td>
+          <td><span class="status-pill ${ui.statusClass(inv.status)}">${inv.status}</span></td>
+          <td><button type="button" class="btn ${paid ? 'btn--ghost' : 'btn--primary'} btn--sm" data-inv-toggle="${inv.id}">${paid ? 'Mark Due' : 'Mark Paid'}</button></td>
+        </tr>`;
+      }).join('');
     };
 
     const openModal = (item = null) => {
@@ -993,6 +1015,17 @@
     });
 
     document.getElementById('adminInvSearch')?.addEventListener('input', renderAll);
+
+    document.getElementById('adminInvoiceBody')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-inv-toggle]');
+      if (!btn) return;
+      const list = store.getInvoices().map(inv => inv.id === btn.dataset.invToggle
+        ? { ...inv, status: String(inv.status || '').toLowerCase().includes('paid') ? 'Due Net-15' : 'Paid' }
+        : inv);
+      store.saveInvoices(list);
+      renderAll();
+      ui.toast(`Invoice ${btn.dataset.invToggle} payment status updated.`);
+    });
 
     document.getElementById('adminInventoryBody')?.addEventListener('click', (e) => {
       const editBtn = e.target.closest('[data-edit-eq]');

@@ -150,12 +150,35 @@
         </div>
       </section>
 
-      <!-- SECTION 6: Customer Records, Payment Tracking and Administrative Settings -->
+      <!-- SECTION 6: Payment and Invoice Tracking -->
+      <section class="section section--compact bg-precision-slate" aria-labelledby="adminPayTitle">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1.25rem;">
+            <div class="section-header__titles">
+              <span class="eyebrow">06 // BILLING &amp; PAYMENT LEDGER</span>
+              <h2 id="adminPayTitle">Payments &amp; Invoice Tracking</h2>
+            </div>
+          </div>
+          <div class="kpi-strip" style="margin-bottom:1.25rem;">
+            <div class="kpi-card"><span class="mono text-muted">TOTAL INVOICED</span><strong id="admKpiInvoiced" class="kpi-card__num">$0</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">COLLECTED (PAID)</span><strong id="admKpiCollected" class="kpi-card__num text-amber">$0</strong></div>
+            <div class="kpi-card"><span class="mono text-muted">OUTSTANDING</span><strong id="admKpiOutstanding" class="kpi-card__num">$0</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Invoice ID</th><th>Date</th><th>Agreement</th><th>Description</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="adminInvoiceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Customer Records and Administrative Settings -->
       <section class="section section--compact bg-copper-conduit" aria-labelledby="adminCustTitle">
         <div class="container" style="display:grid;gap:1.5rem;">
           <div class="section-header" style="margin-bottom:0;">
             <div class="section-header__titles">
-              <span class="eyebrow">06 // ACCOUNTS &amp; SYSTEM CONTROLS</span>
+              <span class="eyebrow">07 // ACCOUNTS &amp; SYSTEM CONTROLS</span>
               <h2 id="adminCustTitle">Customer Records &amp; Portal Settings</h2>
             </div>
           </div>
