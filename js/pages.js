@@ -72,6 +72,149 @@
     });
   }
 
+  /* 1A. FLEET DIVISION COVERFLOW */
+  function initFleetCoverflow() {
+    const root = document.querySelector('[data-fleet-coverflow]');
+    if (!root) return;
+    const dataHost = root.querySelector('[data-fleet-data]');
+    const stage = root.querySelector('[data-fleet-stage]');
+    const dotsHost = root.querySelector('[data-fleet-dots]');
+    const prevBtn = root.querySelector('[data-coverflow-prev]');
+    const nextBtn = root.querySelector('[data-coverflow-next]');
+    if (!dataHost || !stage || !dotsHost || !prevBtn || !nextBtn) return;
+
+    const source = Array.from(dataHost.querySelectorAll('a'));
+    if (!source.length) return;
+
+    const items = source.map((card) => ({
+      href: card.getAttribute('href') || '#',
+      img: card.querySelector('img')?.getAttribute('src') || '',
+      alt: card.querySelector('img')?.getAttribute('alt') || '',
+      badge: card.querySelector('.spec-badge')?.textContent.trim() || '',
+      title: card.querySelector('h3')?.textContent.trim() || '',
+      desc: card.querySelector('p')?.textContent.trim() || ''
+    }));
+
+    const count = items.length;
+    const offsets = [-2, -1, 0, 1, 2];
+    const positionClass = (offset) => (
+      offset === 0 ? 'is-active'
+        : offset === -1 ? 'is-prev'
+        : offset === 1 ? 'is-next'
+        : offset === -2 ? 'is-prev-2'
+        : 'is-next-2'
+    );
+
+    let active = 0;
+    let suppressClick = false;
+
+    const go = (step) => {
+      active = ((active + step) % count + count) % count;
+      render();
+    };
+
+    const slides = offsets.map((offset) => {
+      const slide = document.createElement('a');
+      slide.className = `fleet-slide ${positionClass(offset)}`;
+      slide.dataset.offset = String(offset);
+      slide.innerHTML = `
+        <span class="fleet-slide__frame"><img alt="" loading="lazy"></span>
+        <span class="fleet-slide__caption">
+          <span class="spec-badge"></span>
+          <span class="fleet-slide__title"></span>
+          <span class="fleet-slide__desc"></span>
+          <span class="fleet-slide__cta">Inspect Division →</span>
+        </span>
+      `;
+      slide.addEventListener('click', (e) => {
+        const step = Number(slide.dataset.offset);
+        if (step !== 0) {
+          e.preventDefault();
+          go(step);
+        }
+      });
+      stage.appendChild(slide);
+      return slide;
+    });
+
+    const dots = items.map((item, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'fleet-coverflow__dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Show ${item.title}`);
+      dot.addEventListener('click', () => {
+        active = index;
+        render();
+      });
+      dotsHost.appendChild(dot);
+      return dot;
+    });
+
+    function render() {
+      slides.forEach((slide) => {
+        const offset = Number(slide.dataset.offset);
+        const item = items[((active + offset) % count + count) % count];
+        slide.href = item.href;
+        const img = slide.querySelector('img');
+        if (img) { img.src = item.img; img.alt = item.alt; }
+        slide.querySelector('.spec-badge').textContent = item.badge;
+        slide.querySelector('.fleet-slide__title').textContent = item.title;
+        slide.querySelector('.fleet-slide__desc').textContent = item.desc;
+        slide.className = `fleet-slide ${positionClass(offset)}`;
+        slide.tabIndex = offset === 0 ? 0 : -1;
+        slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+      });
+      dots.forEach((dot, index) => {
+        const on = index === active;
+        dot.classList.toggle('is-active', on);
+        dot.setAttribute('aria-selected', String(on));
+        dot.tabIndex = on ? 0 : -1;
+      });
+    }
+
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
+
+    // Pointer swipe with click suppression after a drag.
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    stage.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      startY = e.clientY;
+      dragging = true;
+      suppressClick = false;
+    });
+    stage.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        suppressClick = true;
+        go(dx > 0 ? -1 : 1);
+        setTimeout(() => { suppressClick = false; }, 0);
+      }
+    });
+    stage.addEventListener('pointercancel', () => { dragging = false; });
+    stage.addEventListener('click', (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+
+    root.classList.add('is-enhanced');
+    render();
+  }
+
   /* 1. HOME PAGE — INTERACTIVE 3D EQUIPMENT SHOWROOM */
   function initHome() {
     const store = getStore();
@@ -158,6 +301,8 @@
       renderCap();
       window.addEventListener('resize', renderCap);
     }
+
+    initFleetCoverflow();
   }
 
   /* 2. CATALOG PAGE */
