@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,7 +31,12 @@
 
   <main id="main-content">
     <!-- SECTION 1: Premium Split-Layout Authentication -->
-    <section class="section section--compact bg-telemetry-abyss" aria-labelledby="loginHeroTitle">
+    <section class="section section--compact section-photo" aria-labelledby="loginHeroTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-61-refinery.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">ACCESS</div>
       <div class="container auth-split">
         <div class="webgl-stage webgl-stage--cobalt" style="min-height:460px;height:100%;" data-reveal>
           <div class="webgl-hud-top"><span class="spec-badge">ENCRYPTED 3D TELEMETRY PORTAL</span></div>
@@ -44,9 +51,9 @@
 
         <div class="panel" data-reveal>
           <div class="panel__body" style="display:grid;gap:1.25rem;">
-            <div>
+            <div style="display:grid;gap:0.35rem;">
               <span class="eyebrow">OPERATOR CREDENTIALS</span>
-              <h1 id="loginHeroTitle" style="font-size:1.85rem;margin-top:0.35rem;">Sign In To Workspace</h1>
+              <h1 id="loginHeroTitle" style="font-size:1.85rem;margin:0;" data-text-mask>Sign In To Workspace</h1>
             </div>
 
             <div class="banner banner--info" style="font-size:0.82rem;display:grid;gap:0.5rem;">
@@ -91,11 +98,12 @@
 
     <!-- SECTION 2: Role-Based Portal Capabilities Preview -->
     <section class="section bg-depot-concrete" aria-labelledby="loginCapsTitle">
+      <div class="section-watermark" aria-hidden="true">PORTAL</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // DUAL-ROLE ARCHITECTURE</span>
-            <h2 id="loginCapsTitle">Role-Tailored Workspace Views</h2>
+            <h2 id="loginCapsTitle" data-text-mask>Role-Tailored Workspace Views</h2>
           </div>
         </div>
         <div class="grid grid-2">
@@ -149,12 +157,16 @@
     </section>
 
     <!-- SECTION 5: New Account Registration Bridge -->
-    <section class="section bg-abyss-clean" aria-labelledby="signupBridgeTitle">
+    <section class="section section--compact" aria-labelledby="signupBridgeTitle">
       <div class="container">
-        <div class="cta-monolith" data-reveal>
+        <div class="cta-monolith cta-monolith--photo" data-reveal>
+          <div class="photo-backdrop photo-backdrop--crisp" aria-hidden="true">
+            <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-03-pool.jpg');"></div>
+            <div class="photo-scrim photo-scrim--ember"></div>
+          </div>
           <div style="display:grid;gap:0.65rem;">
             <span class="eyebrow">05 // NEW COMMERCIAL ACCOUNT</span>
-            <h2 id="signupBridgeTitle">Need Enterprise Fleet Access?</h2>
+            <h2 id="signupBridgeTitle" data-text-mask>Need Enterprise Fleet Access?</h2>
             <p>Register your organization in under two minutes to submit multi-unit quotes and unlock Net-30 commercial billing eligibility.</p>
           </div>
           <a href="signup.html" class="btn btn--primary btn--lg" data-magnetic>Create Account →</a>

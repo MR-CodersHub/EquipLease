@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,11 +31,16 @@
 
   <main id="main-content">
     <!-- SECTION 1: Creative Contact Hero -->
-    <section class="section bg-telemetry-abyss" aria-labelledby="contactHeroTitle">
+    <section class="section section-photo" aria-labelledby="contactHeroTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-35-crane-sunset.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">GLOBAL</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1.15rem;" data-reveal>
           <span class="eyebrow">01 // GLOBAL DISPATCH DESK</span>
-          <h1 id="contactHeroTitle">Direct Line To Heavy Fleet <span class="text-amber">Engineers</span></h1>
+          <h1 id="contactHeroTitle" class="display-monumental" data-text-mask>Direct Line To Heavy Fleet <span class="text-amber">Engineers</span></h1>
           <p>Skip generic call centers. Speak directly with regional lift planners, heavy-haul logistics coordinators, and enterprise leasing directors.</p>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <span class="spec-badge">LAT 29.76° N // HOUSTON HQ</span>
@@ -48,12 +55,16 @@
     </section>
 
     <!-- SECTION 2: Office and Operational Contact Information -->
-    <section class="section bg-depot-concrete" aria-labelledby="depotsTitle">
+    <section class="section section-photo" aria-labelledby="depotsTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-46-bridge-crane.jpg');"></div>
+        <div class="photo-scrim photo-scrim--cobalt"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // REGIONAL COMMAND HUBS</span>
-            <h2 id="depotsTitle">Operational Mega-Depots</h2>
+            <h2 id="depotsTitle" data-text-mask>Operational Mega-Depots</h2>
           </div>
         </div>
         <div class="grid grid-4">
@@ -86,12 +97,17 @@
     </section>
 
     <!-- SECTION 3: Interactive Enquiry Form -->
-    <section class="section bg-precision-slate" aria-labelledby="contactFormTitle">
+    <section class="section section-photo" aria-labelledby="contactFormTitle">
+      <div class="photo-backdrop photo-backdrop--split-left photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-63-refinery.jpg');"></div>
+        <div class="photo-scrim photo-scrim--deep"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">DISPATCH</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">03 // DIRECT TRANSMISSION</span>
-            <h2 id="contactFormTitle">Send an Engineering or Fleet Enquiry</h2>
+            <h2 id="contactFormTitle" data-text-mask>Send an Engineering or Fleet Enquiry</h2>
           </div>
         </div>
         <form id="contactMainForm" class="panel" novalidate data-reveal>
@@ -141,11 +157,12 @@
 
     <!-- SECTION 4: Equipment Rental Support Channels -->
     <section class="section bg-steel-vault" aria-labelledby="channelsTitle">
+      <div class="section-watermark" aria-hidden="true">DESKS</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">04 // SPECIALIZED DESKS</span>
-            <h2 id="channelsTitle">Dedicated Operational Support Channels</h2>
+            <h2 id="channelsTitle" data-text-mask>Dedicated Operational Support Channels</h2>
           </div>
         </div>
         <div class="grid grid-3">
@@ -157,12 +174,16 @@
     </section>
 
     <!-- SECTION 5: Location and Business Hours -->
-    <section class="section bg-abyss-clean" aria-labelledby="hoursTitle">
+    <section class="section section-photo" aria-labelledby="hoursTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-47-bridge-crane.jpg');"></div>
+        <div class="photo-scrim photo-scrim--foundry"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">05 // YARD &amp; DISPATCH HOURS</span>
-            <h2 id="hoursTitle">Terminal Gate &amp; Support Schedules</h2>
+            <h2 id="hoursTitle" data-text-mask>Terminal Gate &amp; Support Schedules</h2>
           </div>
         </div>
         <div class="table-wrap" data-reveal>
@@ -181,12 +202,16 @@
     </section>
 
     <!-- SECTION 6: Final Conversion-Focused CTA -->
-    <section class="section section--compact bg-forge-ember" aria-labelledby="contactFinalCtaTitle">
+    <section class="section section--compact" aria-labelledby="contactFinalCtaTitle">
       <div class="container">
-        <div class="cta-monolith" data-reveal>
+        <div class="cta-monolith cta-monolith--photo" data-reveal>
+          <div class="photo-backdrop photo-backdrop--crisp" aria-hidden="true">
+            <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-67-mining.jpg');"></div>
+            <div class="photo-scrim photo-scrim--ember"></div>
+          </div>
           <div style="display:grid;gap:0.75rem;">
             <span class="eyebrow">06 // IMMEDIATE MOBILIZATION</span>
-            <h2 id="contactFinalCtaTitle">Already Know Your Required Tonnage?</h2>
+            <h2 id="contactFinalCtaTitle" data-text-mask>Already Know Your Required Tonnage?</h2>
             <p style="max-width:54ch;">Launch our interactive fleet picker or calculate transparent weekly and monthly lease pricing right away.</p>
           </div>
           <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">

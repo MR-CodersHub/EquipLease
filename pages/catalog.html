@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,14 +31,19 @@
 
   <main id="main-content">
     <!-- SECTION 1: Interactive Equipment Category Navigation -->
-    <section class="section section--compact bg-telemetry-abyss" aria-labelledby="catalogHeroTitle">
+    <section class="section section--compact section-photo" aria-labelledby="catalogHeroTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-38-port-gantry.jpg');"></div>
+        <div class="photo-scrim photo-scrim--cobalt"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">FLEET</div>
       <div class="container">
         <div class="grid grid-2" style="align-items:center;margin-bottom:1.25rem;" data-reveal>
           <div>
             <span class="eyebrow">01 // LIVE FLEET INDEX</span>
-            <h1 id="catalogHeroTitle" style="margin-top:0.4rem;">Industrial Machinery <span class="text-amber">Catalog</span></h1>
+            <h1 id="catalogHeroTitle" class="display-monumental" data-text-mask style="margin-top:0.4rem;">Industrial Machinery <span class="text-amber">Catalog</span></h1>
             <p style="margin-top:0.65rem;">Interact with our 3D telemetry asset preview or filter verified heavy equipment across construction, lifting, logistics, and CNC machining.</p>
-            <div style="margin-top:1rem;"><a href="quote.html" class="btn btn--primary">Custom Fleet Enquiry →</a></div>
+            <div style="margin-top:1rem;"><a href="quote.html" class="btn btn--primary" data-magnetic>Custom Fleet Enquiry →</a></div>
           </div>
           <div class="webgl-stage webgl-stage--compact webgl-stage--cobalt" style="height:250px;">
             <div class="webgl-hud-top"><span class="spec-badge">3D LOGISTICS PREVIEW // DRAG TO SPIN</span></div>
@@ -56,7 +63,11 @@
     </section>
 
     <!-- SECTION 2: Search, Filters, Sorting and Availability Indicators -->
-    <section class="section section--compact bg-precision-slate" aria-label="Catalog Search and Telemetry Filters">
+    <section class="section section--compact section-photo" aria-label="Catalog Search and Telemetry Filters">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-26-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
       <div class="container">
         <div class="panel" data-reveal>
           <div class="panel__body" style="display:grid;gap:1rem;">
@@ -119,7 +130,11 @@
     </section>
 
     <!-- SECTION 3: Advanced Equipment Listing with Premium Layouts -->
-    <section id="catalogListingSection" class="section section--compact bg-abyss-clean" aria-labelledby="listingGridTitle">
+    <section id="catalogListingSection" class="section section--compact section-photo" aria-labelledby="listingGridTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-58-refinery.jpg');"></div>
+        <div class="photo-scrim photo-scrim--deep"></div>
+      </div>
       <div class="container">
         <h2 id="listingGridTitle" class="sr-only">Equipment Fleet Listing</h2>
         <div id="catalogGrid" class="grid grid-3"></div>
@@ -127,28 +142,37 @@
     </section>
 
     <!-- SECTION 4: Construction Machinery Showcase -->
-    <section class="section bg-copper-conduit" aria-labelledby="constSpotlightTitle">
+    <section class="section section-photo" aria-labelledby="constSpotlightTitle">
+      <div class="photo-backdrop photo-backdrop--split-left photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-22-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--ember"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">CIVIL</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div class="infra-frame" data-reveal>
           <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Caterpillar_excavator_323%2C_2025_Changsha_International_Construction_Equipment_Exhibition.jpg/1280px-Caterpillar_excavator_323%2C_2025_Changsha_International_Construction_Equipment_Exhibition.jpg" alt="Heavy construction hydraulic excavator showcase" loading="lazy">
         </div>
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">04 // HEAVY CIVIL DIVISION</span>
-          <h2 id="constSpotlightTitle">Construction &amp; Earthmoving Dominance</h2>
+          <h2 id="constSpotlightTitle" data-text-mask>Construction &amp; Earthmoving Dominance</h2>
           <p>Outfitted with Leica &amp; Trimble 3D grade-control readiness, reinforced rock buckets, and cold-weather hydraulic preheaters for continuous quarry and highway excavation.</p>
           <div>
-            <a href="quote.html?equipment=eq-cat330" class="btn btn--primary">Book Earthmoving Pack →</a>
+            <a href="quote.html?equipment=eq-cat330" class="btn btn--primary" data-magnetic>Book Earthmoving Pack →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SECTION 5: Manufacturing and Industrial Equipment -->
-    <section class="section bg-titanium-sweep" aria-labelledby="mfgSpotlightTitle">
+    <section class="section section-photo" aria-labelledby="mfgSpotlightTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-11-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--foundry"></div>
+      </div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">05 // PRECISION FACTORY CELLS</span>
-          <h2 id="mfgSpotlightTitle">Manufacturing &amp; 5-Axis CNC Turnkey Cells</h2>
+          <h2 id="mfgSpotlightTitle" data-text-mask>Manufacturing &amp; 5-Axis CNC Turnkey Cells</h2>
           <p>Eliminate months of OEM lead time with leased DMG Mori, Haas, and Fadal machining centers delivered on isolated vibration-damping skids ready for 400V/480V hookup.</p>
           <div>
             <a href="equipment-details.html?id=eq-dmu50e-cnc" class="btn btn--metal">Inspect CNC Specs →</a>
@@ -161,17 +185,22 @@
     </section>
 
     <!-- SECTION 6: Lifting Systems and Industrial Tools -->
-    <section class="section bg-molten-stage" aria-labelledby="liftSpotlightTitle">
+    <section class="section section-photo" aria-labelledby="liftSpotlightTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-24-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">RIGGING</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div class="infra-frame" data-reveal>
           <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Kato_truck-mounted_crane_and_scissor_lift_at_Credobusz_bus_factory_construction%2C_2018_Gy%C5%91r.jpg/1280px-Kato_truck-mounted_crane_and_scissor_lift_at_Credobusz_bus_factory_construction%2C_2018_Gy%C5%91r.jpg" alt="Truck mounted crane and aerial scissor lift working on industrial steel structure" loading="lazy">
         </div>
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">06 // ELEVATION &amp; POWER RIGGING</span>
-          <h2 id="liftSpotlightTitle">Lifting Systems, Aerial Platforms &amp; Site Tools</h2>
+          <h2 id="liftSpotlightTitle" data-text-mask>Lifting Systems, Aerial Platforms &amp; Site Tools</h2>
           <p>Bundle telescopic boom lifts, electric scissor towers, and 800 kVA silent prime generators into one consolidated project contract with unified billing.</p>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a href="plans.html" class="btn btn--primary">Calculate Bundle Cost</a>
+            <a href="plans.html" class="btn btn--primary" data-magnetic>Calculate Bundle Cost</a>
             <a href="quote.html" class="btn btn--ghost">Request Multi-Unit Quote</a>
           </div>
         </div>

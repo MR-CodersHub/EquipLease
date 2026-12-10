@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,15 +31,20 @@
 
   <main id="main-content">
     <!-- SECTION 1: Cinematic Industrial Maintenance Visual -->
-    <section class="section bg-calibration-bay" aria-labelledby="sysMaintHeroTitle">
+    <section class="section section-photo" aria-labelledby="sysMaintHeroTitle">
+      <div class="photo-backdrop photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-69-modern.jpg');"></div>
+        <div class="photo-scrim photo-scrim--ember"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">CALIBRATE</div>
       <div class="container error-stage">
         <div style="display:grid;gap:1.1rem;" data-reveal>
           <span class="eyebrow">01 // SCHEDULED OVERHAUL // WINDOW-04</span>
-          <h1 id="sysMaintHeroTitle">Core Fleet Telemetry <span class="text-amber">Calibration</span> In Progress</h1>
+          <h1 id="sysMaintHeroTitle" class="display-monumental" data-text-mask>Core Fleet Telemetry <span class="text-amber">Calibration</span> In Progress</h1>
           <p>Our engineering infrastructure team is executing planned CAN-bus telemetry indexing and load-matrix synchronization. Field dispatch hotlines remain 100% live.</p>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="../index.html" class="btn btn--metal">Return to Fleet Home</a>
-            <a href="contact.html" class="btn btn--primary">Emergency Dispatch Desk</a>
+            <a href="contact.html" class="btn btn--primary" data-magnetic>Emergency Dispatch Desk</a>
           </div>
         </div>
         <div class="webgl-stage webgl-stage--compact webgl-stage--copper" data-reveal>

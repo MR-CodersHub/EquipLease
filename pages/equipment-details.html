@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,7 +31,12 @@
 
   <main id="main-content">
     <!-- SECTION 1: Immersive Equipment Image Gallery with Interactive Zoom -->
-    <section class="section section--compact bg-molten-stage" aria-labelledby="detailTitle">
+    <section class="section section--compact section-photo" aria-labelledby="detailTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-02-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">CAD SPEC</div>
       <div class="container">
         <div style="margin-bottom:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;align-items:center;">
           <a href="catalog.html" class="mono text-amber" style="font-size:0.78rem;">← BACK TO FLEET CATALOG</a>
@@ -93,12 +100,16 @@
     </section>
 
     <!-- SECTION 2: Equipment Overview and Technical Specifications -->
-    <section class="section bg-steel-vault" aria-labelledby="specsTitle">
+    <section class="section section-photo" aria-labelledby="specsTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-12-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--cobalt"></div>
+      </div>
       <div class="container" data-tab-group>
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // TECHNICAL SPECIFICATION MATRIX</span>
-            <h2 id="specsTitle">Mechanical &amp; Hydraulic Architecture</h2>
+            <h2 id="specsTitle" data-text-mask>Mechanical &amp; Hydraulic Architecture</h2>
           </div>
         </div>
 
@@ -133,11 +144,15 @@
     </section>
 
     <!-- SECTION 3: Technical Performance Data -->
-    <section class="section bg-precision-slate" aria-labelledby="perfCurveTitle">
+    <section class="section section-photo" aria-labelledby="perfCurveTitle">
+      <div class="photo-backdrop photo-backdrop--split-left photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-28-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--deep"></div>
+      </div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">03 // OUTPUT TELEMETRY</span>
-          <h2 id="perfCurveTitle">Verified Load &amp; Efficiency Curve</h2>
+          <h2 id="perfCurveTitle" data-text-mask>Verified Load &amp; Efficiency Curve</h2>
           <p>Bench-calibrated across 10% through 100% operational duty cycles in our depot hydraulic bay prior to release. Peak efficiency maintains continuous output without thermal derating.</p>
           <div class="banner banner--info">
             <span>Telemetry telemetry certificates and 120-point pre-delivery inspection logs are included with every dispatch agreement.</span>
@@ -153,12 +168,17 @@
     </section>
 
     <!-- SECTION 4: Rental Pricing and Duration Options -->
-    <section class="section bg-forge-ember" aria-labelledby="pricingDurTitle">
+    <section class="section section-photo" aria-labelledby="pricingDurTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-49-heavy-haul.png');"></div>
+        <div class="photo-scrim photo-scrim--ember"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">LEASE</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">04 // COMMERCIAL TERMS</span>
-            <h2 id="pricingDurTitle">Flexible Rental &amp; Leasing Duration Tiers</h2>
+            <h2 id="pricingDurTitle" data-text-mask>Flexible Rental &amp; Leasing Duration Tiers</h2>
           </div>
           <div class="panel" style="padding:0.75rem 1.2rem;">
             <span class="mono text-muted" style="font-size:0.72rem;">ACTIVE RATE SELECTION: </span>
@@ -193,7 +213,11 @@
     </section>
 
     <!-- SECTION 5: Availability Calendar and Usage Information -->
-    <section class="section bg-depot-concrete" aria-labelledby="availCalTitle">
+    <section class="section section-photo" aria-labelledby="availCalTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-07-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--foundry"></div>
+      </div>
       <div class="container grid grid-2" style="align-items:start;">
         <div class="panel" data-reveal>
           <div class="panel__body" style="display:grid;gap:1rem;">
@@ -222,12 +246,16 @@
     </section>
 
     <!-- SECTION 6: Related Equipment and Rental Enquiry CTA -->
-    <section class="section bg-abyss-clean" aria-labelledby="relatedEquipTitle">
+    <section class="section section-photo" aria-labelledby="relatedEquipTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-44-bridge-crane.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">06 // COMPANION FLEET</span>
-            <h2 id="relatedEquipTitle">Compatible Units &amp; Support Machinery</h2>
+            <h2 id="relatedEquipTitle" data-text-mask>Compatible Units &amp; Support Machinery</h2>
           </div>
           <a href="catalog.html" class="btn btn--metal">Browse Full Catalog →</a>
         </div>

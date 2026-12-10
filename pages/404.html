@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,12 +31,17 @@
 
   <main id="main-content">
     <!-- SECTION 1: Creative Industrial-Themed 3D Error Experience -->
-    <section class="section bg-fault-chamber" aria-labelledby="err404Title">
+    <section class="section section-photo" aria-labelledby="err404Title">
+      <div class="photo-backdrop photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-68-modern.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">SIGNAL 404</div>
       <div class="container error-stage">
         <div style="display:grid;gap:1.1rem;" data-reveal>
           <span class="eyebrow">01 // TELEMETRY FAULT // CODE 404</span>
           <div class="error-code-3d" aria-hidden="true">404</div>
-          <h1 id="err404Title">Sector Coordinate Not Found</h1>
+          <h1 id="err404Title" data-text-mask>Sector Coordinate Not Found</h1>
           <p>The fleet link or machine endpoint you requested has been decommissioned, relocated across depots, or typed incorrectly.</p>
         </div>
         <div class="webgl-stage webgl-stage--compact webgl-stage--fault" data-reveal>

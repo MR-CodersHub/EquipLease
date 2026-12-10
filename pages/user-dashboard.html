@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -30,13 +32,18 @@
   <main id="main-content">
     <div id="userDashboardRoot">
       <!-- SECTION 1: Personalized Customer Overview -->
-      <section class="section section--compact bg-telemetry-abyss" aria-labelledby="dashUserName">
+      <section class="section section--compact section-photo" aria-labelledby="dashUserName">
+        <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-64-refinery.jpg');"></div>
+          <div class="photo-scrim photo-scrim--obsidian"></div>
+        </div>
+        <div class="section-watermark" aria-hidden="true">PORTAL</div>
         <div class="container">
           <div id="userAuthNotice"></div>
           <div class="section-header" style="margin-bottom:1.5rem;">
             <div class="section-header__titles">
               <span class="eyebrow">01 // CLIENT TELEMETRY PORTAL</span>
-              <h1 id="dashUserName" style="font-size:var(--text-2xl);">Operator Workspace</h1>
+              <h1 id="dashUserName" style="font-size:var(--text-2xl);" data-text-mask>Operator Workspace</h1>
               <p id="dashUserMeta" class="mono text-amber" style="font-size:0.82rem;">ENTERPRISE FLEET ACCOUNT</p>
             </div>
             <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
@@ -78,12 +85,16 @@
       </section>
 
       <!-- SECTION 3: Active Rental Agreements -->
-      <section class="section section--compact bg-depot-concrete" aria-labelledby="userAgrTitle">
+      <section class="section section--compact section-photo" aria-labelledby="userAgrTitle">
+        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-18-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--cobalt"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">
               <span class="eyebrow">03 // DEPLOYED ASSETS</span>
-              <h2 id="userAgrTitle">Active Rental Agreements &amp; Hour Meters</h2>
+              <h2 id="userAgrTitle" data-text-mask>Active Rental Agreements &amp; Hour Meters</h2>
             </div>
           </div>
           <div id="userAgreementsGrid" class="grid grid-3"></div>

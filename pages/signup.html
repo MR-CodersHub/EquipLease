@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,11 +31,16 @@
 
   <main id="main-content">
     <!-- SECTION 1: Customer Registration Experience Hero -->
-    <section class="section section--compact bg-copper-conduit" aria-labelledby="signupHeroTitle">
+    <section class="section section--compact section-photo" aria-labelledby="signupHeroTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-25-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--ember"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">ONBOARD</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">01 // ENTERPRISE ONBOARDING</span>
-          <h1 id="signupHeroTitle">Register Your <span class="text-amber">EquipLease</span> Account</h1>
+          <h1 id="signupHeroTitle" class="display-monumental" data-text-mask>Register Your <span class="text-amber">EquipLease</span> Account</h1>
           <p>Provision your organization profile to request heavy machinery mobilizations, save fleet configurations, and inspect live telematics telemetry.</p>
         </div>
         <div class="webgl-stage webgl-stage--compact" style="height:280px;" data-reveal>
@@ -45,12 +52,16 @@
 
     <form id="signupForm" novalidate>
       <!-- SECTION 2: Personal and Company Information -->
-      <section class="section section--compact bg-depot-concrete" aria-labelledby="signupOrgTitle">
+      <section class="section section--compact section-photo" aria-labelledby="signupOrgTitle">
+        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-08-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--obsidian"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
             <div class="section-header__titles">
               <span class="eyebrow">02 // ORGANIZATION IDENTITY</span>
-              <h2 id="signupOrgTitle">Personal &amp; Company Credentials</h2>
+              <h2 id="signupOrgTitle" data-text-mask>Personal &amp; Company Credentials</h2>
             </div>
           </div>
           <div class="panel" data-reveal><div class="panel__body form-grid">
@@ -96,12 +107,16 @@
       </section>
 
       <!-- SECTION 4: Password Strength Indicator -->
-      <section class="section section--compact bg-steel-vault" aria-labelledby="pwSecTitle">
+      <section class="section section--compact section-photo" aria-labelledby="pwSecTitle">
+        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-14-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--cobalt"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;" data-reveal>
             <div class="section-header__titles">
               <span class="eyebrow">04 // CREDENTIAL SECURITY</span>
-              <h2 id="pwSecTitle">Create Strong Access Password</h2>
+              <h2 id="pwSecTitle" data-text-mask>Create Strong Access Password</h2>
             </div>
           </div>
           <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:1rem;">

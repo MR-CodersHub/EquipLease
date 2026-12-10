@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -30,12 +32,17 @@
   <main id="main-content">
     <div id="adminDashboardRoot">
       <!-- SECTION 1: Industrial Operations Analytics Overview -->
-      <section class="section section--compact bg-telemetry-abyss" aria-labelledby="adminOpsTitle">
+      <section class="section section--compact section-photo" aria-labelledby="adminOpsTitle">
+        <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-21-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--obsidian"></div>
+        </div>
+        <div class="section-watermark" aria-hidden="true">COMMAND</div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.5rem;">
             <div class="section-header__titles">
               <span class="eyebrow">01 // GLOBAL FLEET COMMAND</span>
-              <h1 id="adminOpsTitle" style="font-size:var(--text-2xl);">Operations Analytics &amp; Control</h1>
+              <h1 id="adminOpsTitle" style="font-size:var(--text-2xl);" data-text-mask>Operations Analytics &amp; Control</h1>
             </div>
             <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
               <button type="button" id="adminAddEqBtn" class="btn btn--primary btn--sm">+ Register Unit</button>
@@ -91,12 +98,16 @@
       </section>
 
       <!-- SECTION 3: Equipment Availability and Rental Status Management -->
-      <section class="section section--compact bg-depot-concrete" aria-labelledby="adminStatusTitle">
+      <section class="section section--compact section-photo" aria-labelledby="adminStatusTitle">
+        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-23-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--ember"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">
               <span class="eyebrow">03 // LIVE STATUS SWITCHER</span>
-              <h2 id="adminStatusTitle">Quick Availability &amp; Maintenance Matrix</h2>
+              <h2 id="adminStatusTitle" data-text-mask>Quick Availability &amp; Maintenance Matrix</h2>
             </div>
           </div>
           <div id="adminStatusMatrix" class="grid grid-4"></div>

@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,14 +31,19 @@
 
   <main id="main-content">
     <!-- SECTION 1: Industrial Servicing Hero -->
-    <section class="section bg-forge-ember" aria-labelledby="maintHeroTitle">
+    <section class="section section-photo" aria-labelledby="maintHeroTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-27-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--ember"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">SERVICE</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1.15rem;" data-reveal>
           <span class="eyebrow">01 // FIELD ENGINEERING SUPPORT</span>
-          <h1 id="maintHeroTitle">Zero-Delay Field <span class="text-amber">Maintenance</span> &amp; Diagnostics</h1>
+          <h1 id="maintHeroTitle" class="display-monumental" data-text-mask>Zero-Delay Field <span class="text-amber">Maintenance</span> &amp; Diagnostics</h1>
           <p>Our OEM-certified mobile field technicians, hydraulic oil spectrography labs, and 4-hour swap logistics ensure your active jobsite stays powered around the clock.</p>
           <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
-            <a href="#serviceTicketSection" class="btn btn--primary">Open Service Ticket</a>
+            <a href="#serviceTicketSection" class="btn btn--primary" data-magnetic>Open Service Ticket</a>
             <a href="tel:+18005550194" class="btn btn--metal">24/7 Hotline: +1 (800) 555-0194</a>
           </div>
         </div>
@@ -48,12 +55,16 @@
     </section>
 
     <!-- SECTION 2: Preventive Maintenance Services -->
-    <section class="section bg-steel-vault" aria-labelledby="pmServicesTitle">
+    <section class="section section-photo" aria-labelledby="pmServicesTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-59-refinery.jpg');"></div>
+        <div class="photo-scrim photo-scrim--cobalt"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // PREVENTIVE MAINTENANCE</span>
-            <h2 id="pmServicesTitle">Scheduled Telemetry-Triggered PM Cycles</h2>
+            <h2 id="pmServicesTitle" data-text-mask>Scheduled Telemetry-Triggered PM Cycles</h2>
           </div>
         </div>
         <div class="grid grid-3">
@@ -77,14 +88,19 @@
     </section>
 
     <!-- SECTION 3: Technical Support Capabilities -->
-    <section class="section bg-abyss-clean" aria-labelledby="techCapTitle">
+    <section class="section section-photo" aria-labelledby="techCapTitle">
+      <div class="photo-backdrop photo-backdrop--split-left photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-10-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">FIELD RIGS</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div class="infra-frame" data-reveal>
           <img src="https://live.staticflickr.com/5141/5884018376_c7706bbdd9_b.jpg" alt="Precision steel welding and industrial repair technician" loading="lazy">
         </div>
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">03 // MOBILE RIG CAPABILITIES</span>
-          <h2 id="techCapTitle">Field Service Trucks Equipped as Rolling Workshops</h2>
+          <h2 id="techCapTitle" data-text-mask>Field Service Trucks Equipped as Rolling Workshops</h2>
           <p>Every EquipLease service rig carries on-board hydraulic hose crimpers, 400A TIG/stick welding generators, nitrogen accumulators, and OEM laptop CAN-bus diagnostic suites.</p>
           <div class="grid grid-2">
             <div class="kpi-card"><span class="mono text-muted">MOBILE RIGS</span><strong class="kpi-card__num" data-count="84">84</strong></div>
@@ -96,11 +112,12 @@
 
     <!-- SECTION 4: Equipment Inspection Process -->
     <section class="section section--angled bg-copper-conduit" aria-labelledby="inspectProcessTitle">
+      <div class="section-watermark" aria-hidden="true">120-PT</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">04 // 120-POINT CERTIFICATION</span>
-            <h2 id="inspectProcessTitle">Pre-Dispatch Quality Gate</h2>
+            <h2 id="inspectProcessTitle" data-text-mask>Pre-Dispatch Quality Gate</h2>
           </div>
         </div>
         <div class="process-rail">
@@ -129,11 +146,16 @@
     </section>
 
     <!-- SECTION 5: Emergency Support Information -->
-    <section class="section bg-titanium-sweep" aria-labelledby="emergencyTitle">
+    <section class="section section-photo" aria-labelledby="emergencyTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-20-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--foundry"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">PRIORITY</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">05 // CRITICAL DISPATCH SLA</span>
-          <h2 id="emergencyTitle">24/7 Breakdown Response &amp; 4-Hour Asset Swap</h2>
+          <h2 id="emergencyTitle" data-text-mask>24/7 Breakdown Response &amp; 4-Hour Asset Swap</h2>
           <p>Site shutdowns cost thousands per minute. If a leased machine throws a critical CAN-bus fault or suffers hose/hydraulic failure, our regional command center routes the nearest technician and stages a hot-swap machine simultaneously.</p>
           <div class="banner banner--info">
             <span><strong>EMERGENCY HOTLINE:</strong> +1 (800) 555-0194 // DISPATCH CODE: PRIORITY-RED</span>
@@ -146,12 +168,16 @@
     </section>
 
     <!-- SECTION 6: Maintenance Enquiry CTA -->
-    <section id="serviceTicketSection" class="section bg-depot-concrete" aria-labelledby="maintFormTitle">
+    <section id="serviceTicketSection" class="section section-photo" aria-labelledby="maintFormTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-31-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--deep"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">06 // LOG SUPPORT REQUEST</span>
-            <h2 id="maintFormTitle">Dispatch Field Technician</h2>
+            <h2 id="maintFormTitle" data-text-mask>Dispatch Field Technician</h2>
           </div>
         </div>
         <form id="maintenanceTicketForm" class="panel" novalidate data-reveal>

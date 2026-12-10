@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,11 +31,16 @@
 
   <main id="main-content">
     <!-- SECTION 1: Daily Rental Packages -->
-    <section class="section bg-titanium-sweep" aria-labelledby="dailyPlansTitle">
+    <section class="section section-photo" aria-labelledby="dailyPlansTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-01-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">PLANS</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1.15rem;" data-reveal>
           <span class="eyebrow">01 // DAILY DISPATCH TIERS</span>
-          <h1 id="dailyPlansTitle">Engineered Rental &amp; <span class="text-amber">Leasing</span> Structures</h1>
+          <h1 id="dailyPlansTitle" class="display-monumental" data-text-mask>Engineered Rental &amp; <span class="text-amber">Leasing</span> Structures</h1>
           <p>Scale machinery capacity instantly with transparent daily sprint packages built for urgent shutdowns, emergency utility repairs, and single-shift heavy lifts.</p>
           <div class="grid grid-2">
             <div class="panel"><div class="panel__body">
@@ -55,12 +62,16 @@
     </section>
 
     <!-- SECTION 2: Weekly Rental Packages -->
-    <section class="section bg-depot-concrete" aria-labelledby="weeklyPlansTitle">
+    <section class="section section-photo" aria-labelledby="weeklyPlansTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-45-bridge-crane.jpg');"></div>
+        <div class="photo-scrim photo-scrim--cobalt"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // WEEKLY PROJECT PACKAGES</span>
-            <h2 id="weeklyPlansTitle">7-Day Agile Turnaround Bundles</h2>
+            <h2 id="weeklyPlansTitle" data-text-mask>7-Day Agile Turnaround Bundles</h2>
           </div>
         </div>
         <div class="grid grid-3">
@@ -90,14 +101,18 @@
     </section>
 
     <!-- SECTION 3: Monthly Leasing Packages -->
-    <section class="section bg-copper-conduit" aria-labelledby="monthlyLeaseTitle">
+    <section class="section section-photo" aria-labelledby="monthlyLeaseTitle">
+      <div class="photo-backdrop photo-backdrop--split-left photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-62-refinery.jpg');"></div>
+        <div class="photo-scrim photo-scrim--foundry"></div>
+      </div>
       <div class="container grid grid-2" style="align-items:center;">
         <div class="infra-frame" data-reveal>
           <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Moscow%2C_Nagatino_i-land%2C_generators%2C_Mar_2026_02.jpg/1280px-Moscow%2C_Nagatino_i-land%2C_generators%2C_Mar_2026_02.jpg" alt="Modular containerized industrial generator installation" loading="lazy">
         </div>
         <div style="display:grid;gap:1.1rem;" data-reveal>
           <span class="eyebrow">03 // ENTERPRISE MONTHLY LEASING</span>
-          <h2 id="monthlyLeaseTitle">Capital-Free Long-Term Fleet Allocation</h2>
+          <h2 id="monthlyLeaseTitle" data-text-mask>Capital-Free Long-Term Fleet Allocation</h2>
           <p>Eliminate asset depreciation, maintenance headcount, and storage overhead with 1-to-36 month commercial leases. Includes automated 250h/500h/1000h field servicing at zero extra labor cost.</p>
           <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
             <a href="quote.html?plan=monthly" class="btn btn--primary">Request Enterprise Lease</a>
@@ -108,12 +123,17 @@
     </section>
 
     <!-- SECTION 4: Interactive Rental Cost Calculator -->
-    <section class="section bg-forge-ember" aria-labelledby="calcTitle">
+    <section class="section section-photo" aria-labelledby="calcTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-52-refinery.jpg');"></div>
+        <div class="photo-scrim photo-scrim--ember"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">CALCULATOR</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">04 // LIVE COST SIMULATOR</span>
-            <h2 id="calcTitle">Interactive Rental &amp; Lease Calculator</h2>
+            <h2 id="calcTitle" data-text-mask>Interactive Rental &amp; Lease Calculator</h2>
           </div>
         </div>
 
@@ -180,12 +200,16 @@
     </section>
 
     <!-- SECTION 5: Rental Terms and Included Services -->
-    <section class="section bg-precision-slate" aria-labelledby="termsFaqTitle">
+    <section class="section section-photo" aria-labelledby="termsFaqTitle">
+      <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-13-pool.jpg');"></div>
+        <div class="photo-scrim photo-scrim--deep"></div>
+      </div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">05 // CONTRACT CLARITY</span>
-            <h2 id="termsFaqTitle">Rental Terms &amp; Included Engineering Services</h2>
+            <h2 id="termsFaqTitle" data-text-mask>Rental Terms &amp; Included Engineering Services</h2>
           </div>
         </div>
         <div class="accordion" data-reveal>
@@ -221,12 +245,17 @@
     </section>
 
     <!-- SECTION 6: Plan Comparison and Enquiry CTA -->
-    <section class="section bg-steel-vault" aria-labelledby="planCompTitle">
+    <section class="section section-photo" aria-labelledby="planCompTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-40-port-gantry.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">MATRIX</div>
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">06 // TIER SPECIFICATION MATRIX</span>
-            <h2 id="planCompTitle">Package Comparison</h2>
+            <h2 id="planCompTitle" data-text-mask>Package Comparison</h2>
           </div>
           <a href="quote.html" class="btn btn--primary">Request Formal Quote →</a>
         </div>

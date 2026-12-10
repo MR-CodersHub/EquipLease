@@ -16,10 +16,12 @@
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/editorial-bg.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
   <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/editorial.js"></script>
   <script defer src="../js/ui.js"></script>
   <script defer src="../js/pages.js"></script>
 </head>
@@ -29,11 +31,16 @@
 
   <main id="main-content">
     <!-- SECTION 1: Premium Rental Enquiry Introduction -->
-    <section class="section section--compact bg-foundry-hero" aria-labelledby="quoteHeroTitle">
+    <section class="section section--compact section-photo" aria-labelledby="quoteHeroTitle">
+      <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-48-heavy-haul.png');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
+      <div class="section-watermark" aria-hidden="true">DISPATCH</div>
       <div class="container grid grid-2" style="align-items:center;">
         <div style="display:grid;gap:1rem;" data-reveal>
           <span class="eyebrow">01 // DIRECT FLEET DISPATCH</span>
-          <h1 id="quoteHeroTitle">Request A Custom <span class="text-amber">Mobilization</span> Quote</h1>
+          <h1 id="quoteHeroTitle" class="display-monumental" data-text-mask>Request A Custom <span class="text-amber">Mobilization</span> Quote</h1>
           <p>Select one or multiple machines below, define project dates and site logistics, and receive an instant enquiry tracking code synced to our dispatch console.</p>
         </div>
         <div class="webgl-stage webgl-stage--compact" style="height:280px;" data-reveal>
@@ -45,12 +52,16 @@
 
     <form id="quoteMasterForm" novalidate>
       <!-- SECTION 2: Equipment Selection Interface -->
-      <section class="section section--compact bg-abyss-clean" aria-labelledby="quoteEquipTitle">
+      <section class="section section--compact section-photo" aria-labelledby="quoteEquipTitle">
+        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-66-mining.jpg');"></div>
+          <div class="photo-scrim photo-scrim--deep"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
             <div class="section-header__titles">
               <span class="eyebrow">02 // STEP 1: HARDWARE SELECTION</span>
-              <h2 id="quoteEquipTitle">Select Equipment Units</h2>
+              <h2 id="quoteEquipTitle" data-text-mask>Select Equipment Units</h2>
             </div>
           </div>
           <div id="quoteEquipmentPicker" class="grid grid-3" data-reveal></div>
@@ -58,12 +69,16 @@
       </section>
 
       <!-- SECTION 3: Rental Duration and Scheduling Form -->
-      <section class="section section--compact bg-depot-concrete" aria-labelledby="quoteSchedTitle">
+      <section class="section section--compact section-photo" aria-labelledby="quoteSchedTitle">
+        <div class="photo-backdrop photo-backdrop--split-left photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-09-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--cobalt"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
             <div class="section-header__titles">
               <span class="eyebrow">03 // STEP 2: SCHEDULE WINDOW</span>
-              <h2 id="quoteSchedTitle">Rental Duration &amp; Shift Intensity</h2>
+              <h2 id="quoteSchedTitle" data-text-mask>Rental Duration &amp; Shift Intensity</h2>
             </div>
           </div>
           <div class="panel" data-reveal><div class="panel__body form-grid">
@@ -96,12 +111,16 @@
       </section>
 
       <!-- SECTION 4: Delivery Location and Project Requirements -->
-      <section class="section section--compact bg-steel-vault" aria-labelledby="quoteSiteTitle">
+      <section class="section section--compact section-photo" aria-labelledby="quoteSiteTitle">
+        <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-19-pool.jpg');"></div>
+          <div class="photo-scrim photo-scrim--foundry"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
             <div class="section-header__titles">
               <span class="eyebrow">04 // STEP 3: SITE LOGISTICS</span>
-              <h2 id="quoteSiteTitle">Delivery Address &amp; Engineering Notes</h2>
+              <h2 id="quoteSiteTitle" data-text-mask>Delivery Address &amp; Engineering Notes</h2>
             </div>
           </div>
           <div class="panel" data-reveal><div class="panel__body form-grid">
@@ -130,12 +149,16 @@
       </section>
 
       <!-- SECTION 5: Customer Contact Details with Validation -->
-      <section class="section section--compact bg-copper-conduit" aria-labelledby="quoteContactTitle">
+      <section class="section section--compact section-photo" aria-labelledby="quoteContactTitle">
+        <div class="photo-backdrop photo-backdrop--soft" aria-hidden="true">
+          <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-36-crane-sunset.jpg');"></div>
+          <div class="photo-scrim photo-scrim--ember"></div>
+        </div>
         <div class="container">
           <div class="section-header" style="margin-bottom:1.4rem;" data-reveal>
             <div class="section-header__titles">
               <span class="eyebrow">05 // STEP 4: AUTHORIZATION DETAILS</span>
-              <h2 id="quoteContactTitle">Contact &amp; Project Entity</h2>
+              <h2 id="quoteContactTitle" data-text-mask>Contact &amp; Project Entity</h2>
             </div>
           </div>
           <div class="panel" data-reveal><div class="panel__body form-grid">
@@ -169,7 +192,11 @@
     </form>
 
     <!-- SECTION 6: Enquiry Confirmation and Next Steps -->
-    <section class="section section--compact bg-precision-slate" aria-labelledby="quoteNextTitle">
+    <section class="section section--compact section-photo" aria-labelledby="quoteNextTitle">
+      <div class="photo-backdrop photo-backdrop--crisp" aria-hidden="true">
+        <div class="photo-backdrop__img" data-bg-parallax style="--bg-photo:url('../assets/images/bg/bg-41-port-gantry.jpg');"></div>
+        <div class="photo-scrim photo-scrim--obsidian"></div>
+      </div>
       <div class="container" style="display:grid;gap:1.25rem;">
         <div id="quoteConfirmationPanel"></div>
         <div class="panel panel--chamfer" data-reveal>
