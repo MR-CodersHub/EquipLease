@@ -9,9 +9,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 0.88rem 1.55rem;
+  padding: clamp(0.76rem, 0.7rem + 0.14vw, 0.88rem) clamp(1.22rem, 1.05rem + 0.35vw, 1.55rem);
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: clamp(0.84rem, 0.81rem + 0.06vw, 0.88rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -19,6 +19,7 @@
   transition: transform var(--t-fast) var(--ease-precision), box-shadow var(--t-fast), background var(--t-fast), color var(--t-fast);
   will-change: transform;
   white-space: nowrap;
+  max-width: 100%;
 }
 
 .btn--primary {
@@ -56,18 +57,19 @@
 }
 
 .btn--sm {
-  padding: 0.56rem 1.05rem;
-  font-size: 0.78rem;
+  padding: 0.54rem 1.02rem;
+  font-size: 0.77rem;
 }
 
 .btn--lg {
-  padding: 1.08rem 2rem;
-  font-size: 0.96rem;
+  padding: clamp(0.9rem, 0.82rem + 0.2vw, 1.08rem) clamp(1.48rem, 1.25rem + 0.5vw, 2rem);
+  font-size: clamp(0.88rem, 0.84rem + 0.12vw, 0.96rem);
 }
 
 /* Glass-Metal Panels & Brutalist Containers */
 .panel {
   position: relative;
+  min-width: 0;
   background: linear-gradient(155deg, var(--bg-panel) 0%, var(--bg-concrete) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -92,6 +94,7 @@
 
 .panel__body {
   position: relative;
+  min-width: 0;
   padding: clamp(1.25rem, 2.6vw, 2rem);
 }
 
@@ -103,7 +106,7 @@
   padding: 0.28rem 0.68rem;
   border-radius: 99px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: clamp(0.62rem, 0.58rem + 0.14vw, 0.72rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -129,12 +132,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  max-width: 100%;
   padding: 0.3rem 0.65rem;
   background: var(--amber-soft);
   border: 1px solid var(--border-amber);
   color: var(--amber);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: clamp(0.62rem, 0.58rem + 0.14vw, 0.72rem);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -215,7 +219,7 @@
 
 .equip-card__cat {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: clamp(0.62rem, 0.58rem + 0.12vw, 0.7rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--copper);
@@ -223,7 +227,7 @@
 
 .equip-card__title {
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: clamp(1.04rem, 0.96rem + 0.35vw, 1.24rem);
   font-weight: 700;
   line-height: 1.18;
 }
@@ -243,19 +247,20 @@
 
 .equip-card__spec span {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: clamp(0.58rem, 0.54rem + 0.1vw, 0.65rem);
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .equip-card__spec strong {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: clamp(0.74rem, 0.7rem + 0.15vw, 0.84rem);
   color: var(--text-primary);
 }
 
 .equip-card__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -269,13 +274,13 @@
 
 .equip-card__price strong {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.34rem);
   color: var(--amber);
 }
 
 .equip-card__price span {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: clamp(0.62rem, 0.58rem + 0.1vw, 0.7rem);
   color: var(--text-muted);
 }
 
@@ -325,7 +330,7 @@
 
 .field__label {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: clamp(0.66rem, 0.62rem + 0.12vw, 0.76rem);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -341,7 +346,7 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: clamp(0.86rem, 0.82rem + 0.14vw, 0.96rem);
   transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
@@ -397,11 +402,19 @@
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
+  min-width: 0;
+  max-width: 100%;
   padding: 1rem 1.2rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-metal);
   background: var(--bg-elevated);
   font-size: 0.9rem;
+}
+
+.banner > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .banner--success {
@@ -422,6 +435,8 @@
 /* Tables */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--border-metal);
   border-radius: var(--radius-md);
@@ -439,12 +454,12 @@
 .data-table td {
   padding: 0.92rem 1rem;
   border-bottom: 1px solid var(--border-metal);
-  font-size: 0.88rem;
+  font-size: clamp(0.78rem, 0.74rem + 0.14vw, 0.88rem);
 }
 
 .data-table th {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: clamp(0.64rem, 0.6rem + 0.1vw, 0.74rem);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -483,7 +498,7 @@
   padding: 1.1rem 1.35rem;
   text-align: left;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: clamp(0.92rem, 0.86rem + 0.25vw, 1.08rem);
   font-weight: 600;
 }
 
@@ -513,7 +528,7 @@
 .accordion-panel__inner {
   padding: 0 1.35rem 1.25rem;
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: clamp(0.84rem, 0.8rem + 0.16vw, 0.95rem);
 }
 
 /* Modal System */
@@ -610,4 +625,153 @@
 
 .tab-panel.is-active {
   display: block;
+}
+
+@media (max-width: 1200px) {
+  .btn {
+    padding: 0.76rem 1.28rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.07em;
+    gap: 0.52rem;
+  }
+
+  .btn--lg {
+    padding: 0.88rem 1.54rem;
+    font-size: 0.88rem;
+  }
+
+  .btn--sm {
+    padding: 0.5rem 0.92rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .btn {
+    padding: 0.72rem 1.18rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.065em;
+  }
+
+  .btn--lg {
+    padding: 0.84rem 1.44rem;
+    font-size: 0.86rem;
+  }
+
+  .btn--sm {
+    padding: 0.48rem 0.86rem;
+    font-size: 0.72rem;
+  }
+
+  .tab-btn {
+    padding: 0.58rem 0.98rem;
+    font-size: 0.73rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .btn {
+    padding: 0.68rem 1.08rem;
+    font-size: 0.79rem;
+    letter-spacing: 0.06em;
+    gap: 0.45rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.24;
+    overflow-wrap: anywhere;
+  }
+
+  .btn--lg {
+    padding: 0.78rem 1.28rem;
+    font-size: 0.83rem;
+  }
+
+  .btn--sm {
+    padding: 0.46rem 0.8rem;
+    font-size: 0.7rem;
+  }
+
+  .banner {
+    flex-wrap: wrap;
+    padding: 0.85rem 0.95rem;
+    gap: 0.65rem;
+  }
+
+  .spec-badge {
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .equip-card__body {
+    padding: 1rem;
+  }
+
+  .accordion-trigger {
+    padding: 0.9rem 1rem;
+    font-size: 0.96rem;
+  }
+
+  .accordion-panel__inner {
+    padding: 0 1rem 1rem;
+  }
+
+  .tabs {
+    gap: 0.4rem;
+  }
+
+  .tab-btn {
+    padding: 0.52rem 0.8rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn {
+    padding: 0.64rem 0.95rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+    gap: 0.4rem;
+  }
+
+  .btn--lg {
+    padding: 0.74rem 1.12rem;
+    font-size: 0.8rem;
+  }
+
+  .btn--sm {
+    padding: 0.44rem 0.72rem;
+    font-size: 0.68rem;
+  }
+
+  .equip-card__foot {
+    gap: 0.6rem;
+  }
+
+  .panel__body {
+    padding: 0.95rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .btn {
+    padding: 0.58rem 0.82rem;
+    font-size: 0.73rem;
+    letter-spacing: 0.045em;
+    gap: 0.36rem;
+  }
+
+  .btn--lg {
+    padding: 0.68rem 0.96rem;
+    font-size: 0.77rem;
+  }
+
+  .btn--sm {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.66rem;
+  }
+
+  .tab-btn {
+    padding: 0.46rem 0.7rem;
+    font-size: 0.66rem;
+  }
 }

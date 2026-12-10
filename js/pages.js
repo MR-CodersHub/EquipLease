@@ -72,129 +72,69 @@
     });
   }
 
-  /* 1A. FLEET DIVISION COVERFLOW */
-  function initFleetCoverflow() {
-    const root = document.querySelector('[data-fleet-coverflow]');
+  /* 1A. ARCHITECTURAL FLEET DIVISION SHOWCASE */
+  function initFleetShowcase() {
+    const root = document.querySelector('[data-fleet-showcase]');
     if (!root) return;
-    const dataHost = root.querySelector('[data-fleet-data]');
-    const stage = root.querySelector('[data-fleet-stage]');
-    const prevBtn = root.querySelector('[data-coverflow-prev]');
-    const nextBtn = root.querySelector('[data-coverflow-next]');
-    if (!dataHost || !stage || !prevBtn || !nextBtn) return;
 
-    const source = Array.from(dataHost.querySelectorAll('a'));
-    if (!source.length) return;
+    const blades = [...root.querySelectorAll('.fleet-blade')];
+    const imgs = [...root.querySelectorAll('.fleet-stage__img')];
+    const badgeEl = document.getElementById('fleetStageBadge');
+    const counterEl = document.getElementById('fleetStageCounter');
+    const titleEl = document.getElementById('fleetStageTitle');
+    const descEl = document.getElementById('fleetStageDesc');
+    const specA = document.getElementById('fleetSpecA');
+    const specB = document.getElementById('fleetSpecB');
+    const specC = document.getElementById('fleetSpecC');
+    const ctaLink = document.getElementById('fleetStageLink');
+    const prevBtn = root.querySelector('[data-fleet-prev]');
+    const nextBtn = root.querySelector('[data-fleet-next]');
 
-    const items = source.map((card) => ({
-      href: card.getAttribute('href') || '#',
-      img: card.querySelector('img')?.getAttribute('src') || '',
-      alt: card.querySelector('img')?.getAttribute('alt') || '',
-      badge: card.querySelector('.spec-badge')?.textContent.trim() || '',
-      title: card.querySelector('h3')?.textContent.trim() || '',
-      desc: card.querySelector('p')?.textContent.trim() || ''
-    }));
+    if (!blades.length || !imgs.length) return;
+    let activeIdx = 0;
 
-    const count = items.length;
-    const offsets = [-2, -1, 0, 1, 2];
-    const positionClass = (offset) => (
-      offset === 0 ? 'is-active'
-        : offset === -1 ? 'is-prev'
-        : offset === 1 ? 'is-next'
-        : offset === -2 ? 'is-prev-2'
-        : 'is-next-2'
-    );
+    const selectDivision = (idx) => {
+      activeIdx = ((idx % blades.length) + blades.length) % blades.length;
+      const blade = blades[activeIdx];
 
-    let active = 0;
-    let suppressClick = false;
+      blades.forEach((b, i) => {
+        const on = i === activeIdx;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      imgs.forEach((img, i) => img.classList.toggle('is-active', i === activeIdx));
 
-    const go = (step) => {
-      active = ((active + step) % count + count) % count;
-      render();
+      if (badgeEl) badgeEl.textContent = blade.dataset.badge || '';
+      if (counterEl) counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(blades.length).padStart(2, '0')}`;
+      if (titleEl) titleEl.textContent = blade.dataset.title || '';
+      if (descEl) descEl.textContent = blade.dataset.desc || '';
+      if (specA) specA.textContent = blade.dataset.specA || '';
+      if (specB) specB.textContent = blade.dataset.specB || '';
+      if (specC) specC.textContent = blade.dataset.specC || '';
+      if (ctaLink) ctaLink.href = blade.dataset.href || pageUrl('catalog.html');
     };
 
-    const slides = offsets.map((offset) => {
-      const slide = document.createElement('a');
-      slide.className = `fleet-slide ${positionClass(offset)}`;
-      slide.dataset.offset = String(offset);
-      slide.innerHTML = `
-        <span class="fleet-slide__frame"><img alt="" loading="lazy"></span>
-        <span class="fleet-slide__caption">
-          <span class="fleet-slide__caption-head">
-            <span class="spec-badge"></span>
-            <span class="fleet-slide__cta">Inspect →</span>
-          </span>
-          <span class="fleet-slide__title"></span>
-          <span class="fleet-slide__desc"></span>
-        </span>
-      `;
-      slide.addEventListener('click', (e) => {
-        const step = Number(slide.dataset.offset);
-        if (step !== 0) {
-          e.preventDefault();
-          e.stopPropagation();
-          go(step);
-        }
+    blades.forEach((blade, idx) => {
+      blade.addEventListener('click', () => selectDivision(idx));
+      blade.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') selectDivision(idx);
       });
-      stage.appendChild(slide);
-      return slide;
     });
 
-    function render() {
-      slides.forEach((slide) => {
-        const offset = Number(slide.dataset.offset);
-        const item = items[((active + offset) % count + count) % count];
-        slide.href = item.href;
-        const img = slide.querySelector('img');
-        if (img) { img.src = item.img; img.alt = item.alt; }
-        slide.querySelector('.spec-badge').textContent = item.badge;
-        slide.querySelector('.fleet-slide__title').textContent = item.title;
-        slide.querySelector('.fleet-slide__desc').textContent = item.desc;
-        slide.className = `fleet-slide ${positionClass(offset)}`;
-        slide.tabIndex = offset === 0 ? 0 : -1;
-        slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
-      });
-    }
-
-    prevBtn.addEventListener('click', () => go(-1));
-    nextBtn.addEventListener('click', () => go(1));
+    prevBtn?.addEventListener('click', () => selectDivision(activeIdx - 1));
+    nextBtn?.addEventListener('click', () => selectDivision(activeIdx + 1));
 
     root.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-    });
-
-    // Pointer swipe with click suppression after a drag.
-    let startX = 0;
-    let startY = 0;
-    let dragging = false;
-    stage.addEventListener('pointerdown', (e) => {
-      startX = e.clientX;
-      startY = e.clientY;
-      dragging = true;
-      suppressClick = false;
-    });
-    stage.addEventListener('pointerup', (e) => {
-      if (!dragging) return;
-      dragging = false;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
-        suppressClick = true;
-        go(dx > 0 ? -1 : 1);
-        setTimeout(() => { suppressClick = false; }, 450);
-      }
-    });
-    stage.addEventListener('pointercancel', () => { dragging = false; });
-    stage.addEventListener('click', (e) => {
-      if (suppressClick) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
-        e.stopPropagation();
-        suppressClick = false;
+        selectDivision(activeIdx + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectDivision(activeIdx - 1);
       }
-    }, true);
+    });
 
-    root.classList.add('is-enhanced');
-    render();
+    selectDivision(0);
   }
 
   /* 1. HOME PAGE — INTERACTIVE 3D EQUIPMENT SHOWROOM */
@@ -284,7 +224,7 @@
       window.addEventListener('resize', renderCap);
     }
 
-    initFleetCoverflow();
+    initFleetShowcase();
   }
 
   /* 2. CATALOG PAGE */
@@ -600,7 +540,7 @@
             <img src="${item.image}" alt="${item.name}">
             <div style="flex:1;min-width:0;">
               <div class="mono text-amber" style="font-size:0.68rem;">${item.sku} // ${store.formatMoney(item.dailyRate)}/DAY</div>
-              <div style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:0.95rem;line-height:1.25;">${item.name}</div>
             </div>
             <span class="mono" style="font-size:0.85rem;color:var(--amber);">${active ? '✓' : '+'}</span>
           </div>
@@ -912,8 +852,8 @@
     if (!root) return;
 
     let session = store.getSession();
-    if (!session) {
-      session = { role: 'customer', name: 'Marcus Vance (Demo Preview)', company: 'Apex Civil Infrastructure Ltd', email: 'client@equiplease.io', tier: 'Enterprise Tier-1' };
+    if (!session || session.role === 'admin') {
+      session = { role: 'customer', name: 'Marcus Louis (Demo Preview)', company: 'Apex Civil Infrastructure Ltd', email: 'client@equiplease.io', tier: 'Enterprise Tier-1' };
       document.getElementById('userAuthNotice').innerHTML = `
         <div class="banner banner--info" style="margin-bottom:1.5rem;">
           <div>Viewing interactive demo customer portal. <a href="${pageUrl('login.html')}" class="text-amber" style="text-decoration:underline;">Sign in with your credentials</a> or switch to <a href="${pageUrl('admin-dashboard.html')}" class="text-amber" style="text-decoration:underline;">Admin Ops</a>.</div>
@@ -1036,6 +976,13 @@
     const ui = getUI();
     const root = document.getElementById('adminDashboardRoot');
     if (!root) return;
+
+    const curSession = store.getSession();
+    const adminName = curSession?.role === 'admin' ? curSession.name : 'John Doe';
+    const adminCompany = curSession?.role === 'admin' ? curSession.company : 'EquipLease Global Operations';
+    const adminTier = curSession?.role === 'admin' ? curSession.tier : 'Fleet Commander';
+    const adminMetaEl = document.getElementById('dashAdminMeta');
+    if (adminMetaEl) adminMetaEl.textContent = `${adminName.toUpperCase()} // ${adminCompany} // ${adminTier}`;
 
     const modal = document.getElementById('adminCrudModal');
     const crudForm = document.getElementById('adminCrudForm');

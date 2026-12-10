@@ -95,13 +95,84 @@
       `;
     },
 
-    bindThemeToggle() {
+    renderProfileMenu() {
+      const activeFile = this.currentPageFile();
+      return `
+        <div class="profile-menu" id="profileMenu">
+          <button type="button" id="profileMenuBtn" class="icon-btn profile-menu__btn" aria-haspopup="menu" aria-expanded="false" aria-controls="profileDropdown" aria-label="Open portal profile menu" title="User &amp; Admin Portals">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>
+            </svg>
+          </button>
+          <div id="profileDropdown" class="profile-dropdown" role="menu" aria-labelledby="profileMenuBtn">
+            <div class="profile-dropdown__head">Select Dashboard</div>
+            <a href="${pageUrl('user-dashboard.html')}" class="profile-dropdown__item ${activeFile === 'user-dashboard.html' ? 'is-active' : ''}" role="menuitem">
+              <span>User Dashboard</span>
+              <span class="profile-dropdown__sub">CLIENT</span>
+            </a>
+            <a href="${pageUrl('admin-dashboard.html')}" class="profile-dropdown__item ${activeFile === 'admin-dashboard.html' ? 'is-active' : ''}" role="menuitem">
+              <span>Admin Dashboard</span>
+              <span class="profile-dropdown__sub">OPS</span>
+            </a>
+          </div>
+        </div>
+      `;
+    },
+
+    bindHeaderUtilities() {
       this.applyTheme(getStore().getTheme());
       document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
         const next = getStore().getTheme() === 'dark' ? 'light' : 'dark';
         this.applyTheme(next);
         this.toast(`Switched to ${next === 'dark' ? 'Obsidian Graphite' : 'Concrete Titanium'} theme.`);
       });
+
+      const menu = document.getElementById('profileMenu');
+      const btn = document.getElementById('profileMenuBtn');
+      const dropdown = document.getElementById('profileDropdown');
+      if (!menu || !btn || !dropdown) return;
+
+      const setMenuOpen = (open) => {
+        dropdown.classList.toggle('is-open', open);
+        btn.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      };
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(!dropdown.classList.contains('is-open'));
+      });
+
+      dropdown.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      if (!this._profileGlobalsBound) {
+        this._profileGlobalsBound = true;
+        document.addEventListener('click', (e) => {
+          const liveMenu = document.getElementById('profileMenu');
+          const liveBtn = document.getElementById('profileMenuBtn');
+          const liveDrop = document.getElementById('profileDropdown');
+          if (!liveMenu || !liveBtn || !liveDrop) return;
+          if (!liveMenu.contains(e.target)) {
+            liveDrop.classList.remove('is-open');
+            liveBtn.classList.remove('is-open');
+            liveBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          const liveBtn = document.getElementById('profileMenuBtn');
+          const liveDrop = document.getElementById('profileDropdown');
+          if (liveDrop?.classList.contains('is-open')) {
+            liveDrop.classList.remove('is-open');
+            liveBtn?.classList.remove('is-open');
+            liveBtn?.setAttribute('aria-expanded', 'false');
+            liveBtn?.focus();
+          }
+        });
+      }
     },
     init() {
       this.applyTheme(getStore().getTheme());
@@ -170,12 +241,13 @@
           <div class="container nav-inner">
             ${this.renderBrandMarkup()}
             <div class="nav-actions">
+              ${this.renderProfileMenu()}
               <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme"></button>
             </div>
           </div>
         `;
         document.getElementById('mobileNavDrawer')?.remove();
-        this.bindThemeToggle();
+        this.bindHeaderUtilities();
         return;
       }
 
@@ -202,6 +274,7 @@
 
           <div class="nav-actions">
             ${sys.maintenanceBanner ? `<a href="${pageUrl('system-maintenance.html')}" class="spec-badge" title="Scheduled Maintenance Console">SYS // MAINT</a>` : ''}
+            ${this.renderProfileMenu()}
             <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme"></button>
             <a href="${portalHref}" class="nav-portal-btn nav-portal-desktop">
               <span style="width:7px;height:7px;border-radius:50%;background:var(--amber);"></span>
@@ -255,7 +328,7 @@
         </div>
       `;
 
-      this.bindThemeToggle();
+      this.bindHeaderUtilities();
 
       const openBtn = document.getElementById('mobileMenuOpenBtn');
       const closeBtn = document.getElementById('mobileMenuCloseBtn');

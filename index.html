@@ -117,67 +117,101 @@
           <a href="pages/catalog.html" class="btn btn--metal">View All Categories →</a>
         </div>
 
-        <div class="fleet-coverflow" data-fleet-coverflow data-reveal>
-          <!-- Source cards: shown as a grid until the coverflow enhances them -->
-          <div class="bento-categories fleet-coverflow__fallback" data-fleet-data>
-            <a href="pages/catalog.html?category=Excavators" class="cat-tile cat-tile--lg">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg/1280px-Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg" alt="Crawler hydraulic excavator in urban civil site" loading="lazy">
-              <div class="cat-tile__content">
-                <div>
-                  <span class="spec-badge">DIV 01 // EARTHMOVING</span>
-                  <h3>Excavators &amp; Loaders</h3>
-                  <p>20T to 90T crawler excavators, wheel loaders, and GPS-graded earthmoving assets.</p>
-                </div>
-                <span class="btn btn--primary btn--sm">Inspect →</span>
-              </div>
-            </a>
+        <div class="fleet-arch" data-fleet-showcase data-reveal>
+          <div class="fleet-arch__rail" role="tablist" aria-label="EquipLease Fleet Divisions">
+            <button type="button" class="fleet-blade is-active" role="tab" aria-selected="true" data-fleet-idx="0"
+              data-href="pages/catalog.html?category=Excavators"
+              data-badge="DIV 01 // EARTHMOVING"
+              data-title="Excavators &amp; Loaders"
+              data-desc="20T to 90T crawler excavators, wheel loaders, and GPS-graded earthmoving assets engineered for continuous mass cut."
+              data-spec-a="20T–90T CLASS" data-spec-b="350 BAR HYD" data-spec-c="FROM $890/DAY">
+              <span class="fleet-blade__num">01</span>
+              <span class="fleet-blade__body">
+                <span class="fleet-blade__tag">EARTHMOVING</span>
+                <strong class="fleet-blade__name">Excavators &amp; Loaders</strong>
+              </span>
+              <span class="fleet-blade__meta mono">28 READY</span>
+              <span class="fleet-blade__arrow" aria-hidden="true">→</span>
+            </button>
 
-            <a href="pages/catalog.html?category=Cranes" class="cat-tile cat-tile--md">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Liebherr_LTM_1500-8.1_%2853330205835%29.jpg/1280px-Liebherr_LTM_1500-8.1_%2853330205835%29.jpg" alt="Liebherr LTM 1500-8.1 all-terrain mobile crane" loading="lazy">
-              <div class="cat-tile__content">
-                <div>
-                  <span class="spec-badge">DIV 02 // HEAVY LIFT</span>
-                  <h3>Mobile &amp; Tower Cranes</h3>
-                  <p>Up to 500-tonne lifting capacity with LICCON2 telemetry.</p>
-                </div>
-                <span class="btn btn--primary btn--sm">Inspect →</span>
-              </div>
-            </a>
+            <button type="button" class="fleet-blade" role="tab" aria-selected="false" data-fleet-idx="1"
+              data-href="pages/catalog.html?category=Cranes"
+              data-badge="DIV 02 // HEAVY LIFT"
+              data-title="Mobile &amp; Tower Cranes"
+              data-desc="Up to 500-tonne all-terrain and flat-top tower cranes equipped with LICCON2 load-moment telemetry."
+              data-spec-a="UP TO 500T" data-spec-b="LICCON2 SYNC" data-spec-c="FROM $2,200/DAY">
+              <span class="fleet-blade__num">02</span>
+              <span class="fleet-blade__body">
+                <span class="fleet-blade__tag">HEAVY LIFT</span>
+                <strong class="fleet-blade__name">Mobile &amp; Tower Cranes</strong>
+              </span>
+              <span class="fleet-blade__meta mono">14 READY</span>
+              <span class="fleet-blade__arrow" aria-hidden="true">→</span>
+            </button>
 
-            <a href="pages/catalog.html?category=Forklifts" class="cat-tile cat-tile--half">
-              <img src="https://live.staticflickr.com/7293/8743115515_838e2c7751_b.jpg" alt="Heavy port forklift handling shipping container" loading="lazy">
-              <div class="cat-tile__content">
-                <div>
-                  <span class="spec-badge">DIV 03 // LOGISTICS</span>
-                  <h3>Forklifts &amp; Telehandlers</h3>
-                  <p>16T counterbalance port lifts and 17m all-terrain reach handlers.</p>
-                </div>
-                <span class="btn btn--primary btn--sm">Inspect →</span>
-              </div>
-            </a>
+            <button type="button" class="fleet-blade" role="tab" aria-selected="false" data-fleet-idx="2"
+              data-href="pages/catalog.html?category=Forklifts"
+              data-badge="DIV 03 // PORT LOGISTICS"
+              data-title="Forklifts &amp; Telehandlers"
+              data-desc="16T counterbalance port lifts and 17m all-terrain reach handlers calibrated for high-density terminals."
+              data-spec-a="16T–17M REACH" data-spec-b="STAGE V DRIVE" data-spec-c="FROM $420/DAY">
+              <span class="fleet-blade__num">03</span>
+              <span class="fleet-blade__body">
+                <span class="fleet-blade__tag">LOGISTICS</span>
+                <strong class="fleet-blade__name">Forklifts &amp; Telehandlers</strong>
+              </span>
+              <span class="fleet-blade__meta mono">22 READY</span>
+              <span class="fleet-blade__arrow" aria-hidden="true">→</span>
+            </button>
 
-            <a href="pages/catalog.html?category=Manufacturing" class="cat-tile cat-tile--half">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg/1280px-BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg" alt="Automated industrial robotics and manufacturing cell" loading="lazy">
-              <div class="cat-tile__content">
-                <div>
-                  <span class="spec-badge">DIV 04 // INDUSTRIAL</span>
-                  <h3>CNC &amp; Robotics Systems</h3>
-                  <p>Skid-mounted 5-axis CNC machining cells, lathes, and welding automation.</p>
-                </div>
-                <span class="btn btn--primary btn--sm">Inspect →</span>
-              </div>
-            </a>
+            <button type="button" class="fleet-blade" role="tab" aria-selected="false" data-fleet-idx="3"
+              data-href="pages/catalog.html?category=Manufacturing"
+              data-badge="DIV 04 // INDUSTRIAL CNC"
+              data-title="CNC &amp; Robotics Systems"
+              data-desc="Skid-mounted 5-axis CNC machining centers, precision lathes, and automated robotic welding cells."
+              data-spec-a="±0.004 MM TOL" data-spec-b="480V SKID" data-spec-c="FROM $1,120/DAY">
+              <span class="fleet-blade__num">04</span>
+              <span class="fleet-blade__body">
+                <span class="fleet-blade__tag">INDUSTRIAL</span>
+                <strong class="fleet-blade__name">CNC &amp; Robotics Systems</strong>
+              </span>
+              <span class="fleet-blade__meta mono">11 READY</span>
+              <span class="fleet-blade__arrow" aria-hidden="true">→</span>
+            </button>
           </div>
 
-          <button type="button" class="fleet-coverflow__nav fleet-coverflow__nav--prev" data-coverflow-prev aria-label="Previous fleet division">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5L8 12l7 7"/></svg>
-          </button>
+          <div class="fleet-stage" data-scroll-3d="depth-card">
+            <div class="fleet-stage__frame">
+              <div class="fleet-stage__hud-top">
+                <span class="spec-badge" id="fleetStageBadge">DIV 01 // EARTHMOVING</span>
+                <div class="fleet-stage__pager">
+                  <button type="button" class="icon-btn fleet-stage__nav" data-fleet-prev aria-label="Previous division">‹</button>
+                  <span class="mono fleet-stage__counter" id="fleetStageCounter">01 / 04</span>
+                  <button type="button" class="icon-btn fleet-stage__nav" data-fleet-next aria-label="Next division">›</button>
+                </div>
+              </div>
 
-          <div class="fleet-coverflow__stage" data-fleet-stage aria-label="Fleet divisions carousel" aria-live="polite"></div>
+              <div class="fleet-stage__media">
+                <img class="fleet-stage__img is-active" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg/1280px-Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg" alt="Crawler hydraulic excavator in urban civil site" loading="lazy">
+                <img class="fleet-stage__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Liebherr_LTM_1500-8.1_%2853330205835%29.jpg/1280px-Liebherr_LTM_1500-8.1_%2853330205835%29.jpg" alt="Liebherr LTM 1500-8.1 all-terrain mobile crane" loading="lazy">
+                <img class="fleet-stage__img" src="https://live.staticflickr.com/7293/8743115515_838e2c7751_b.jpg" alt="Heavy port forklift handling shipping container" loading="lazy">
+                <img class="fleet-stage__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg/1280px-BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg" alt="Automated industrial robotics and manufacturing cell" loading="lazy">
+              </div>
 
-          <button type="button" class="fleet-coverflow__nav fleet-coverflow__nav--next" data-coverflow-next aria-label="Next fleet division">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
+              <div class="fleet-stage__deck" aria-live="polite">
+                <div class="fleet-stage__copy">
+                  <h3 id="fleetStageTitle">Excavators &amp; Loaders</h3>
+                  <p id="fleetStageDesc">20T to 90T crawler excavators, wheel loaders, and GPS-graded earthmoving assets engineered for continuous mass cut.</p>
+                </div>
+                <div class="fleet-stage__specs">
+                  <span class="spec-badge" id="fleetSpecA">20T–90T CLASS</span>
+                  <span class="spec-badge" id="fleetSpecB">350 BAR HYD</span>
+                  <span class="spec-badge" id="fleetSpecC">FROM $890/DAY</span>
+                </div>
+                <a id="fleetStageLink" href="pages/catalog.html?category=Excavators" class="btn btn--primary btn--sm" data-magnetic>Inspect Division →</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

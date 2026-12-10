@@ -429,7 +429,7 @@
   const SEED_ENQUIRIES = [
     {
       id: 'ENQ-2026-841',
-      customerName: 'Marcus Vance',
+      customerName: 'Marcus Louis',
       company: 'Apex Civil Infrastructure Ltd',
       email: 'client@equiplease.io',
       equipmentId: 'eq-cat330',
@@ -444,7 +444,7 @@
     },
     {
       id: 'ENQ-2026-859',
-      customerName: 'Marcus Vance',
+      customerName: 'Marcus Louis',
       company: 'Apex Civil Infrastructure Ltd',
       email: 'client@equiplease.io',
       equipmentId: 'eq-liebherr-ltm1500',
@@ -526,11 +526,19 @@
   ];
 
   const SEED_CUSTOMERS = [
-    { id: 'CUST-101', name: 'Marcus Vance', company: 'Apex Civil Infrastructure Ltd', email: 'client@equiplease.io', tier: 'Enterprise Tier-1', activeUnits: 2, totalSpend: 148200 },
+    { id: 'CUST-101', name: 'Marcus Louis', company: 'Apex Civil Infrastructure Ltd', email: 'client@equiplease.io', tier: 'Enterprise Tier-1', activeUnits: 2, totalSpend: 148200 },
     { id: 'CUST-102', name: 'Elena Rostova', company: 'Nordic Steel Fabrication GmbH', email: 'e.rostova@nordicsteel.de', tier: 'Global Partner', activeUnits: 3, totalSpend: 392000 },
     { id: 'CUST-103', name: 'Tariq Al-Mansoor', company: 'Gulf Horizon Heavy Engineering', email: 'tariq@gulfhorizon.ae', tier: 'Enterprise Tier-1', activeUnits: 4, totalSpend: 514600 },
     { id: 'CUST-104', name: 'Devon Brooks', company: 'Midwest Logistics & Ports Corp', email: 'dbrooks@midwestports.com', tier: 'Commercial Fleet', activeUnits: 1, totalSpend: 68400 }
   ];
+
+  const sanitizeIdentity = (name, isAdmin = false) => {
+    const raw = String(name || '').trim();
+    if (!raw || /monika|adrian\s*kade|marcus\s*vance/i.test(raw)) {
+      return isAdmin ? 'John Doe' : 'Marcus Louis';
+    }
+    return raw;
+  };
 
   const readJson = (key, fallback) => {
     try {
@@ -587,7 +595,15 @@
         writeJson(STORAGE_KEYS.ENQUIRIES, SEED_ENQUIRIES);
         return [...SEED_ENQUIRIES];
       }
-      return stored;
+      let changed = false;
+      const cleaned = stored.map((e) => {
+        const nextName = sanitizeIdentity(e.customerName, false);
+        if (nextName === e.customerName) return e;
+        changed = true;
+        return { ...e, customerName: nextName };
+      });
+      if (changed) writeJson(STORAGE_KEYS.ENQUIRIES, cleaned);
+      return cleaned;
     },
     addEnquiry(enq) {
       const list = this.getEnquiries();
@@ -637,11 +653,28 @@
         writeJson(STORAGE_KEYS.CUSTOMERS, SEED_CUSTOMERS);
         return [...SEED_CUSTOMERS];
       }
-      return stored;
+      let changed = false;
+      const cleaned = stored.map((c) => {
+        const nextName = sanitizeIdentity(c.name, false);
+        if (nextName === c.name) return c;
+        changed = true;
+        return { ...c, name: nextName };
+      });
+      if (changed) writeJson(STORAGE_KEYS.CUSTOMERS, cleaned);
+      return cleaned;
     },
 
     getSession() {
-      return readJson(STORAGE_KEYS.USER, null);
+      const session = readJson(STORAGE_KEYS.USER, null);
+      if (!session) return null;
+      const isAdmin = session.role === 'admin';
+      const nextName = sanitizeIdentity(session.name, isAdmin);
+      if (nextName !== session.name) {
+        const updated = { ...session, name: nextName };
+        writeJson(STORAGE_KEYS.USER, updated);
+        return updated;
+      }
+      return session;
     },
     login(email, password) {
       // Demo mode: every email + password is accepted so the portal can be explored freely.
@@ -649,7 +682,7 @@
       if (cleanEmail === 'admin@equiplease.io') {
         const session = {
           role: 'admin',
-          name: 'Director Adrian Kade',
+          name: 'John Doe',
           company: 'EquipLease Global Operations',
           email: cleanEmail,
           tier: 'Fleet Commander'
@@ -660,7 +693,7 @@
       if (cleanEmail === 'client@equiplease.io') {
         const session = {
           role: 'customer',
-          name: 'Marcus Vance',
+          name: 'Marcus Louis',
           company: 'Apex Civil Infrastructure Ltd',
           email: cleanEmail,
           tier: 'Enterprise Tier-1'
@@ -672,12 +705,12 @@
       const found = registered.find(u => String(u.email || '').toLowerCase() === cleanEmail);
       const fallbackName = cleanEmail
         ? cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase())
-        : 'EquipLease Operator';
+        : 'Marcus Louis';
       const session = {
         role: 'customer',
-        name: found?.fullName || fallbackName,
+        name: sanitizeIdentity(found?.fullName || fallbackName, false),
         company: found?.company || 'Independent Operator',
-        email: cleanEmail || 'operator@equiplease.io',
+        email: cleanEmail || 'client@equiplease.io',
         tier: found?.tier || 'Commercial Verified'
       };
       writeJson(STORAGE_KEYS.USER, session);
@@ -688,7 +721,8 @@
       const registered = readJson('equiplease_registered_users', []);
       const email = String(payload.email || '').trim();
       const normalized = email.toLowerCase();
-      const record = { ...payload, email };
+      const safeName = sanitizeIdentity(payload.fullName, false);
+      const record = { ...payload, fullName: safeName, email };
       const existing = registered.findIndex(u => String(u.email || '').toLowerCase() === normalized);
       if (existing >= 0) registered[existing] = record;
       else registered.push(record);
@@ -697,12 +731,12 @@
       const customers = this.getCustomers();
       const existingCustomer = customers.find(c => String(c.email || '').toLowerCase() === normalized);
       if (existingCustomer) {
-        existingCustomer.name = payload.fullName;
+        existingCustomer.name = safeName;
         existingCustomer.company = payload.company;
       } else {
         customers.unshift({
           id: 'CUST-' + Math.floor(200 + Math.random() * 799),
-          name: payload.fullName,
+          name: safeName,
           company: payload.company,
           email,
           tier: 'Commercial Verified',
@@ -714,7 +748,7 @@
 
       const session = {
         role: 'customer',
-        name: payload.fullName,
+        name: safeName,
         company: payload.company,
         email,
         tier: 'Commercial Verified'

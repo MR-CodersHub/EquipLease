@@ -10,18 +10,18 @@
   --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
 
   /* Fluid Type Scale */
-  --text-xs: clamp(0.72rem, 0.68rem + 0.18vw, 0.8rem);
-  --text-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.92rem);
-  --text-base: clamp(0.95rem, 0.92rem + 0.22vw, 1.05rem);
-  --text-lg: clamp(1.12rem, 1.05rem + 0.35vw, 1.32rem);
-  --text-xl: clamp(1.38rem, 1.2rem + 0.8vw, 1.85rem);
-  --text-2xl: clamp(1.55rem, 1.25rem + 1.5vw, 2.7rem);
-  --text-3xl: clamp(1.9rem, 1.45rem + 2.4vw, 3.9rem);
-  --text-hero: clamp(1.95rem, 1.35rem + 3.6vw, 4.85rem);
+  --text-xs: clamp(0.72rem, 0.68rem + 0.18vw, 0.82rem);
+  --text-sm: clamp(0.82rem, 0.78rem + 0.2vw, 0.94rem);
+  --text-base: clamp(0.92rem, 0.89rem + 0.24vw, 1.06rem);
+  --text-lg: clamp(1.06rem, 1rem + 0.38vw, 1.34rem);
+  --text-xl: clamp(1.24rem, 1.1rem + 0.78vw, 1.85rem);
+  --text-2xl: clamp(1.42rem, 1.16rem + 1.45vw, 2.7rem);
+  --text-3xl: clamp(1.7rem, 1.3rem + 2.3vw, 3.85rem);
+  --text-hero: clamp(1.72rem, 1.14rem + 3.45vw, 4.75rem);
 
   /* Layout & Spacing */
   --container-max: 1380px;
-  --gutter: clamp(1.1rem, 2.8vw, 2.5rem);
+  --gutter: clamp(0.85rem, 2.8vw, 2.5rem);
   --section-pad: clamp(3.5rem, 7vw, 6.25rem);
   --nav-height: 76px;
 
@@ -146,4 +146,50 @@
   --atmo-slab-c: #F6F8FB;
   --noise-opacity: 0.022;
   --sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 60%);
+}
+
+/* Per-Viewport Responsive Type Scale Refinements */
+@media (max-width: 1200px) {
+  :root {
+    --text-2xl: clamp(1.4rem, 1.18rem + 1.25vw, 2.35rem);
+    --text-3xl: clamp(1.68rem, 1.32rem + 2vw, 3.2rem);
+    --text-hero: clamp(1.7rem, 1.2rem + 2.9vw, 3.8rem);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-base: 0.94rem;
+    --text-lg: 1.08rem;
+    --text-xl: 1.3rem;
+    --text-2xl: 1.65rem;
+    --text-3xl: 2.05rem;
+    --text-hero: clamp(1.72rem, 1.22rem + 2.6vw, 2.55rem);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --text-xs: 0.7rem;
+    --text-sm: 0.82rem;
+    --text-base: 0.9rem;
+    --text-lg: 1.02rem;
+    --text-xl: 1.2rem;
+    --text-2xl: 1.42rem;
+    --text-3xl: 1.68rem;
+    --text-hero: clamp(1.62rem, 1.15rem + 2.3vw, 2.08rem);
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --text-xs: 0.66rem;
+    --text-sm: 0.78rem;
+    --text-base: 0.86rem;
+    --text-lg: 0.96rem;
+    --text-xl: 1.12rem;
+    --text-2xl: 1.32rem;
+    --text-3xl: 1.52rem;
+    --text-hero: 1.58rem;
+  }
 }
