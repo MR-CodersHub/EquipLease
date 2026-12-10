@@ -26,7 +26,6 @@
     { href: 'catalog.html', label: 'Catalog' },
     { href: 'plans.html', label: 'Plans' },
     { href: 'quote.html', label: 'Quote' },
-    { href: 'maintenance.html', label: 'Support' },
     { href: 'about.html', label: 'About' },
     { href: 'contact.html', label: 'Contact' }
   ];
