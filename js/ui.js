@@ -7,6 +7,20 @@
 
   const getStore = () => window.EquipLease.Store;
 
+  // Resolve page links relative to the current directory so the shared scripts
+  // work from both the site root (index.html) and the /pages/ directory.
+  const IN_PAGES_DIR = /(?:^|\/)pages\/[^/]*$/.test(window.location.pathname.replace(/\\/g, '/'));
+  const PAGES_PREFIX = IN_PAGES_DIR ? '' : 'pages/';
+  const HOME_PREFIX = IN_PAGES_DIR ? '../' : '';
+
+  const pageUrl = (target) => {
+    if (!target) return target;
+    const [file, ...query] = String(target).split('?');
+    const suffix = query.length ? `?${query.join('?')}` : '';
+    if (file === 'index.html') return `${HOME_PREFIX}index.html${suffix}`;
+    return `${PAGES_PREFIX}${file}${suffix}`;
+  };
+
   const NAV_ITEMS = [
     { href: 'index.html', label: 'Home' },
     { href: 'catalog.html', label: 'Catalog' },
@@ -81,15 +95,15 @@
       const sys = getStore().getSystemSettings();
 
       const portalHref = session
-        ? (session.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html')
-        : 'login.html';
+        ? pageUrl(session.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html')
+        : pageUrl('login.html');
       const portalLabel = session
         ? (session.role === 'admin' ? 'Admin Ops' : 'My Portal')
         : 'Portal Login';
 
       mount.innerHTML = `
         <div class="container nav-inner">
-          <a href="index.html" class="brand" aria-label="EquipLease Home">
+          <a href="${pageUrl('index.html')}" class="brand" aria-label="EquipLease Home">
             <span class="brand__mark" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                 <path d="M4 20h16M7 16l5-10 5 10M9.5 12h5"/>
@@ -103,12 +117,12 @@
 
           <nav class="nav-links" aria-label="Primary Navigation">
             ${NAV_ITEMS.map(item => `
-              <a href="${item.href}" class="nav-link ${activeFile === item.href ? 'is-active' : ''}">${item.label}</a>
+              <a href="${pageUrl(item.href)}" class="nav-link ${activeFile === item.href ? 'is-active' : ''}">${item.label}</a>
             `).join('')}
           </nav>
 
           <div class="nav-actions">
-            ${sys.maintenanceBanner ? `<a href="system-maintenance.html" class="spec-badge" title="Scheduled Maintenance Console">SYS // MAINT</a>` : ''}
+            ${sys.maintenanceBanner ? `<a href="${pageUrl('system-maintenance.html')}" class="spec-badge" title="Scheduled Maintenance Console">SYS // MAINT</a>` : ''}
             <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme"></button>
             <a href="${portalHref}" class="nav-portal-btn nav-portal-desktop">
               <span style="width:7px;height:7px;border-radius:50%;background:var(--amber);"></span>
@@ -143,7 +157,7 @@
         </div>
         <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
           ${NAV_ITEMS.map(item => `
-            <a href="${item.href}" class="mobile-drawer__link ${activeFile === item.href ? 'is-active' : ''}">
+            <a href="${pageUrl(item.href)}" class="mobile-drawer__link ${activeFile === item.href ? 'is-active' : ''}">
               <span>${item.label}</span>
               <span class="mono text-amber">→</span>
             </a>
@@ -152,7 +166,7 @@
             <span>${portalLabel}</span>
             <span class="mono text-amber">→</span>
           </a>
-          <a href="signup.html" class="mobile-drawer__link">
+          <a href="${pageUrl('signup.html')}" class="mobile-drawer__link">
             <span>Create Account</span>
             <span class="mono text-amber">→</span>
           </a>
@@ -189,7 +203,7 @@
         <div class="container">
           <div class="footer-grid">
             <div>
-              <a href="index.html" class="brand" style="margin-bottom:1rem;">
+              <a href="${pageUrl('index.html')}" class="brand" style="margin-bottom:1rem;">
                 <span class="brand__mark" aria-hidden="true">E</span>
                 <span class="brand__meta">
                   <span>EQUIPLEASE</span>
@@ -199,7 +213,7 @@
               <p style="font-size:0.9rem;max-width:34ch;margin-bottom:1.1rem;">
                 Precision-engineered heavy machinery leasing, telematics fleet management, and 24/7 field support across global construction & manufacturing corridors.
               </p>
-              <a href="system-maintenance.html" class="status-pill status-pill--available" style="font-size:0.68rem;">
+              <a href="${pageUrl('system-maintenance.html')}" class="status-pill status-pill--available" style="font-size:0.68rem;">
                 FLEET TELEMETRY ONLINE // STATUS CONSOLE
               </a>
             </div>
@@ -207,31 +221,31 @@
             <div>
               <div class="footer-col__title">Fleet & Leasing</div>
               <ul class="footer-links">
-                <li><a href="catalog.html">Equipment Catalog</a></li>
-                <li><a href="equipment-details.html?id=eq-cat330">Featured Flagship Spec</a></li>
-                <li><a href="plans.html">Rental & Leasing Plans</a></li>
-                <li><a href="quote.html">Request a Quote</a></li>
+                <li><a href="${pageUrl('catalog.html')}">Equipment Catalog</a></li>
+                <li><a href="${pageUrl('equipment-details.html')}?id=eq-cat330">Featured Flagship Spec</a></li>
+                <li><a href="${pageUrl('plans.html')}">Rental & Leasing Plans</a></li>
+                <li><a href="${pageUrl('quote.html')}">Request a Quote</a></li>
               </ul>
             </div>
 
             <div>
               <div class="footer-col__title">Operations</div>
               <ul class="footer-links">
-                <li><a href="about.html">About EquipLease</a></li>
-                <li><a href="maintenance.html">Maintenance & Support</a></li>
-                <li><a href="contact.html">Contact & Mega-Depots</a></li>
-                <li><a href="system-maintenance.html">System Maintenance Notice</a></li>
-                <li><a href="404.html">Diagnostic 404 Route</a></li>
+                <li><a href="${pageUrl('about.html')}">About EquipLease</a></li>
+                <li><a href="${pageUrl('maintenance.html')}">Maintenance & Support</a></li>
+                <li><a href="${pageUrl('contact.html')}">Contact & Mega-Depots</a></li>
+                <li><a href="${pageUrl('system-maintenance.html')}">System Maintenance Notice</a></li>
+                <li><a href="${pageUrl('404.html')}">Diagnostic 404 Route</a></li>
               </ul>
             </div>
 
             <div>
               <div class="footer-col__title">Client & Admin Portals</div>
               <ul class="footer-links">
-                <li><a href="login.html">Operator Login</a></li>
-                <li><a href="signup.html">Register Enterprise Account</a></li>
-                <li><a href="user-dashboard.html">Customer Dashboard</a></li>
-                <li><a href="admin-dashboard.html">Admin Operations Center</a></li>
+                <li><a href="${pageUrl('login.html')}">Operator Login</a></li>
+                <li><a href="${pageUrl('signup.html')}">Register Enterprise Account</a></li>
+                <li><a href="${pageUrl('user-dashboard.html')}">Customer Dashboard</a></li>
+                <li><a href="${pageUrl('admin-dashboard.html')}">Admin Operations Center</a></li>
               </ul>
             </div>
           </div>
@@ -371,8 +385,8 @@
                 <span>PER DAY // ${store.formatMoney(item.monthlyRate)}/MO</span>
               </div>
               <div style="display:flex;gap:0.45rem;">
-                <a href="equipment-details.html?id=${encodeURIComponent(item.id)}" class="btn btn--metal btn--sm">Specs</a>
-                <a href="quote.html?equipment=${encodeURIComponent(item.id)}" class="btn btn--primary btn--sm">Lease</a>
+                <a href="${pageUrl('equipment-details.html')}?id=${encodeURIComponent(item.id)}" class="btn btn--metal btn--sm">Specs</a>
+                <a href="${pageUrl('quote.html')}?equipment=${encodeURIComponent(item.id)}" class="btn btn--primary btn--sm">Lease</a>
               </div>
             </div>
           </div>
@@ -383,4 +397,5 @@
 
   window.EquipLease = window.EquipLease || {};
   window.EquipLease.UI = UI;
+  window.EquipLease.URL = { page: pageUrl };
 })();

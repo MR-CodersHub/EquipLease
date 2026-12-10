@@ -26,6 +26,7 @@
         nodes.forEach(el => el.classList.add('is-revealed'));
         return;
       }
+      const vh = window.innerHeight || 900;
       const obs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -33,22 +34,28 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
       nodes.forEach((el, idx) => {
-        el.style.transitionDelay = `${Math.min((idx % 4) * 65, 200)}ms`;
-        obs.observe(el);
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.02) {
+          el.style.transition = 'none';
+          el.classList.add('is-revealed');
+          requestAnimationFrame(() => { el.style.transition = ''; });
+        } else {
+          el.style.transitionDelay = `${Math.min((idx % 4) * 55, 180)}ms`;
+          obs.observe(el);
+        }
       });
 
       const revealVisible = () => {
-        const vh = window.innerHeight || 900;
+        const curVh = window.innerHeight || 900;
         nodes.forEach(el => {
           const r = el.getBoundingClientRect();
-          if (r.top < vh * 1.15 && r.bottom > -100) el.classList.add('is-revealed');
+          if (r.top < curVh * 1.15 && r.bottom > -100) el.classList.add('is-revealed');
         });
       };
-      setTimeout(revealVisible, 180);
-      window.addEventListener('hashchange', () => setTimeout(revealVisible, 120));
+      window.addEventListener('hashchange', () => setTimeout(revealVisible, 80));
       window.addEventListener('scroll', revealVisible, { passive: true });
     },
 

@@ -89,7 +89,7 @@
       const bucketCurl = state.bucket ?? (-0.62 + Math.sin(t * 1.1) * 0.22);
 
       // Ground Shader Grid
-      stage.drawMesh(p.ground, Mat4.create(), { isGrid: true });
+      stage.drawMesh(p.ground, Mat4.create(), { isFloor: true });
       drawFloatingAmbience(stage, p, t, window.innerWidth < 768 ? 2 : 5);
 
       // --- UNDERCARRIAGE ---
@@ -249,7 +249,7 @@
       const boomElev = state.boom ?? (0.72 + Math.sin(t * 0.5) * 0.14);
       const slew = state.slew ?? Math.sin(t * 0.3) * 0.35;
 
-      stage.drawMesh(p.ground, Mat4.create(), { isGrid: true });
+      stage.drawMesh(p.ground, Mat4.create(), { isFloor: true });
       drawFloatingAmbience(stage, p, t, 3);
 
       // 4-Axle Carrier Deck
@@ -325,7 +325,7 @@
       const t = stage.time;
       const liftY = state.boom !== undefined ? (state.boom * 1.1) : (0.55 + Math.sin(t * 1.1) * 0.42);
 
-      stage.drawMesh(p.ground, Mat4.create(), { isGrid: true });
+      stage.drawMesh(p.ground, Mat4.create(), { isFloor: true });
       drawFloatingAmbience(stage, p, t, 3);
 
       const base = Mat4.create();
@@ -385,7 +385,7 @@
       const t = stage.time;
       const gantryX = state.boom !== undefined ? (state.boom - 0.6) * 0.8 : Math.sin(t * 1.4) * 0.42;
 
-      stage.drawMesh(p.ground, Mat4.create(), { isGrid: true });
+      stage.drawMesh(p.ground, Mat4.create(), { isFloor: true });
 
       const base = Mat4.create();
       // Heavy Machine Bed Base
@@ -437,7 +437,7 @@
       const speed = state.rpm ?? 1.0;
       const t = stage.time * speed;
 
-      stage.drawMesh(p.ground, Mat4.create(), { isGrid: true });
+      stage.drawMesh(p.ground, Mat4.create(), { isFloor: true });
 
       let g1 = Mat4.translate(Mat4.create(), -0.65, 1.35, 0);
       g1 = Mat4.rotateZ(g1, t * 0.9);
@@ -489,7 +489,7 @@
       const t = stage.time;
       const bars = state.bars || [1.2, 1.85, 1.45, 2.35, 1.95];
 
-      stage.drawMesh(p.ground, Mat4.create(), { isGrid: true });
+      stage.drawMesh(p.ground, Mat4.create(), { isFloor: true });
 
       bars.forEach((h, i) => {
         const x = (i - (bars.length - 1) / 2) * 0.92;

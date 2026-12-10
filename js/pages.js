@@ -8,6 +8,7 @@
   const getStore = () => window.EquipLease.Store;
   const getUI = () => window.EquipLease.UI;
   const getMotion = () => window.EquipLease.Motion3D;
+  const pageUrl = (target) => window.EquipLease.URL.page(target);
 
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
 
@@ -31,13 +32,13 @@
 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
     const textCol = isLight ? '#3E4859' : '#A1ACBE';
-    const gridCol = isLight ? 'rgba(16,20,27,0.08)' : 'rgba(199,208,220,0.1)';
+    const axisLineCol = isLight ? 'rgba(16,20,27,0.08)' : 'rgba(199,208,220,0.1)';
     const maxVal = Math.max(...values, 1) * 1.15;
     const pad = { top: 24, right: 20, bottom: 38, left: 48 };
     const cw = w - pad.left - pad.right;
     const ch = h - pad.top - pad.bottom;
 
-    ctx.strokeStyle = gridCol;
+    ctx.strokeStyle = axisLineCol;
     ctx.lineWidth = 1;
     ctx.font = '11px JetBrains Mono, monospace';
     ctx.fillStyle = textCol;
@@ -98,8 +99,8 @@
       set('showroomPrice', spec.rate);
       const dLink = document.getElementById('showroomDetailLink');
       const qLink = document.getElementById('showroomQuoteLink');
-      if (dLink) dLink.href = `equipment-details.html?id=${spec.eqId}`;
-      if (qLink) qLink.href = `quote.html?equipment=${spec.eqId}`;
+      if (dLink) dLink.href = `${pageUrl('equipment-details.html')}?id=${spec.eqId}`;
+      if (qLink) qLink.href = `${pageUrl('quote.html')}?equipment=${spec.eqId}`;
     };
 
     if (showroomCanvas && window.EquipLease.WebGL3D && window.EquipLease.Models3D) {
@@ -320,7 +321,7 @@
     }
 
     const quoteCta = document.getElementById('detailQuoteCta');
-    if (quoteCta) quoteCta.href = `quote.html?equipment=${encodeURIComponent(item.id)}`;
+    if (quoteCta) quoteCta.href = `${pageUrl('quote.html')}?equipment=${encodeURIComponent(item.id)}`;
 
     // Mount Interactive 3D CAD Model matching machine division
     const detail3dCanvas = document.getElementById('detailWebglCanvas');
@@ -377,7 +378,7 @@
         if (calReadout) {
           calReadout.textContent = `Target Mobilization Selected: Dec ${btn.dataset.day}, 2026 (${item.depot})`;
         }
-        if (quoteCta) quoteCta.href = `quote.html?equipment=${encodeURIComponent(item.id)}&day=${btn.dataset.day}`;
+        if (quoteCta) quoteCta.href = `${pageUrl('quote.html')}?equipment=${encodeURIComponent(item.id)}&day=${btn.dataset.day}`;
       });
     }
 
@@ -439,7 +440,7 @@
       set('calcTotalOut', store.formatMoney(total));
 
       const cta = document.getElementById('calcProceedQuote');
-      if (cta) cta.href = `quote.html?equipment=${encodeURIComponent(unit.id)}&plan=${encodeURIComponent(tier)}`;
+      if (cta) cta.href = `${pageUrl('quote.html')}?equipment=${encodeURIComponent(unit.id)}&plan=${encodeURIComponent(tier)}`;
     };
 
     [unitSel, tierSel, durationInput, qtyInput, opCheck, shieldCheck, zoneSel].forEach(el => {
@@ -567,7 +568,7 @@
               <strong class="mono">ENQUIRY LOGGED // REF ${created.id}</strong>
               <p style="margin-top:0.35rem;">
                 Submitted for <strong>${created.equipmentName}</strong> (${created.durationDays} days at ${created.location}). Estimated base value: <strong>${store.formatMoney(created.estimatedTotal)}</strong>.
-                This frontend demo persists your enquiry in LocalStorage — inspect live status inside <a href="user-dashboard.html" class="text-amber" style="text-decoration:underline;">Customer Portal</a> or <a href="admin-dashboard.html" class="text-amber" style="text-decoration:underline;">Admin Ops</a>.
+                This frontend demo persists your enquiry in LocalStorage — inspect live status inside <a href="${pageUrl('user-dashboard.html')}" class="text-amber" style="text-decoration:underline;">Customer Portal</a> or <a href="${pageUrl('admin-dashboard.html')}" class="text-amber" style="text-decoration:underline;">Admin Ops</a>.
               </p>
             </div>
           </div>
@@ -679,7 +680,7 @@
         else localStorage.removeItem(store.STORAGE_KEYS.REMEMBER_EMAIL);
 
         ui.toast(`Authenticated as ${res.user.name}. Redirecting...`);
-        window.location.href = res.user.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html';
+        window.location.href = pageUrl(res.user.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html');
       });
     }
 
@@ -742,7 +743,7 @@
           return;
         }
         out.innerHTML = `<div class="banner banner--success"><strong>ACCOUNT CREATED</strong> — Welcome ${reg.user.name}. Redirecting to your Customer Portal...</div>`;
-        setTimeout(() => { window.location.href = 'user-dashboard.html'; }, 1100);
+        setTimeout(() => { window.location.href = pageUrl('user-dashboard.html'); }, 1100);
       });
     }
   }
@@ -759,7 +760,7 @@
       session = { role: 'customer', name: 'Marcus Vance (Demo Preview)', company: 'Apex Civil Infrastructure Ltd', email: 'client@equiplease.io', tier: 'Enterprise Tier-1' };
       document.getElementById('userAuthNotice').innerHTML = `
         <div class="banner banner--info" style="margin-bottom:1.5rem;">
-          <div>Viewing interactive demo customer portal. <a href="login.html" class="text-amber" style="text-decoration:underline;">Sign in with your credentials</a> or switch to <a href="admin-dashboard.html" class="text-amber" style="text-decoration:underline;">Admin Ops</a>.</div>
+          <div>Viewing interactive demo customer portal. <a href="${pageUrl('login.html')}" class="text-amber" style="text-decoration:underline;">Sign in with your credentials</a> or switch to <a href="${pageUrl('admin-dashboard.html')}" class="text-amber" style="text-decoration:underline;">Admin Ops</a>.</div>
         </div>
       `;
     }
@@ -807,7 +808,7 @@
             </div>
             <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
               <button type="button" class="btn btn--metal btn--sm" data-extend-agr="${a.id}">Request +14d Extend</button>
-              <a href="maintenance.html" class="btn btn--ghost btn--sm">Log Service</a>
+              <a href="${pageUrl('maintenance.html')}" class="btn btn--ghost btn--sm">Log Service</a>
             </div>
           </div>
         </div>
@@ -836,7 +837,7 @@
           <td class="mono">${r.period}</td>
           <td>${r.site}</td>
           <td class="mono">${store.formatMoney(r.total)}</td>
-          <td><a href="quote.html" class="btn btn--ghost btn--sm">Re-Book</a></td>
+          <td><a href="${pageUrl('quote.html')}" class="btn btn--ghost btn--sm">Re-Book</a></td>
         </tr>
       `).join('');
     };
@@ -869,7 +870,7 @@
     document.getElementById('userLogoutBtn')?.addEventListener('click', () => {
       store.logout();
       ui.toast('Signed out cleanly.');
-      window.location.href = 'login.html';
+      window.location.href = pageUrl('login.html');
     });
   }
 
@@ -1087,7 +1088,7 @@
 
     document.getElementById('adminLogoutBtn')?.addEventListener('click', () => {
       store.logout();
-      window.location.href = 'login.html';
+      window.location.href = pageUrl('login.html');
     });
 
     renderAll();
@@ -1099,7 +1100,7 @@
     document.getElementById('errorSearchForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = document.getElementById('errorSearchInput')?.value.trim() || '';
-      window.location.href = `catalog.html${q ? '?q=' + encodeURIComponent(q) : ''}`;
+      window.location.href = `${pageUrl('catalog.html')}${q ? '?q=' + encodeURIComponent(q) : ''}`;
     });
 
     const cdWrap = document.getElementById('maintCountdown');

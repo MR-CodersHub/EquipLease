@@ -29,13 +29,43 @@
   height: clamp(390px, 54vh, 620px);
   border: 1px solid var(--border-amber);
   clip-path: var(--chamfer);
-  background: radial-gradient(circle at 55% 42%, rgba(255, 138, 0, 0.14), rgba(7, 9, 12, 0.94) 72%);
+  background:
+    radial-gradient(ellipse 75% 65% at 52% 48%, rgba(255, 138, 0, 0.16), transparent 64%),
+    radial-gradient(circle at 18% 85%, rgba(205, 110, 61, 0.14), transparent 55%),
+    linear-gradient(165deg, #0E1218 0%, #07090C 100%);
   box-shadow: var(--shadow-3d), inset 0 0 60px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
 
-[data-theme="light"] .webgl-stage {
-  background: radial-gradient(circle at 55% 42%, rgba(217, 94, 0, 0.12), rgba(226, 230, 236, 0.95) 75%);
+.webgl-stage--cobalt {
+  border-color: var(--border-strong);
+  background:
+    radial-gradient(ellipse 75% 65% at 52% 48%, rgba(74, 108, 158, 0.22), transparent 64%),
+    radial-gradient(circle at 80% 20%, rgba(255, 138, 0, 0.1), transparent 52%),
+    linear-gradient(165deg, #0D121A 0%, #07090D 100%);
+}
+
+.webgl-stage--copper {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 50%, rgba(205, 110, 61, 0.22), transparent 64%),
+    linear-gradient(165deg, #131012 0%, #08090C 100%);
+}
+
+.webgl-stage--fault {
+  border-color: rgba(239, 68, 68, 0.45);
+  background:
+    radial-gradient(ellipse 70% 62% at 50% 50%, rgba(239, 68, 68, 0.16), transparent 64%),
+    linear-gradient(165deg, #140D10 0%, #07090C 100%);
+}
+
+[data-theme="light"] .webgl-stage,
+[data-theme="light"] .webgl-stage--cobalt,
+[data-theme="light"] .webgl-stage--copper,
+[data-theme="light"] .webgl-stage--fault {
+  background:
+    radial-gradient(ellipse 72% 62% at 52% 48%, rgba(217, 94, 0, 0.12), transparent 66%),
+    linear-gradient(165deg, #EDF0F4 0%, #D9DFE7 100%);
+  box-shadow: var(--shadow-3d), inset 0 0 40px rgba(16, 20, 27, 0.06);
 }
 
 .webgl-stage--compact {

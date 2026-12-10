@@ -68,7 +68,7 @@
 /* Glass-Metal Panels & Brutalist Containers */
 .panel {
   position: relative;
-  background: var(--bg-panel);
+  background: linear-gradient(155deg, var(--bg-panel) 0%, var(--bg-concrete) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-metal);
@@ -540,7 +540,7 @@
   width: min(100%, 660px);
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--bg-elevated);
+  background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-concrete) 100%);
   border: 1px solid var(--border-amber);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-3d);

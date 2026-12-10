@@ -11,17 +11,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <script defer src="js/store.js"></script>
-  <script defer src="js/webgl3d.js"></script>
-  <script defer src="js/models3d.js"></script>
-  <script defer src="js/motion3d.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/pages.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script defer src="../js/store.js"></script>
+  <script defer src="../js/webgl3d.js"></script>
+  <script defer src="../js/models3d.js"></script>
+  <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/ui.js"></script>
+  <script defer src="../js/pages.js"></script>
 </head>
 <body data-page="user-dashboard">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -30,7 +30,7 @@
   <main id="main-content">
     <div id="userDashboardRoot">
       <!-- SECTION 1: Personalized Customer Overview -->
-      <section class="section section--compact section--dark-slab" aria-labelledby="dashUserName">
+      <section class="section section--compact bg-telemetry-abyss" aria-labelledby="dashUserName">
         <div class="container">
           <div id="userAuthNotice"></div>
           <div class="section-header" style="margin-bottom:1.5rem;">
@@ -52,7 +52,7 @@
             <div class="kpi-card"><span class="mono text-muted">CREDIT LINE</span><strong class="kpi-card__num text-amber">$250K</strong></div>
           </div>
 
-          <div class="webgl-stage webgl-stage--compact" style="height:200px;margin-top:1.15rem;">
+          <div class="webgl-stage webgl-stage--compact webgl-stage--cobalt" style="height:200px;margin-top:1.15rem;">
             <div class="webgl-hud-top"><span class="spec-badge">3D SITE TELEMETRY UTILIZATION MATRIX</span></div>
             <canvas class="webgl-canvas" data-webgl-scene="stack" data-webgl-bars="1.6,2.2,1.1,2.6,1.9" data-webgl-zoom="5.4" aria-label="Interactive 3D fleet utilization bars"></canvas>
           </div>
@@ -60,7 +60,7 @@
       </section>
 
       <!-- SECTION 2: Rental Enquiries and Status Tracking -->
-      <section class="section section--compact" aria-labelledby="userEnqTitle">
+      <section class="section section--compact bg-abyss-clean" aria-labelledby="userEnqTitle">
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">
@@ -78,7 +78,7 @@
       </section>
 
       <!-- SECTION 3: Active Rental Agreements -->
-      <section class="section section--compact section--concrete" aria-labelledby="userAgrTitle">
+      <section class="section section--compact bg-depot-concrete" aria-labelledby="userAgrTitle">
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">
@@ -91,7 +91,7 @@
       </section>
 
       <!-- SECTION 4: Equipment Booking History -->
-      <section class="section section--compact" aria-labelledby="userHistTitle">
+      <section class="section section--compact bg-precision-slate" aria-labelledby="userHistTitle">
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">
@@ -113,7 +113,7 @@
       </section>
 
       <!-- SECTION 5: Payment Records and Invoices -->
-      <section class="section section--compact section--concrete" aria-labelledby="userInvTitle">
+      <section class="section section--compact bg-steel-vault" aria-labelledby="userInvTitle">
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">
@@ -131,7 +131,7 @@
       </section>
 
       <!-- SECTION 6: Profile, Preferences and Account Settings -->
-      <section class="section section--compact" aria-labelledby="userPrefTitle">
+      <section class="section section--compact bg-abyss-clean" aria-labelledby="userPrefTitle">
         <div class="container">
           <div class="section-header" style="margin-bottom:1.25rem;">
             <div class="section-header__titles">

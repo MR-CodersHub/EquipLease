@@ -11,17 +11,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <script defer src="js/store.js"></script>
-  <script defer src="js/webgl3d.js"></script>
-  <script defer src="js/models3d.js"></script>
-  <script defer src="js/motion3d.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/pages.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script defer src="../js/store.js"></script>
+  <script defer src="../js/webgl3d.js"></script>
+  <script defer src="../js/models3d.js"></script>
+  <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/ui.js"></script>
+  <script defer src="../js/pages.js"></script>
 </head>
 <body data-page="login">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -29,9 +29,9 @@
 
   <main id="main-content">
     <!-- SECTION 1: Premium Split-Layout Authentication -->
-    <section class="section section--compact" aria-labelledby="loginHeroTitle">
+    <section class="section section--compact bg-telemetry-abyss" aria-labelledby="loginHeroTitle">
       <div class="container auth-split">
-        <div class="webgl-stage" style="min-height:460px;height:100%;" data-reveal>
+        <div class="webgl-stage webgl-stage--cobalt" style="min-height:460px;height:100%;" data-reveal>
           <div class="webgl-hud-top"><span class="spec-badge">ENCRYPTED 3D TELEMETRY PORTAL</span></div>
           <canvas class="webgl-canvas" data-webgl-scene="cnc" data-webgl-zoom="5.6" aria-label="Interactive 3D CNC machining cell authentication backdrop"></canvas>
           <div class="webgl-hud-bar">
@@ -90,7 +90,7 @@
     </section>
 
     <!-- SECTION 2: Role-Based Portal Capabilities Preview -->
-    <section class="section section--concrete" aria-labelledby="loginCapsTitle">
+    <section class="section bg-depot-concrete" aria-labelledby="loginCapsTitle">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
@@ -116,7 +116,7 @@
     </section>
 
     <!-- SECTION 3: Password Visibility & Session Security Standards -->
-    <section class="section" aria-labelledby="secStdTitle">
+    <section class="section bg-steel-vault" aria-labelledby="secStdTitle">
       <div class="container grid grid-3">
         <div class="kpi-card" data-reveal><span class="mono text-amber">03 // CREDENTIAL HYGIENE</span><h3>Masked Input Control</h3><p style="font-size:0.88rem;">Instant show/hide password toggle prevents lockout typos during active field login.</p></div>
         <div class="kpi-card" data-reveal><span class="mono text-amber">PERSISTENT REMEMBER-ME</span><h3>Device Email Cache</h3><p style="font-size:0.88rem;">Safely caches verified corporate email locally without exposing sensitive secrets.</p></div>
@@ -125,7 +125,7 @@
     </section>
 
     <!-- SECTION 4: Password Recovery Interface -->
-    <section id="recoverySection" class="section section--dark-slab" aria-labelledby="recoveryTitle">
+    <section id="recoverySection" class="section bg-copper-conduit" aria-labelledby="recoveryTitle">
       <div class="container">
         <div class="panel" data-reveal><div class="panel__body">
           <div class="grid grid-2" style="align-items:center;">
@@ -149,7 +149,7 @@
     </section>
 
     <!-- SECTION 5: New Account Registration Bridge -->
-    <section class="section" aria-labelledby="signupBridgeTitle">
+    <section class="section bg-abyss-clean" aria-labelledby="signupBridgeTitle">
       <div class="container">
         <div class="cta-monolith" data-reveal>
           <div style="display:grid;gap:0.65rem;">
@@ -163,7 +163,7 @@
     </section>
 
     <!-- SECTION 6: 24/7 Portal Support CTA -->
-    <section class="section section--compact section--concrete" aria-labelledby="portalHelpTitle">
+    <section class="section section--compact bg-precision-slate" aria-labelledby="portalHelpTitle">
       <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;" data-reveal>
         <div>
           <span class="eyebrow">06 // PORTAL ASSISTANCE</span>

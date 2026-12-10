@@ -323,26 +323,28 @@
     uniform vec3 uFogColor;
     uniform float uMetalness;
     uniform float uAlpha;
-    uniform float uIsGrid;
+    uniform float uIsFloor;
     uniform float uWireframe;
 
     void main() {
       vec3 N = normalize(vNormal);
       vec3 V = normalize(uCameraPos - vWorldPos);
 
-      if (uIsGrid > 0.5) {
+      if (uIsFloor > 0.5) {
         float dist = length(vWorldPos.xz);
-        float fade = exp(-dist * 0.14);
-        vec2 coord = vWorldPos.xz * 1.1;
-        vec2 grid = abs(fract(coord - 0.5) - 0.5) / 0.045;
-        float line = 1.0 - min(min(grid.x, grid.y), 1.0);
-        // Subtle major cross axis
-        float centerRing = smoothstep(0.08, 0.0, abs(dist - 2.65)) * 0.65;
-        vec3 gridCol = mix(uFogColor, vec3(0.95, 0.54, 0.05), clamp(line * 0.35 + centerRing, 0.0, 1.0));
-        // Soft ground contact shadow under origin machine footprint
-        float contactShadow = smoothstep(0.6, 2.9, dist);
-        gridCol *= mix(0.28, 1.0, contactShadow);
-        gl_FragColor = vec4(mix(uFogColor, gridCol, fade), fade * 0.92);
+        float fade = exp(-dist * 0.17);
+        // Brushed circular turntable calibration rings (ZERO square/checked grids)
+        float ringOuter = smoothstep(0.055, 0.0, abs(dist - 2.95)) * 0.58;
+        float ringInner = smoothstep(0.035, 0.0, abs(dist - 1.85)) * 0.32;
+        float turntableDisk = smoothstep(3.05, 2.85, dist) * 0.12;
+        // Soft elliptical directional studio floor sheen + contact shadow under machine
+        float radialBrush = 0.04 * sin(dist * 18.0);
+        float contactShadow = smoothstep(0.55, 2.45, dist);
+        vec3 basePlate = mix(uFogColor, uFogColor + vec3(0.06, 0.07, 0.09), turntableDisk + radialBrush);
+        vec3 amberRing = vec3(0.95, 0.54, 0.06);
+        vec3 floorCol = mix(basePlate, amberRing, clamp(ringOuter + ringInner, 0.0, 1.0));
+        floorCol *= mix(0.32, 1.0, contactShadow);
+        gl_FragColor = vec4(mix(uFogColor, floorCol, fade), fade * 0.94);
         return;
       }
 
@@ -439,7 +441,7 @@
         uFogColor: gl.getUniformLocation(this.prog, 'uFogColor'),
         uMetalness: gl.getUniformLocation(this.prog, 'uMetalness'),
         uAlpha: gl.getUniformLocation(this.prog, 'uAlpha'),
-        uIsGrid: gl.getUniformLocation(this.prog, 'uIsGrid'),
+        uIsFloor: gl.getUniformLocation(this.prog, 'uIsFloor'),
         uWireframe: gl.getUniformLocation(this.prog, 'uWireframe')
       };
 
@@ -494,7 +496,7 @@
         emissive = [0, 0, 0],
         metalness = 0.45,
         alpha = 1.0,
-        isGrid = false
+        isFloor = false
       } = opts;
 
       const mvp = Mat4.multiply(this.currentVP, modelMatrix);
@@ -515,8 +517,8 @@
       gl.uniform3fv(this.locs.uEmissive, emissive);
       gl.uniform1f(this.locs.uMetalness, metalness);
       gl.uniform1f(this.locs.uAlpha, alpha);
-      gl.uniform1f(this.locs.uIsGrid, isGrid ? 1.0 : 0.0);
-      gl.uniform1f(this.locs.uWireframe, (!isGrid && this.wireframe) ? 1.0 : 0.0);
+      gl.uniform1f(this.locs.uIsFloor, isFloor ? 1.0 : 0.0);
+      gl.uniform1f(this.locs.uWireframe, (!isFloor && this.wireframe) ? 1.0 : 0.0);
 
       gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
     }

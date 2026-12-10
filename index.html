@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EquipLease — Interactive 3D Industrial Equipment Rental &amp; Heavy Fleet Leasing</title>
-  <meta name="description" content="Explore real-time interactive 3D heavy construction machinery, excavators, mobile cranes, forklifts, and 5-axis CNC cells engineered for global industrial leasing.">
+  <meta name="description"
+    content="Explore real-time interactive 3D heavy construction machinery, excavators, mobile cranes, forklifts, and 5-axis CNC cells engineered for global industrial leasing.">
   <meta name="theme-color" content="#0D1016">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230D1016'/%3E%3Cpath d='M6 25h20M10 21l6-14 6 14M13 16h6' stroke='%23FF8A00' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -23,24 +28,26 @@
   <script defer src="js/ui.js"></script>
   <script defer src="js/pages.js"></script>
 </head>
+
 <body data-page="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header id="siteHeader" class="site-header"></header>
 
   <main id="main-content">
     <!-- SECTION 1: True Interactive WebGL 3D Excavator Hero -->
-    <section class="hero-3d" aria-label="EquipLease Interactive 3D Excavator Hero">
+    <section class="hero-3d bg-foundry-hero" aria-label="EquipLease Interactive 3D Excavator Hero">
       <div class="container hero-3d__grid">
         <div class="hero-3d__content" data-scroll-3d="hero-type">
           <span class="eyebrow">NATIVE WEBGL 3D // SERIES 2026</span>
           <h1>Industrial Power.<br><span class="text-amber">Engineered</span> In 3D.</h1>
           <p class="hero-3d__lead">
-            Drag to orbit our live articulated 3D hydraulic excavator, articulate its boom and bucket in real time, and deploy Tier-1 machinery across global sites.
+            Drag to orbit our live articulated 3D hydraulic excavator, articulate its boom and bucket in real time, and
+            deploy Tier-1 machinery across global sites.
           </p>
           <div class="hero-3d__actions">
             <a href="#showroom3dSection" class="btn btn--primary btn--lg" data-magnetic>Enter 3D Showroom</a>
-            <a href="catalog.html" class="btn btn--metal btn--lg" data-magnetic>Fleet Catalog</a>
-            <a href="quote.html" class="btn btn--ghost btn--lg">Configure Lease</a>
+            <a href="pages/catalog.html" class="btn btn--metal btn--lg" data-magnetic>Fleet Catalog</a>
+            <a href="pages/quote.html" class="btn btn--ghost btn--lg">Configure Lease</a>
           </div>
           <div class="hero-telemetry-strip">
             <div class="telemetry-stat">
@@ -67,7 +74,8 @@
             </div>
           </div>
 
-          <canvas id="heroExcavatorCanvas" class="webgl-canvas" aria-label="Interactive 3D WebGL hydraulic excavator"></canvas>
+          <canvas id="heroExcavatorCanvas" class="webgl-canvas"
+            aria-label="Interactive 3D WebGL hydraulic excavator"></canvas>
 
           <!-- Real-Time 3D-Projected Joint HUD Pins -->
           <div class="hud-pin-layer" aria-hidden="true">
@@ -93,20 +101,24 @@
     </section>
 
     <!-- SECTION 2: Angled Dimensional Equipment Division Showcase -->
-    <section class="section section--concrete section--angled" aria-labelledby="catShowcaseTitle">
+    <section class="section section--angled bg-depot-concrete" aria-labelledby="catShowcaseTitle">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">02 // FLEET DIVISIONS</span>
             <h2 id="catShowcaseTitle">Core Machinery Architectures</h2>
-            <p class="section-header__desc">Four specialized equipment verticals calibrated for civil megaprojects, deep ports, heavy fabrication, and industrial energy installations.</p>
+            <p class="section-header__desc">Four specialized equipment verticals calibrated for civil megaprojects, deep
+              ports, heavy fabrication, and industrial energy installations.</p>
           </div>
-          <a href="catalog.html" class="btn btn--metal">View All Categories →</a>
+          <a href="pages/catalog.html" class="btn btn--metal">View All Categories →</a>
         </div>
 
         <div class="bento-categories">
-          <a href="catalog.html?category=Excavators" class="cat-tile cat-tile--lg" data-tilt-card data-scroll-3d="depth-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg/1280px-Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg" alt="Crawler hydraulic excavator in urban civil site" loading="lazy">
+          <a href="pages/catalog.html?category=Excavators" class="cat-tile cat-tile--lg" data-tilt-card
+            data-scroll-3d="depth-card">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg/1280px-Caterpillar_328D_LCR_at_construction_site_in_Sunnyvale.jpg"
+              alt="Crawler hydraulic excavator in urban civil site" loading="lazy">
             <div class="cat-tile__content">
               <div>
                 <span class="spec-badge">DIV 01 // EARTHMOVING</span>
@@ -117,8 +129,11 @@
             </div>
           </a>
 
-          <a href="catalog.html?category=Cranes" class="cat-tile cat-tile--md" data-tilt-card data-scroll-3d="depth-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Liebherr_LTM_1500-8.1_%2853330205835%29.jpg/1280px-Liebherr_LTM_1500-8.1_%2853330205835%29.jpg" alt="Liebherr LTM 1500-8.1 all-terrain mobile crane" loading="lazy">
+          <a href="pages/catalog.html?category=Cranes" class="cat-tile cat-tile--md" data-tilt-card
+            data-scroll-3d="depth-card">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Liebherr_LTM_1500-8.1_%2853330205835%29.jpg/1280px-Liebherr_LTM_1500-8.1_%2853330205835%29.jpg"
+              alt="Liebherr LTM 1500-8.1 all-terrain mobile crane" loading="lazy">
             <div class="cat-tile__content">
               <div>
                 <span class="spec-badge">DIV 02 // HEAVY LIFT</span>
@@ -129,8 +144,10 @@
             </div>
           </a>
 
-          <a href="catalog.html?category=Forklifts" class="cat-tile cat-tile--half" data-tilt-card data-scroll-3d="depth-card">
-            <img src="https://live.staticflickr.com/7293/8743115515_838e2c7751_b.jpg" alt="Heavy port forklift handling shipping container" loading="lazy">
+          <a href="pages/catalog.html?category=Forklifts" class="cat-tile cat-tile--half" data-tilt-card
+            data-scroll-3d="depth-card">
+            <img src="https://live.staticflickr.com/7293/8743115515_838e2c7751_b.jpg"
+              alt="Heavy port forklift handling shipping container" loading="lazy">
             <div class="cat-tile__content">
               <div>
                 <span class="spec-badge">DIV 03 // LOGISTICS</span>
@@ -141,8 +158,11 @@
             </div>
           </a>
 
-          <a href="catalog.html?category=Manufacturing" class="cat-tile cat-tile--half" data-tilt-card data-scroll-3d="depth-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg/1280px-BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg" alt="Automated industrial robotics and manufacturing cell" loading="lazy">
+          <a href="pages/catalog.html?category=Manufacturing" class="cat-tile cat-tile--half" data-tilt-card
+            data-scroll-3d="depth-card">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg/1280px-BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg"
+              alt="Automated industrial robotics and manufacturing cell" loading="lazy">
             <div class="cat-tile__content">
               <div>
                 <span class="spec-badge">DIV 04 // INDUSTRIAL</span>
@@ -157,13 +177,14 @@
     </section>
 
     <!-- SECTION 3: Interactive WebGL 3D Equipment Showroom -->
-    <section id="showroom3dSection" class="section" aria-labelledby="featuredFleetTitle">
+    <section id="showroom3dSection" class="section bg-molten-stage" aria-labelledby="featuredFleetTitle">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">03 // INTERACTIVE 3D SHOWROOM</span>
             <h2 id="featuredFleetTitle">Rotate, Articulate &amp; Inspect Live 3D Fleet</h2>
-            <p class="section-header__desc">Switch between four procedurally engineered 3D machinery assemblies. Drag to inspect 360°, scroll to zoom, and scrub hydraulic actuation.</p>
+            <p class="section-header__desc">Switch between four procedurally engineered 3D machinery assemblies. Drag to
+              inspect 360°, scroll to zoom, and scrub hydraulic actuation.</p>
           </div>
         </div>
 
@@ -173,11 +194,13 @@
               <span id="showroomSku" class="spec-badge">EQL-EX-330 // EARTHMOVING</span>
               <span class="spec-badge">SCROLL WHEEL TO ZOOM</span>
             </div>
-            <canvas id="showroomWebglCanvas" class="webgl-canvas" aria-label="Interactive 3D equipment showroom viewport"></canvas>
+            <canvas id="showroomWebglCanvas" class="webgl-canvas"
+              aria-label="Interactive 3D equipment showroom viewport"></canvas>
             <div class="webgl-hud-bar">
               <label style="display:flex;align-items:center;gap:0.55rem;font-size:0.7rem;" class="mono">
                 <span>ACTUATE</span>
-                <input id="showroomArticulation" type="range" min="0.1" max="1.2" step="0.05" value="0.62" class="hud-slider">
+                <input id="showroomArticulation" type="range" min="0.1" max="1.2" step="0.05" value="0.62"
+                  class="hud-slider">
               </label>
               <div style="display:flex;gap:0.45rem;">
                 <button type="button" id="showroomXrayBtn" class="hud-chip-btn">X-Ray Mode</button>
@@ -207,11 +230,14 @@
             <div class="panel" style="margin-top:0.4rem;">
               <div class="panel__body" style="display:grid;gap:0.65rem;">
                 <h3 id="showroomTitle" style="font-size:1.18rem;">CAT 330 Hydraulic Crawler</h3>
-                <p id="showroomDesc" style="font-size:0.86rem;">30.5-tonne articulated digger with twin 350-bar boom rams.</p>
+                <p id="showroomDesc" style="font-size:0.86rem;">30.5-tonne articulated digger with twin 350-bar boom
+                  rams.</p>
                 <strong id="showroomPrice" class="mono text-amber" style="font-size:1.25rem;">$1,180 / DAY</strong>
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <a id="showroomDetailLink" href="equipment-details.html?id=eq-cat330" class="btn btn--metal btn--sm">Full Telemetry</a>
-                  <a id="showroomQuoteLink" href="quote.html?equipment=eq-cat330" class="btn btn--primary btn--sm">Lease Unit</a>
+                  <a id="showroomDetailLink" href="pages/equipment-details.html?id=eq-cat330"
+                    class="btn btn--metal btn--sm">Full Telemetry</a>
+                  <a id="showroomQuoteLink" href="pages/quote.html?equipment=eq-cat330" class="btn btn--primary btn--sm">Lease
+                    Unit</a>
                 </div>
               </div>
             </div>
@@ -221,23 +247,27 @@
     </section>
 
     <!-- SECTION 4: Stepped Isometric Rental Process Storytelling -->
-    <section class="section section--dark-slab section--angled" aria-labelledby="rentalProcessTitle">
+    <section class="section section--angled bg-copper-conduit" aria-labelledby="rentalProcessTitle">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">04 // DEPLOYMENT PROTOCOL</span>
             <h2 id="rentalProcessTitle">From 3D Spec to Site Commission in 4 Steps</h2>
           </div>
-          <a href="quote.html" class="btn btn--primary">Start Mobilization →</a>
+          <a href="pages/quote.html" class="btn btn--primary">Start Mobilization →</a>
         </div>
 
         <div class="grid grid-2" style="align-items:center;margin-bottom:2.2rem;">
           <div class="infra-frame" data-scroll-3d="depth-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/20230107_Construction_Site_Nuremberg.jpg/1280px-20230107_Construction_Site_Nuremberg.jpg" alt="Multi-crane construction engineering deployment" loading="lazy">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/20230107_Construction_Site_Nuremberg.jpg/1280px-20230107_Construction_Site_Nuremberg.jpg"
+              alt="Multi-crane construction engineering deployment" loading="lazy">
           </div>
           <div style="display:grid;gap:1rem;" data-reveal>
             <h3>Zero-Friction Industrial Mobilization</h3>
-            <p>Every EquipLease machine exits our mega-depot following a 120-point hydraulic, structural, and CAN-bus telemetry certification. Optional NCCCO / OSHA certified operators mobilize alongside lowboy transport.</p>
+            <p>Every EquipLease machine exits our mega-depot following a 120-point hydraulic, structural, and CAN-bus
+              telemetry certification. Optional NCCCO / OSHA certified operators mobilize alongside lowboy transport.
+            </p>
             <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
               <span class="spec-badge">120-POINT QA PASS</span>
               <span class="spec-badge">LOWBOY FREIGHT SYNC</span>
@@ -265,21 +295,22 @@
           <article class="process-step" data-scroll-3d="depth-card">
             <span class="process-step__num">04</span>
             <h3>24/7 Active Shield</h3>
-            <p>Live satellite diagnostics monitor engine hours while mobile field rigs stand ready for 4-hour swap-out.</p>
+            <p>Live satellite diagnostics monitor engine hours while mobile field rigs stand ready for 4-hour swap-out.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- SECTION 5: Industrial Capabilities and Trust Statistics -->
-    <section class="section" aria-labelledby="capStatsTitle">
+    <section class="section bg-precision-slate" aria-labelledby="capStatsTitle">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__titles">
             <span class="eyebrow">05 // OPERATIONAL SCALE</span>
             <h2 id="capStatsTitle">Verified Global Readiness &amp; Output</h2>
           </div>
-          <a href="about.html" class="btn btn--metal">Engineering Infrastructure →</a>
+          <a href="pages/about.html" class="btn btn--metal">Engineering Infrastructure →</a>
         </div>
 
         <div class="grid grid-2" style="align-items:center;">
@@ -289,13 +320,16 @@
                 <span class="mono text-amber" style="font-size:0.76rem;">LIVE FLEET READINESS INDEX (%)</span>
                 <span class="status-pill status-pill--available">Q4 2026 TELEMETRY</span>
               </div>
-              <canvas id="homeCapabilityChart" class="chart-box" aria-label="Fleet readiness bar chart across equipment divisions"></canvas>
+              <canvas id="homeCapabilityChart" class="chart-box"
+                aria-label="Fleet readiness bar chart across equipment divisions"></canvas>
             </div>
           </div>
 
           <div style="display:grid;gap:1.25rem;" data-reveal>
             <div class="infra-frame">
-              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hong_Kong_University_station_construction_site_201211.JPG/1280px-Hong_Kong_University_station_construction_site_201211.JPG" alt="Large scale civil infrastructure construction site" loading="lazy">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hong_Kong_University_station_construction_site_201211.JPG/1280px-Hong_Kong_University_station_construction_site_201211.JPG"
+                alt="Large scale civil infrastructure construction site" loading="lazy">
             </div>
             <div class="grid grid-2">
               <div class="kpi-card">
@@ -313,17 +347,18 @@
     </section>
 
     <!-- SECTION 6: High-Impact Rental Enquiry CTA -->
-    <section class="section section--compact" aria-labelledby="homeCtaTitle">
+    <section class="section section--compact bg-abyss-clean" aria-labelledby="homeCtaTitle">
       <div class="container">
         <div class="cta-monolith" data-scroll-3d="depth-card">
           <div style="display:grid;gap:0.85rem;">
             <span class="eyebrow">06 // PRIORITY FLEET DISPATCH</span>
             <h2 id="homeCtaTitle">Ready to Mobilize Heavy Iron to Your Site?</h2>
-            <p style="max-width:56ch;">Lock unit availability, schedule heavy-haul logistics, and receive a full technical mobilization brief within 2 hours.</p>
+            <p style="max-width:56ch;">Lock unit availability, schedule heavy-haul logistics, and receive a full
+              technical mobilization brief within 2 hours.</p>
           </div>
           <div style="display:flex;gap:0.85rem;flex-wrap:wrap;">
-            <a href="quote.html" class="btn btn--primary btn--lg" data-magnetic>Request Custom Quote</a>
-            <a href="contact.html" class="btn btn--metal btn--lg">Talk to Engineering</a>
+            <a href="pages/quote.html" class="btn btn--primary btn--lg" data-magnetic>Request Custom Quote</a>
+            <a href="pages/contact.html" class="btn btn--metal btn--lg">Talk to Engineering</a>
           </div>
         </div>
       </div>
@@ -332,4 +367,5 @@
 
   <footer id="siteFooter" class="site-footer"></footer>
 </body>
+
 </html>

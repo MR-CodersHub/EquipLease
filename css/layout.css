@@ -17,13 +17,99 @@
 }
 
 .section--dark-slab {
-  background: linear-gradient(180deg, var(--bg-void) 0%, var(--bg-concrete) 100%);
+  background:
+    radial-gradient(ellipse 75% 60% at 18% 12%, var(--atmo-copper), transparent 62%),
+    linear-gradient(180deg, var(--atmo-slab-a) 0%, var(--atmo-slab-b) 100%);
   border-block: 1px solid var(--border-metal);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .section--concrete {
-  background: var(--bg-concrete);
+  background:
+    radial-gradient(ellipse 80% 55% at 85% 0%, var(--atmo-cool), transparent 65%),
+    linear-gradient(180deg, var(--atmo-slab-b) 0%, var(--atmo-slab-c) 100%);
   border-block: 1px solid var(--border-metal);
+}
+
+/* Bespoke Context-Art-Directed Background Atmospheres */
+.bg-foundry-hero {
+  background:
+    radial-gradient(circle at 72% 46%, var(--atmo-warm), transparent 52%),
+    radial-gradient(circle at 18% 78%, var(--atmo-copper), transparent 48%),
+    linear-gradient(135deg, var(--atmo-slab-a) 0%, var(--bg-obsidian) 58%, var(--atmo-slab-b) 100%);
+}
+
+.bg-depot-concrete {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%),
+    linear-gradient(180deg, var(--atmo-slab-b) 0%, var(--atmo-slab-c) 50%, var(--atmo-slab-b) 100%);
+  border-block: 1px solid var(--border-metal);
+}
+
+.bg-molten-stage {
+  background:
+    radial-gradient(ellipse 64% 58% at 45% 55%, var(--atmo-warm), transparent 62%),
+    radial-gradient(circle at 88% 18%, var(--atmo-cool), transparent 48%),
+    linear-gradient(165deg, var(--atmo-slab-a) 0%, var(--bg-obsidian) 100%);
+}
+
+.bg-copper-conduit {
+  background:
+    radial-gradient(ellipse 75% 55% at 12% 35%, var(--atmo-copper), transparent 58%),
+    linear-gradient(140deg, var(--atmo-slab-a) 0%, var(--atmo-slab-b) 65%, var(--atmo-slab-a) 100%);
+  border-block: 1px solid var(--border-metal);
+}
+
+.bg-precision-slate {
+  background:
+    radial-gradient(ellipse 70% 50% at 82% 20%, var(--atmo-cool), transparent 60%),
+    linear-gradient(180deg, var(--bg-obsidian) 0%, var(--atmo-slab-b) 100%);
+}
+
+.bg-titanium-sweep {
+  background:
+    linear-gradient(118deg, var(--atmo-slab-a) 0%, var(--atmo-slab-b) 42%, var(--atmo-slab-c) 68%, var(--atmo-slab-a) 100%);
+  border-block: 1px solid var(--border-metal);
+}
+
+.bg-steel-vault {
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(199, 208, 220, 0.07), transparent 65%),
+    linear-gradient(180deg, var(--atmo-slab-c) 0%, var(--atmo-slab-a) 100%);
+  border-block: 1px solid var(--border-metal);
+}
+
+.bg-forge-ember {
+  background:
+    radial-gradient(ellipse 68% 54% at 62% 85%, var(--atmo-warm), transparent 58%),
+    radial-gradient(circle at 18% 22%, var(--atmo-copper), transparent 50%),
+    linear-gradient(180deg, var(--atmo-slab-a) 0%, var(--atmo-slab-b) 100%);
+  border-block: 1px solid var(--border-metal);
+}
+
+.bg-telemetry-abyss {
+  background:
+    radial-gradient(ellipse 70% 60% at 75% 42%, var(--atmo-cool), transparent 58%),
+    radial-gradient(circle at 15% 25%, var(--atmo-warm), transparent 44%),
+    linear-gradient(160deg, var(--atmo-slab-a) 0%, var(--bg-obsidian) 100%);
+}
+
+.bg-abyss-clean {
+  background: linear-gradient(180deg, var(--bg-obsidian) 0%, var(--atmo-slab-a) 100%);
+}
+
+.bg-fault-chamber {
+  background:
+    radial-gradient(circle at 68% 48%, rgba(239, 68, 68, 0.14), transparent 52%),
+    radial-gradient(circle at 22% 30%, var(--atmo-warm), transparent 48%),
+    linear-gradient(155deg, var(--atmo-slab-a) 0%, var(--bg-obsidian) 100%);
+}
+
+.bg-calibration-bay {
+  background:
+    radial-gradient(circle at 72% 52%, var(--atmo-copper), transparent 56%),
+    radial-gradient(circle at 20% 75%, var(--atmo-cool), transparent 50%),
+    linear-gradient(145deg, var(--atmo-slab-a) 0%, var(--atmo-slab-b) 100%);
 }
 
 .section--angled {

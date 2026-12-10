@@ -11,17 +11,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('equiplease_theme_v1') || 'dark');</script>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <script defer src="js/store.js"></script>
-  <script defer src="js/webgl3d.js"></script>
-  <script defer src="js/models3d.js"></script>
-  <script defer src="js/motion3d.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/pages.js"></script>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script defer src="../js/store.js"></script>
+  <script defer src="../js/webgl3d.js"></script>
+  <script defer src="../js/models3d.js"></script>
+  <script defer src="../js/motion3d.js"></script>
+  <script defer src="../js/ui.js"></script>
+  <script defer src="../js/pages.js"></script>
 </head>
 <body data-page="404">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -29,7 +29,7 @@
 
   <main id="main-content">
     <!-- SECTION 1: Creative Industrial-Themed 3D Error Experience -->
-    <section class="section" aria-labelledby="err404Title">
+    <section class="section bg-fault-chamber" aria-labelledby="err404Title">
       <div class="container error-stage">
         <div style="display:grid;gap:1.1rem;" data-reveal>
           <span class="eyebrow">01 // TELEMETRY FAULT // CODE 404</span>
@@ -37,7 +37,7 @@
           <h1 id="err404Title">Sector Coordinate Not Found</h1>
           <p>The fleet link or machine endpoint you requested has been decommissioned, relocated across depots, or typed incorrectly.</p>
         </div>
-        <div class="webgl-stage webgl-stage--compact" data-reveal>
+        <div class="webgl-stage webgl-stage--compact webgl-stage--fault" data-reveal>
           <div class="webgl-hud-top"><span class="spec-badge">HOLOGRAPHIC X-RAY FAULT VIEW // DRAG TO ORBIT</span></div>
           <canvas class="webgl-canvas" data-webgl-scene="excavator" data-webgl-xray="true" data-webgl-zoom="6.2" aria-label="Holographic 3D X-Ray wireframe excavator"></canvas>
         </div>
@@ -45,7 +45,7 @@
     </section>
 
     <!-- SECTION 2: Animated Machinery-Inspired Diagnostic Readout -->
-    <section class="section section--compact section--concrete" aria-labelledby="diagLogTitle">
+    <section class="section section--compact bg-steel-vault" aria-labelledby="diagLogTitle">
       <div class="container">
         <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:0.65rem;">
           <h2 id="diagLogTitle" style="font-size:1.15rem;" class="mono text-amber">02 // LIVE TELEMETRY DIAGNOSTIC LOG</h2>
@@ -57,7 +57,7 @@
     </section>
 
     <!-- SECTION 3: Clear Error Messaging & Quick Catalog Search -->
-    <section class="section section--compact" aria-labelledby="errSearchTitle">
+    <section class="section section--compact bg-abyss-clean" aria-labelledby="errSearchTitle">
       <div class="container">
         <div class="panel" data-reveal><div class="panel__body" style="display:grid;gap:1rem;">
           <span class="eyebrow">03 // RAPID ASSET LOCATOR</span>
@@ -72,7 +72,7 @@
     </section>
 
     <!-- SECTION 4: Return-Home Interaction -->
-    <section class="section section--compact section--dark-slab" aria-labelledby="returnHomeTitle">
+    <section class="section section--compact bg-forge-ember" aria-labelledby="returnHomeTitle">
       <div class="container">
         <div class="cta-monolith" data-reveal>
           <div style="display:grid;gap:0.6rem;">
@@ -80,13 +80,13 @@
             <h2 id="returnHomeTitle">Return to EquipLease Main Stage</h2>
             <p>Resume browsing our 3D industrial showcase and telemetry-ready fleet.</p>
           </div>
-          <a href="index.html" class="btn btn--primary btn--lg" data-magnetic>← Return Home</a>
+          <a href="../index.html" class="btn btn--primary btn--lg" data-magnetic>← Return Home</a>
         </div>
       </div>
     </section>
 
     <!-- SECTION 5: Equipment Catalog Shortcut -->
-    <section class="section section--compact" aria-labelledby="catShortcutTitle">
+    <section class="section section--compact bg-precision-slate" aria-labelledby="catShortcutTitle">
       <div class="container">
         <div class="section-header" style="margin-bottom:1.25rem;">
           <div class="section-header__titles">
@@ -104,7 +104,7 @@
     </section>
 
     <!-- SECTION 6: Contact Support CTA -->
-    <section class="section section--compact section--concrete" aria-labelledby="errSupportTitle">
+    <section class="section section--compact bg-depot-concrete" aria-labelledby="errSupportTitle">
       <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;" data-reveal>
         <div>
           <span class="eyebrow">06 // DISPATCH DESK</span>

@@ -25,22 +25,32 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-obsidian);
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+    radial-gradient(ellipse 85% 48% at 50% -8%, var(--atmo-cool), transparent 70%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-obsidian) 42%, var(--bg-void) 100%);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--t-med) var(--ease-precision), color var(--t-med) var(--ease-precision);
 }
 
-/* Page Entrance Curtain */
+/* Layered Volumetric Studio Lighting & Matte Metallic Micro-Grain */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 80% 10%, var(--amber-soft), transparent 46%),
-              radial-gradient(circle at 12% 88%, var(--copper-soft), transparent 42%);
+  background:
+    radial-gradient(circle at 82% 14%, var(--atmo-warm), transparent 46%),
+    radial-gradient(circle at 14% 84%, var(--atmo-copper), transparent 44%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 0;
 }
