@@ -278,56 +278,108 @@
       }
       if (!mount) return;
       mount.innerHTML = `
-        <div class="container">
-          <div class="footer-grid">
-            <div>
-              ${this.renderBrandMarkup('elBrandFoot', 'INDUSTRIAL FLEET INFRASTRUCTURE', 'margin-bottom:1rem;')}
-              <p style="font-size:0.9rem;max-width:34ch;margin-bottom:1.1rem;">
-                Precision-engineered heavy machinery leasing, telematics fleet management, and 24/7 field support across global construction & manufacturing corridors.
-              </p>
-              <a href="${pageUrl('system-maintenance.html')}" class="status-pill status-pill--available" style="font-size:0.68rem;">
-                FLEET TELEMETRY ONLINE // STATUS CONSOLE
-              </a>
+        <div class="footer-inner">
+          <div class="container">
+            <div class="footer-main">
+              <div class="footer-brand">
+                ${this.renderBrandMarkup('elBrandFoot', 'INDUSTRIAL FLEET INFRASTRUCTURE')}
+                <p class="footer-brand__statement">HEAVY IRON.<br><span>ZERO DOWNTIME.</span></p>
+                <p class="footer-brand__desc">
+                  Precision-engineered heavy machinery leasing, telematics fleet management, and 24/7 field support across global construction and manufacturing corridors.
+                </p>
+
+                <div class="footer-contact">
+                  <a href="tel:+18005550194" class="footer-contact__item">
+                    <span class="footer-contact__label">24/7 Dispatch</span>
+                    <span class="footer-contact__value">+1 (800) 555-0194</span>
+                  </a>
+                  <a href="mailto:dispatch@equiplease.io" class="footer-contact__item">
+                    <span class="footer-contact__label">Deployment Desk</span>
+                    <span class="footer-contact__value">dispatch@equiplease.io</span>
+                  </a>
+                </div>
+
+                <div class="footer-brand__status">
+                  <span class="status-pill status-pill--available">Fleet Telemetry Online</span>
+                  <a href="${pageUrl('system-maintenance.html')}" class="footer-status-link">Status Console →</a>
+                </div>
+              </div>
+
+              <nav class="footer-nav" aria-label="Footer navigation">
+                <div class="footer-col">
+                  <div class="footer-col__title"><span>01</span> Fleet &amp; Leasing</div>
+                  <ul class="footer-links">
+                    <li><a href="${pageUrl('catalog.html')}">Equipment Catalog</a></li>
+                    <li><a href="${pageUrl('equipment-details.html')}?id=eq-cat330">Flagship Spec Sheet</a></li>
+                    <li><a href="${pageUrl('plans.html')}">Rental &amp; Leasing Plans</a></li>
+                    <li><a href="${pageUrl('quote.html')}">Request a Quote</a></li>
+                  </ul>
+                </div>
+
+                <div class="footer-col">
+                  <div class="footer-col__title"><span>02</span> Operations</div>
+                  <ul class="footer-links">
+                    <li><a href="${pageUrl('about.html')}">About EquipLease</a></li>
+                    <li><a href="${pageUrl('maintenance.html')}">Maintenance &amp; Support</a></li>
+                    <li><a href="${pageUrl('contact.html')}">Contact &amp; Mega-Depots</a></li>
+                    <li><a href="${pageUrl('system-maintenance.html')}">System Maintenance</a></li>
+                  </ul>
+                </div>
+
+                <div class="footer-col">
+                  <div class="footer-col__title"><span>03</span> Client Access</div>
+                  <ul class="footer-links">
+                    <li><a href="${pageUrl('login.html')}">Operator Login</a></li>
+                    <li><a href="${pageUrl('signup.html')}">Register Enterprise Account</a></li>
+                    <li><a href="${pageUrl('user-dashboard.html')}">Customer Dashboard</a></li>
+                    <li><a href="${pageUrl('admin-dashboard.html')}">Admin Operations Center</a></li>
+                  </ul>
+                </div>
+              </nav>
             </div>
 
-            <div>
-              <div class="footer-col__title">Fleet & Leasing</div>
-              <ul class="footer-links">
-                <li><a href="${pageUrl('catalog.html')}">Equipment Catalog</a></li>
-                <li><a href="${pageUrl('equipment-details.html')}?id=eq-cat330">Featured Flagship Spec</a></li>
-                <li><a href="${pageUrl('plans.html')}">Rental & Leasing Plans</a></li>
-                <li><a href="${pageUrl('quote.html')}">Request a Quote</a></li>
-              </ul>
+            <div class="footer-bulletin">
+              <div class="footer-bulletin__copy">
+                <span class="eyebrow">Dispatch Bulletin</span>
+                <p>Monthly fleet availability, rate movements, and depot expansions — transmitted directly from the operations desk.</p>
+              </div>
+              <form class="footer-subscribe" data-footer-bulletin novalidate>
+                <label class="sr-only" for="footerBulletinEmail">Email address for dispatch bulletin</label>
+                <input id="footerBulletinEmail" name="email" type="email" autocomplete="email" placeholder="operator@company.com" required>
+                <button type="submit" class="btn btn--primary btn--sm">Subscribe <span aria-hidden="true">→</span></button>
+              </form>
             </div>
 
-            <div>
-              <div class="footer-col__title">Operations</div>
-              <ul class="footer-links">
-                <li><a href="${pageUrl('about.html')}">About EquipLease</a></li>
-                <li><a href="${pageUrl('maintenance.html')}">Maintenance & Support</a></li>
-                <li><a href="${pageUrl('contact.html')}">Contact & Mega-Depots</a></li>
-                <li><a href="${pageUrl('system-maintenance.html')}">System Maintenance Notice</a></li>
-                <li><a href="${pageUrl('404.html')}">Diagnostic 404 Route</a></li>
-              </ul>
+            <div class="footer-bottom">
+              <div class="footer-bottom__legal">
+                <span>© 2026 EquipLease Industrial Technologies</span>
+                <span aria-hidden="true">//</span>
+                <span>All Rights Reserved</span>
+              </div>
+              <div class="footer-bottom__meta">
+                <span class="footer-health"><span class="footer-health__dot" aria-hidden="true"></span> All Systems Nominal</span>
+                <span>ISO 9001:2015</span>
+                <a href="${pageUrl('maintenance.html')}">Support</a>
+              </div>
             </div>
-
-            <div>
-              <div class="footer-col__title">Client & Admin Portals</div>
-              <ul class="footer-links">
-                <li><a href="${pageUrl('login.html')}">Operator Login</a></li>
-                <li><a href="${pageUrl('signup.html')}">Register Enterprise Account</a></li>
-                <li><a href="${pageUrl('user-dashboard.html')}">Customer Dashboard</a></li>
-                <li><a href="${pageUrl('admin-dashboard.html')}">Admin Operations Center</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="footer-bottom">
-            <span>© 2026 EQUIPLEASE INDUSTRIAL TECHNOLOGIES. ALL RIGHTS RESERVED.</span>
-            <span>ISO 9001:2015 // TELEMATICS VERIFIED FRONTEND DEMO</span>
           </div>
         </div>
+        <div class="footer-watermark" aria-hidden="true">EQUIPLEASE</div>
       `;
+
+      const bulletin = mount.querySelector('[data-footer-bulletin]');
+      bulletin?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const input = bulletin.querySelector('input[type="email"]');
+        const email = input?.value.trim() || '';
+        if (!input || !email || !input.checkValidity()) {
+          this.toast('Enter a valid operator email for the dispatch bulletin.');
+          input?.focus();
+          return;
+        }
+        this.toast(`Dispatch bulletin linked to ${email}.`);
+        bulletin.reset();
+      });
     },
 
     initStickyHeaderState() {
