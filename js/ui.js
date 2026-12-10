@@ -37,8 +37,7 @@
     'login',
     'signup',
     '404',
-    'maintenance',
-    'system-maintenance'
+    'maintenance'
   ]);
 
   const UI = {
