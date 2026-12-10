@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
@@ -30,7 +31,33 @@
   <header id="siteHeader" class="site-header"></header>
 
   <main id="main-content">
-    <div id="userDashboardRoot">
+    <div class="dash-layout">
+      <aside class="dash-sidebar" aria-label="Customer portal navigation">
+        <div class="dash-sidebar__inner">
+          <div class="dash-sidebar__brand">
+            <span class="dash-sidebar__mark">CP</span>
+            <span class="dash-sidebar__brand-meta">
+              <strong>MY PORTAL</strong>
+              <span class="mono">CLIENT ACCESS</span>
+            </span>
+          </div>
+          <nav class="dash-sidebar__nav" aria-label="Portal sections">
+            <a href="#dashUserName" class="dash-nav-link is-active"><span class="dash-nav-link__idx">01</span> Overview</a>
+            <a href="#userEnqTitle" class="dash-nav-link"><span class="dash-nav-link__idx">02</span> Enquiries</a>
+            <a href="#userAgrTitle" class="dash-nav-link"><span class="dash-nav-link__idx">03</span> Active Rentals</a>
+            <a href="#userHistTitle" class="dash-nav-link"><span class="dash-nav-link__idx">04</span> History</a>
+            <a href="#userInvTitle" class="dash-nav-link"><span class="dash-nav-link__idx">05</span> Invoices</a>
+            <a href="#userPrefTitle" class="dash-nav-link"><span class="dash-nav-link__idx">06</span> Settings</a>
+          </nav>
+          <div class="dash-sidebar__foot">
+            <a href="quote.html"><span>New Quote</span><span>&rarr;</span></a>
+            <a href="catalog.html"><span>Fleet Catalog</span><span>&rarr;</span></a>
+            <a href="contact.html"><span>Support Desk</span><span>&rarr;</span></a>
+          </div>
+        </div>
+      </aside>
+      <div class="dash-content">
+        <div id="userDashboardRoot">
       <!-- SECTION 1: Personalized Customer Overview -->
       <section class="section section--compact section-photo" aria-labelledby="dashUserName">
         <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
@@ -171,6 +198,8 @@
           </form>
         </div>
       </section>
+        </div>
+      </div>
     </div>
   </main>
 

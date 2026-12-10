@@ -42,6 +42,7 @@
       this.initAccordions();
       this.initTabs();
       this.initStickyHeaderState();
+      this.initDashboardSidebar();
     },
 
     initPageTransitions() {
@@ -264,6 +265,43 @@
       const update = () => header.classList.toggle('is-scrolled', window.scrollY > 18);
       update();
       window.addEventListener('scroll', update, { passive: true });
+    },
+
+    initDashboardSidebar() {
+      const sidebar = document.querySelector('.dash-sidebar');
+      if (!sidebar) return;
+
+      const links = [...sidebar.querySelectorAll('.dash-nav-link[href^="#"]')];
+      const pairs = links
+        .map((link) => {
+          const target = document.getElementById(link.getAttribute('href').slice(1));
+          return target ? { link, target } : null;
+        })
+        .filter(Boolean);
+      if (!pairs.length) return;
+
+      const header = document.querySelector('.site-header');
+      const setActive = (active) => {
+        links.forEach((link) => {
+          const on = link === active;
+          link.classList.toggle('is-active', on);
+          if (on) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      const update = () => {
+        const threshold = (header?.offsetHeight || 76) + 24;
+        let active = pairs[0].link;
+        pairs.forEach(({ link, target }) => {
+          if (target.getBoundingClientRect().top <= threshold) active = link;
+        });
+        setActive(active);
+      };
+
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     },
 
     initBackToTop() {

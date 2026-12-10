@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/pages.css">
   <link rel="stylesheet" href="../css/editorial-bg.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
   <script defer src="../js/store.js"></script>
   <script defer src="../js/webgl3d.js"></script>
   <script defer src="../js/models3d.js"></script>
@@ -30,7 +31,34 @@
   <header id="siteHeader" class="site-header"></header>
 
   <main id="main-content">
-    <div id="adminDashboardRoot">
+    <div class="dash-layout">
+      <aside class="dash-sidebar" aria-label="Admin dashboard navigation">
+        <div class="dash-sidebar__inner">
+          <div class="dash-sidebar__brand">
+            <span class="dash-sidebar__mark">EQ</span>
+            <span class="dash-sidebar__brand-meta">
+              <strong>ADMIN OPS</strong>
+              <span class="mono">FLEET COMMAND</span>
+            </span>
+          </div>
+          <nav class="dash-sidebar__nav" aria-label="Dashboard sections">
+            <a href="#adminOpsTitle" class="dash-nav-link is-active"><span class="dash-nav-link__idx">01</span> Overview</a>
+            <a href="#adminCrudTitle" class="dash-nav-link"><span class="dash-nav-link__idx">02</span> Inventory</a>
+            <a href="#adminStatusTitle" class="dash-nav-link"><span class="dash-nav-link__idx">03</span> Availability</a>
+            <a href="#adminEnqTitle" class="dash-nav-link"><span class="dash-nav-link__idx">04</span> Enquiries</a>
+            <a href="#adminAgrTitle" class="dash-nav-link"><span class="dash-nav-link__idx">05</span> Agreements</a>
+            <a href="#adminPayTitle" class="dash-nav-link"><span class="dash-nav-link__idx">06</span> Payments</a>
+            <a href="#adminCustTitle" class="dash-nav-link"><span class="dash-nav-link__idx">07</span> Customers</a>
+          </nav>
+          <div class="dash-sidebar__foot">
+            <a href="catalog.html"><span>Fleet Catalog</span><span>&rarr;</span></a>
+            <a href="user-dashboard.html"><span>Customer Portal</span><span>&rarr;</span></a>
+            <a href="../index.html"><span>Public Site</span><span>&rarr;</span></a>
+          </div>
+        </div>
+      </aside>
+      <div class="dash-content">
+        <div id="adminDashboardRoot">
       <!-- SECTION 1: Industrial Operations Analytics Overview -->
       <section class="section section--compact section-photo" aria-labelledby="adminOpsTitle">
         <div class="photo-backdrop photo-backdrop--split-right photo-backdrop--crisp" aria-hidden="true">
@@ -199,6 +227,8 @@
           </div></div>
         </div>
       </section>
+        </div>
+      </div>
     </div>
 
     <!-- Admin CRUD Modal -->
