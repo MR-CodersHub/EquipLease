@@ -31,7 +31,48 @@
     { href: 'contact.html', label: 'Contact' }
   ];
 
+  // Standalone portal, auth, error, and maintenance pages omit the full navbar & footer.
+  const MINIMAL_CHROME_PAGES = new Set([
+    'user-dashboard',
+    'admin-dashboard',
+    'login',
+    'signup',
+    '404',
+    'maintenance',
+    'system-maintenance'
+  ]);
+
   const UI = {
+    isMinimalChrome() {
+      const page = document.body?.dataset?.page || '';
+      const header = document.getElementById('siteHeader');
+      return MINIMAL_CHROME_PAGES.has(page) || header?.dataset?.chrome === 'minimal';
+    },
+
+    renderBrandMarkup() {
+      return `
+        <a href="${pageUrl('index.html')}" class="brand" aria-label="EquipLease Home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M4 20h16M7 16l5-10 5 10M9.5 12h5"/>
+            </svg>
+          </span>
+          <span class="brand__meta">
+            <span>EQUIPLEASE</span>
+            <span class="brand__sub">HEAVY FLEET SYSTEMS</span>
+          </span>
+        </a>
+      `;
+    },
+
+    bindThemeToggle() {
+      this.applyTheme(getStore().getTheme());
+      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+        const next = getStore().getTheme() === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next);
+        this.toast(`Switched to ${next === 'dark' ? 'Obsidian Graphite' : 'Concrete Titanium'} theme.`);
+      });
+    },
     init() {
       this.applyTheme(getStore().getTheme());
       this.renderHeader();
@@ -91,6 +132,23 @@
       const mount = document.getElementById('siteHeader');
       if (!mount) return;
 
+      const minimal = this.isMinimalChrome();
+      mount.classList.toggle('site-header--minimal', minimal);
+
+      if (minimal) {
+        mount.innerHTML = `
+          <div class="container nav-inner">
+            ${this.renderBrandMarkup()}
+            <div class="nav-actions">
+              <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle color theme"></button>
+            </div>
+          </div>
+        `;
+        document.getElementById('mobileNavDrawer')?.remove();
+        this.bindThemeToggle();
+        return;
+      }
+
       const activeFile = this.currentPageFile();
       const session = getStore().getSession();
       const sys = getStore().getSystemSettings();
@@ -104,17 +162,7 @@
 
       mount.innerHTML = `
         <div class="container nav-inner">
-          <a href="${pageUrl('index.html')}" class="brand" aria-label="EquipLease Home">
-            <span class="brand__mark" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                <path d="M4 20h16M7 16l5-10 5 10M9.5 12h5"/>
-              </svg>
-            </span>
-            <span class="brand__meta">
-              <span>EQUIPLEASE</span>
-              <span class="brand__sub">HEAVY FLEET SYSTEMS</span>
-            </span>
-          </a>
+          ${this.renderBrandMarkup()}
 
           <nav class="nav-links" aria-label="Primary Navigation">
             ${NAV_ITEMS.map(item => `
@@ -177,13 +225,7 @@
         </div>
       `;
 
-      this.applyTheme(getStore().getTheme());
-
-      document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
-        const next = getStore().getTheme() === 'dark' ? 'light' : 'dark';
-        this.applyTheme(next);
-        this.toast(`Switched to ${next === 'dark' ? 'Obsidian Graphite' : 'Concrete Titanium'} theme.`);
-      });
+      this.bindThemeToggle();
 
       const openBtn = document.getElementById('mobileMenuOpenBtn');
       const closeBtn = document.getElementById('mobileMenuCloseBtn');
@@ -199,6 +241,10 @@
 
     renderFooter() {
       const mount = document.getElementById('siteFooter');
+      if (this.isMinimalChrome()) {
+        mount?.remove();
+        return;
+      }
       if (!mount) return;
       mount.innerHTML = `
         <div class="container">

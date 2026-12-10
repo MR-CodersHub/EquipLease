@@ -27,7 +27,7 @@
 </head>
 <body data-page="login">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <header id="siteHeader" class="site-header"></header>
+  <header id="siteHeader" class="site-header site-header--minimal" data-chrome="minimal"></header>
 
   <main id="main-content">
     <!-- SECTION 1: Premium Split-Layout Authentication -->
@@ -53,7 +53,7 @@
           <div class="panel__body" style="display:grid;gap:1.25rem;">
             <div style="display:grid;gap:0.35rem;">
               <span class="eyebrow">OPERATOR CREDENTIALS</span>
-              <h1 id="loginHeroTitle" style="font-size:1.85rem;margin:0;" data-text-mask>Sign In To Workspace</h1>
+              <h1 id="loginHeroTitle" style="font-size:clamp(1.35rem, 5vw, 1.85rem);margin:0;" data-text-mask>Sign In To Workspace</h1>
             </div>
 
             <div class="banner banner--info" style="font-size:0.82rem;display:grid;gap:0.5rem;">
@@ -185,7 +185,5 @@
       </div>
     </section>
   </main>
-
-  <footer id="siteFooter" class="site-footer"></footer>
 </body>
 </html>
